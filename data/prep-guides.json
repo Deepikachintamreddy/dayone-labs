@@ -1,0 +1,266 @@
+[
+  {
+    "roleId": "ai_ml_engineer",
+    "roundsIndia": [
+      "Round 1: Online Assessment (Python coding, SQL basics, ML/Stats MCQs)",
+      "Round 2: Technical Problem Solving (Data cleaning, ML pipeline design, metrics)",
+      "Round 3: Project Deep Dive (Train/test split, feature engineering, model trade-offs)",
+      "Round 4: Hiring Manager / Culture Fit"
+    ],
+    "top10Topics": [
+      "Python data manipulation & edge-case handling",
+      "Bias-variance tradeoff and regularization",
+      "Classification metrics (Precision, Recall, F1, ROC-AUC)",
+      "Preventing data leakage in preprocessing",
+      "Linear & Logistic Regression intuition",
+      "Decision Trees, Random Forests, XGBoost basics",
+      "Vector dot products, cosine similarity & matrix shapes",
+      "Descriptive statistics & probability fundamentals",
+      "SQL joins & aggregations for feature prep",
+      "Evaluating LLM/RAG outputs & latency"
+    ],
+    "resourceIds": ["res_python_kaggle", "res_stats_khan", "res_la_khan", "res_ml_kaggle", "res_dl_kaggle"]
+  },
+  {
+    "roleId": "data_scientist",
+    "roundsIndia": [
+      "Round 1: SQL + Python + Aptitude Screening",
+      "Round 2: Statistics, Probability & Experimentation (A/B Testing)",
+      "Round 3: Case Study & ML Modeling Walkthrough",
+      "Round 4: Stakeholder Communication & Culture Fit"
+    ],
+    "top10Topics": [
+      "SQL JOINs, CTEs, and Window Functions",
+      "Hypothesis testing, p-values & confidence intervals",
+      "A/B test design & sample ratio mismatch",
+      "Bayes theorem & conditional probability",
+      "Exploratory data analysis & outlier handling",
+      "Regression assumptions & feature interpretation",
+      "Classification & churn modeling",
+      "Metric selection & funnel diagnostics",
+      "Pandas/NumPy vectorized transformations",
+      "Communicating findings to non-technical leads"
+    ],
+    "resourceIds": ["res_sql_kaggle", "res_stats_khan", "res_prob_khan", "res_da_fcc", "res_ml_kaggle"]
+  },
+  {
+    "roleId": "data_analyst",
+    "roundsIndia": [
+      "Round 1: SQL Querying & Spreadsheet Case Test",
+      "Round 2: Business Case & Guesstimates / Root-Cause Analysis",
+      "Round 3: Dashboard & Portfolio Walkthrough",
+      "Round 4: HR & Business Alignment"
+    ],
+    "top10Topics": [
+      "SQL GROUP BY, HAVING, CASE WHEN",
+      "INNER vs LEFT JOIN & NULL handling",
+      "Window functions (ROW_NUMBER, RANK, LAG)",
+      "Excel/Sheets Pivot Tables & XLOOKUP",
+      "Funnel & retention cohort calculations",
+      "Investigating sudden KPI drops",
+      "Choosing bar, line, scatter, and cohort charts",
+      "Basic statistics (mean vs median, percentiles)",
+      "Data cleaning & duplicate detection",
+      "Writing concise executive summaries"
+    ],
+    "resourceIds": ["res_sql_kaggle", "res_excel_gfg", "res_dv_kaggle", "res_da_kaggle", "res_stats_khan"]
+  },
+  {
+    "roleId": "full_stack_developer",
+    "roundsIndia": [
+      "Round 1: Coding / Machine Coding Assignment (Frontend + API)",
+      "Round 2: JavaScript, React & Frontend Architecture",
+      "Round 3: Backend APIs, Databases & System Design Basics",
+      "Round 4: Project Deep Dive & Culture Fit"
+    ],
+    "top10Topics": [
+      "Semantic HTML & accessible forms",
+      "CSS Flexbox, Grid & mobile responsiveness",
+      "JavaScript event loop, closures & async/await",
+      "React state, hooks, keys & component design",
+      "TypeScript strict typing & Zod validation",
+      "REST API design & HTTP status codes",
+      "Relational database modeling & SQL joins",
+      "Auth basics (sessions, JWT, cookies)",
+      "Git branching & PR workflows",
+      "Error handling, loading states & testing"
+    ],
+    "resourceIds": ["res_html_mdn", "res_css_mdn", "res_js_mdn", "res_react_docs", "res_be_roadmap"]
+  },
+  {
+    "roleId": "frontend_developer",
+    "roundsIndia": [
+      "Round 1: JS/CSS Screening or Take-home UI Build",
+      "Round 2: Machine Coding (Build interactive widget in 45-60 mins)",
+      "Round 3: React Internals, Browser & Accessibility Deep Dive",
+      "Round 4: Design Collaboration & Culture Fit"
+    ],
+    "top10Topics": [
+      "JavaScript closures, hoisting, this & prototypes",
+      "Promises, async/await & event loop microtasks",
+      "DOM events, delegation, debounce & throttle",
+      "CSS Flexbox, Grid, positioning & specificity",
+      "Semantic HTML, ARIA & keyboard navigation",
+      "React hooks (useState, useEffect, useMemo)",
+      "Controlled vs uncontrolled forms",
+      "TypeScript interfaces & discriminated unions",
+      "Web performance & Core Web Vitals",
+      "Unit/E2E UI testing basics"
+    ],
+    "resourceIds": ["res_html_mdn", "res_css_mdn", "res_js_mdn", "res_react_docs", "res_ts_docs"]
+  },
+  {
+    "roleId": "backend_developer",
+    "roundsIndia": [
+      "Round 1: DSA / Problem Solving + SQL",
+      "Round 2: Backend API Design & Database Modeling",
+      "Round 3: Low-Level / High-Level System Design Basics",
+      "Round 4: Engineering Manager & Ownership Round"
+    ],
+    "top10Topics": [
+      "RESTful endpoints, pagination & status codes",
+      "SQL joins, indexing & query plans",
+      "ACID transactions & concurrency control",
+      "Input validation & error handling",
+      "Authentication, hashing & authorization (RBAC/IDOR)",
+      "Caching patterns & TTL invalidation",
+      "Rate limiting & idempotency keys",
+      "Async queues & background workers",
+      "Node.js event loop / Python concurrency",
+      "Docker basics & structured logging"
+    ],
+    "resourceIds": ["res_node_docs", "res_be_roadmap", "res_rest_mdn", "res_db_pg", "res_sd_roadmap"]
+  },
+  {
+    "roleId": "software_engineer_dsa",
+    "roundsIndia": [
+      "Round 1: Online Coding Test (2-3 DSA problems)",
+      "Round 2: Technical Interview 1 (Arrays, Trees, Graphs, Complexity)",
+      "Round 3: Technical Interview 2 (DSA + CS Core: OS, DBMS, Networks, OOP)",
+      "Round 4: Hiring Manager / Behavioral"
+    ],
+    "top10Topics": [
+      "Arrays, hashing & frequency maps",
+      "Two pointers & sliding window",
+      "Binary search on arrays & answer spaces",
+      "Stacks, queues & monotonic stacks",
+      "Trees (BFS, DFS, BST properties)",
+      "Graphs (BFS, DFS, topological sort)",
+      "Dynamic programming fundamentals",
+      "OOP design principles & clean code",
+      "OS processes, threads & deadlocks",
+      "DBMS normalization, ACID & indexing"
+    ],
+    "resourceIds": ["res_dsa_lc", "res_dsa_gfg", "res_oop_gfg", "res_os_gfg", "res_cn_gfg"]
+  },
+  {
+    "roleId": "data_engineer",
+    "roundsIndia": [
+      "Round 1: SQL + Python Coding Screen",
+      "Round 2: Data Modeling & ETL Pipeline Design",
+      "Round 3: SQL Optimization & Warehouse Troubleshooting",
+      "Round 4: Behavioral & Project Review"
+    ],
+    "top10Topics": [
+      "Complex SQL JOINs, CTEs & Window Functions",
+      "Star schema vs snowflake schema",
+      "Idempotent ETL/ELT pipeline patterns",
+      "Handling duplicates & late-arriving data",
+      "Partitioning & clustering in warehouses",
+      "Python file parsing & data validation",
+      "Data quality checks & dead-letter queues",
+      "Batch vs streaming trade-offs",
+      "Linux CLI & Docker container basics",
+      "Incremental watermarks & backfills"
+    ],
+    "resourceIds": ["res_sql_kaggle", "res_etl_roadmap", "res_dw_kaggle", "res_python_docs", "res_docker_docs"]
+  },
+  {
+    "roleId": "devops_cloud_engineer",
+    "roundsIndia": [
+      "Round 1: Linux, Networking & Scripting Assessment",
+      "Round 2: Docker, CI/CD & Troubleshooting Scenarios",
+      "Round 3: Cloud Architecture, Kubernetes & Reliability",
+      "Round 4: On-Call Mindset & Culture Fit"
+    ],
+    "top10Topics": [
+      "Linux permissions, processes & systemd",
+      "Shell / Python automation & log parsing",
+      "TCP/IP, DNS, HTTP/TLS & reverse proxies",
+      "Dockerfiles, multi-stage builds & networking",
+      "CI/CD pipelines, testing & artifact caching",
+      "Kubernetes Pods, Services, probes & scaling",
+      "Cloud IAM, VPC subnets & storage basics",
+      "Monitoring logs, metrics & alerting",
+      "Zero-downtime rollouts & rollbacks",
+      "Secrets management & container security"
+    ],
+    "resourceIds": ["res_linux_roadmap", "res_docker_docs", "res_cicd_gh", "res_cloud_roadmap", "res_k8s_docs"]
+  },
+  {
+    "roleId": "cybersecurity_analyst",
+    "roundsIndia": [
+      "Round 1: Security Fundamentals & Networking Test",
+      "Round 2: Practical Vulnerability Triage (OWASP & Logs)",
+      "Round 3: Incident Response & Threat Modeling Scenario",
+      "Round 4: Ethics, Communication & Culture Fit"
+    ],
+    "top10Topics": [
+      "OWASP Top 10 (SQLi, XSS, CSRF, IDOR)",
+      "Parameterization & output encoding",
+      "Authentication, session security & password hashing",
+      "TLS/HTTPS, symmetric vs asymmetric crypto",
+      "TCP/IP, ports, DNS & firewall rules",
+      "HTTP security headers & CORS",
+      "Log analysis for brute-force & anomalies",
+      "Linux permissions & privilege escalation basics",
+      "Least privilege & secrets scanning",
+      "Writing developer-friendly remediation reports"
+    ],
+    "resourceIds": ["res_sec_roadmap", "res_wsec_owasp", "res_wsec_mdn", "res_nsec_gfg", "res_linux_roadmap"]
+  },
+  {
+    "roleId": "mobile_developer",
+    "roundsIndia": [
+      "Round 1: Language / DSA Screening",
+      "Round 2: Machine Coding (Build a 2-screen list/detail app)",
+      "Round 3: Mobile Lifecycle, Offline Cache & Performance",
+      "Round 4: Product Polish & Culture Fit"
+    ],
+    "top10Topics": [
+      "App & screen lifecycle management",
+      "Responsive mobile layouts & safe areas",
+      "List virtualization & 60fps UI rendering",
+      "State management & unidirectional data flow",
+      "REST API integration & error/retry states",
+      "Offline caching & optimistic updates",
+      "Touch accessibility & keyboard handling",
+      "TypeScript / Dart / Kotlin OOP fundamentals",
+      "Unit testing business logic",
+      "Debugging crashes & bundle optimization"
+    ],
+    "resourceIds": ["res_mob_android", "res_rn_docs", "res_flutter_docs", "res_js_mdn", "res_ts_docs"]
+  },
+  {
+    "roleId": "technical_product_manager",
+    "roundsIndia": [
+      "Round 1: Product Teardown / Written PRD Assignment",
+      "Round 2: Product Sense & Design Case Interview",
+      "Round 3: Root-Cause Analysis, Metrics & Tech Literacy",
+      "Round 4: Leadership, Stakeholder Alignment & HR"
+    ],
+    "top10Topics": [
+      "User segmentation & pain-point discovery",
+      "Writing PRDs with clear acceptance criteria",
+      "North Star & guardrail metric design",
+      "Root-cause diagnosis of metric drops",
+      "Prioritization frameworks (RICE, MoSCoW)",
+      "SQL funnel & cohort analysis",
+      "A/B experiment hypothesis & success criteria",
+      "REST API & system constraints literacy",
+      "Agile sprint planning & trade-offs",
+      "Structured stakeholder communication"
+    ],
+    "resourceIds": ["res_pm_roadmap", "res_agile_gfg", "res_sql_kaggle", "res_rest_mdn", "res_comm_gfg"]
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "example_1",
+    "label": "Example 1: Unsure 2nd-Year CS Student",
+    "description": "B.Tech CS (2nd year), interested in Artificial Intelligence & Problem Solving, knows Python and Basic Mathematics, unsure of career goal.",
+    "profile": {
+      "name": "Ananya Verma",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "year": "2nd Year",
+      "college": "NIT Jaipur",
+      "experienceLevel": "beginner",
+      "selfRatings": {
+        "python": 2,
+        "basic_mathematics": 2
+      },
+      "interestTags": ["ai", "problem_solving"],
+      "goalRoleId": "not_sure",
+      "hoursPerWeek": 8,
+      "targetWeeks": 12,
+      "avatarColor": "#4f46e5",
+      "examMode": false
+    },
+    "startRoute": "/join",
+    "tourSeed": {
+      "ticketEvidence": [
+        {
+          "ticketId": "DL-101",
+          "skillIds": ["python", "basic_mathematics"],
+          "level": 1,
+          "passedTests": 4,
+          "totalTests": 4,
+          "hintsUsed": 0,
+          "score": 1.0,
+          "verdict": "approved",
+          "attempts": 1,
+          "firstTryApproved": true,
+          "passedAt": "2026-11-24T10:00:00.000Z",
+          "lastAttemptAt": "2026-11-24T10:00:00.000Z"
+        },
+        {
+          "ticketId": "DL-108",
+          "skillIds": ["sql"],
+          "level": 1,
+          "passedTests": 1,
+          "totalTests": 1,
+          "hintsUsed": 0,
+          "score": 1.0,
+          "verdict": "approved",
+          "attempts": 1,
+          "firstTryApproved": true,
+          "passedAt": "2026-11-25T10:00:00.000Z",
+          "lastAttemptAt": "2026-11-25T10:00:00.000Z"
+        }
+      ],
+      "proofChecks": [],
+      "rotationEnjoyment": {
+        "ai": { "rating": 5, "note": "Loved cleaning data and testing edge cases" },
+        "data": { "rating": 4, "note": "SQL queries felt crisp and logical" }
+      }
+    }
+  },
+  {
+    "id": "example_2",
+    "label": "Example 2: Aspiring Full Stack Developer",
+    "description": "Targeting Full Stack Developer, knows HTML, CSS, JavaScript at beginner level.",
+    "profile": {
+      "name": "Rohan Kulkarni",
+      "degree": "B.E.",
+      "branch": "Information Technology",
+      "year": "3rd Year",
+      "college": "Pune Institute of Computer Technology",
+      "experienceLevel": "beginner",
+      "selfRatings": {
+        "html": 2,
+        "css": 2,
+        "javascript": 2
+      },
+      "interestTags": ["building_products", "design"],
+      "goalRoleId": "full_stack_developer",
+      "hoursPerWeek": 10,
+      "targetWeeks": 12,
+      "avatarColor": "#059669",
+      "examMode": false
+    },
+    "startRoute": "/join"
+  },
+  {
+    "id": "example_3",
+    "label": "Example 3: Aspiring AI/ML Engineer (12 Weeks)",
+    "description": "Targeting AI/ML Engineer with Python and Basic Mathematics, 10 hours/week for 12 weeks.",
+    "profile": {
+      "name": "Meera Nair",
+      "degree": "B.Tech",
+      "branch": "Computer Science & AI",
+      "year": "3rd Year",
+      "college": "CUSAT Kochi",
+      "experienceLevel": "beginner",
+      "selfRatings": {
+        "python": 2,
+        "basic_mathematics": 2
+      },
+      "interestTags": ["ai", "math", "problem_solving"],
+      "goalRoleId": "ai_ml_engineer",
+      "hoursPerWeek": 10,
+      "targetWeeks": 12,
+      "avatarColor": "#d97706",
+      "examMode": false
+    },
+    "startRoute": "/join"
+  }
+]

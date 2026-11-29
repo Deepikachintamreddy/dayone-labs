@@ -1,0 +1,497 @@
+[
+  {
+    "id": "basic_mathematics",
+    "name": "Basic Mathematics",
+    "category": "math",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_basic_math_khan", "title": "Khan Academy Algebra & Functions", "url": "https://www.khanacademy.org/math/algebra", "type": "course", "free": true },
+      { "id": "res_basic_math_gfg", "title": "GeeksforGeeks Engineering Mathematics", "url": "https://www.geeksforgeeks.org/engineering-mathematics-tutorials/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "category": "programming",
+    "prerequisites": [],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_python_docs", "title": "Official Python Tutorial", "url": "https://docs.python.org/3/tutorial/", "type": "doc", "free": true },
+      { "id": "res_python_kaggle", "title": "Kaggle Learn Python", "url": "https://www.kaggle.com/learn/python", "type": "practice", "free": true }
+    ]
+  },
+  {
+    "id": "statistics",
+    "name": "Statistics",
+    "category": "math",
+    "prerequisites": ["basic_mathematics"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_stats_khan", "title": "Khan Academy Statistics & Probability", "url": "https://www.khanacademy.org/math/statistics-probability", "type": "course", "free": true },
+      { "id": "res_stats_nptel", "title": "NPTEL Probability and Statistics", "url": "https://nptel.ac.in/", "type": "video", "free": true }
+    ]
+  },
+  {
+    "id": "linear_algebra",
+    "name": "Linear Algebra",
+    "category": "math",
+    "prerequisites": ["basic_mathematics"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_la_khan", "title": "Khan Academy Linear Algebra", "url": "https://www.khanacademy.org/math/linear-algebra", "type": "course", "free": true },
+      { "id": "res_la_nptel", "title": "NPTEL Linear Algebra", "url": "https://nptel.ac.in/", "type": "video", "free": true }
+    ]
+  },
+  {
+    "id": "probability",
+    "name": "Probability",
+    "category": "math",
+    "prerequisites": ["basic_mathematics"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_prob_khan", "title": "Khan Academy Probability", "url": "https://www.khanacademy.org/math/statistics-probability/probability-library", "type": "course", "free": true },
+      { "id": "res_prob_gfg", "title": "GeeksforGeeks Probability Guide", "url": "https://www.geeksforgeeks.org/probability-in-maths/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "pandas_numpy",
+    "name": "Pandas & NumPy",
+    "category": "data",
+    "prerequisites": ["python"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_pandas_kaggle", "title": "Kaggle Learn Pandas", "url": "https://www.kaggle.com/learn/pandas", "type": "practice", "free": true },
+      { "id": "res_numpy_docs", "title": "NumPy Quickstart Documentation", "url": "https://numpy.org/doc/stable/user/quickstart.html", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "data_analysis",
+    "name": "Data Analysis",
+    "category": "data",
+    "prerequisites": ["python", "statistics"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_da_fcc", "title": "freeCodeCamp Data Analysis with Python", "url": "https://www.freecodecamp.org/learn/data-analysis-with-python/", "type": "course", "free": true },
+      { "id": "res_da_kaggle", "title": "Kaggle Learn Data Cleaning", "url": "https://www.kaggle.com/learn/data-cleaning", "type": "practice", "free": true }
+    ]
+  },
+  {
+    "id": "sql",
+    "name": "SQL",
+    "category": "data",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_sql_kaggle", "title": "Kaggle Learn Intro to SQL", "url": "https://www.kaggle.com/learn/intro-to-sql", "type": "practice", "free": true },
+      { "id": "res_sql_fcc", "title": "freeCodeCamp Relational Database", "url": "https://www.freecodecamp.org/learn/relational-database/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "excel_sheets",
+    "name": "Excel/Sheets",
+    "category": "data",
+    "prerequisites": [],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_excel_gfg", "title": "GeeksforGeeks Excel Tutorial", "url": "https://www.geeksforgeeks.org/ms-excel-tutorial/", "type": "doc", "free": true },
+      { "id": "res_excel_fcc", "title": "freeCodeCamp Spreadsheet Basics", "url": "https://www.freecodecamp.org/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "data_visualization",
+    "name": "Data Visualization",
+    "category": "data",
+    "prerequisites": ["data_analysis"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_dv_kaggle", "title": "Kaggle Learn Data Visualization", "url": "https://www.kaggle.com/learn/data-visualization", "type": "practice", "free": true },
+      { "id": "res_dv_roadmap", "title": "roadmap.sh Data Analyst Path", "url": "https://roadmap.sh/data-analyst", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "ml_fundamentals",
+    "name": "ML Fundamentals",
+    "category": "ml",
+    "prerequisites": ["python", "statistics", "linear_algebra", "data_analysis"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_ml_kaggle", "title": "Kaggle Learn Intro to Machine Learning", "url": "https://www.kaggle.com/learn/intro-to-machine-learning", "type": "practice", "free": true },
+      { "id": "res_ml_nptel", "title": "NPTEL Introduction to Machine Learning", "url": "https://nptel.ac.in/", "type": "video", "free": true }
+    ]
+  },
+  {
+    "id": "deep_learning_basics",
+    "name": "Deep Learning Basics",
+    "category": "ml",
+    "prerequisites": ["ml_fundamentals"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_dl_kaggle", "title": "Kaggle Learn Intro to Deep Learning", "url": "https://www.kaggle.com/learn/intro-to-deep-learning", "type": "practice", "free": true },
+      { "id": "res_dl_pytorch", "title": "PyTorch Official Tutorials", "url": "https://pytorch.org/tutorials/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "nlp_llm_basics",
+    "name": "NLP & LLM Basics",
+    "category": "ml",
+    "prerequisites": ["ml_fundamentals", "deep_learning_basics"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_nlp_kaggle", "title": "Kaggle Learn Natural Language Processing", "url": "https://www.kaggle.com/learn/natural-language-processing", "type": "practice", "free": true },
+      { "id": "res_nlp_roadmap", "title": "roadmap.sh AI & Data Scientist", "url": "https://roadmap.sh/ai-data-scientist", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "html",
+    "name": "HTML",
+    "category": "web_frontend",
+    "prerequisites": [],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_html_mdn", "title": "MDN Learn HTML", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content", "type": "doc", "free": true },
+      { "id": "res_html_fcc", "title": "freeCodeCamp Responsive Web Design", "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "css",
+    "name": "CSS",
+    "category": "web_frontend",
+    "prerequisites": ["html"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_css_mdn", "title": "MDN CSS Layout & Styling", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics", "type": "doc", "free": true },
+      { "id": "res_css_fcc", "title": "freeCodeCamp CSS Flexbox & Grid", "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "javascript",
+    "name": "JavaScript",
+    "category": "web_frontend",
+    "prerequisites": ["html"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_js_mdn", "title": "MDN JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "type": "doc", "free": true },
+      { "id": "res_js_fcc", "title": "freeCodeCamp JavaScript Algorithms", "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures-v8/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "typescript",
+    "name": "TypeScript",
+    "category": "web_frontend",
+    "prerequisites": ["javascript"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_ts_docs", "title": "Official TypeScript Handbook", "url": "https://www.typescriptlang.org/docs/handbook/intro.html", "type": "doc", "free": true },
+      { "id": "res_ts_roadmap", "title": "roadmap.sh TypeScript", "url": "https://roadmap.sh/typescript", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "react",
+    "name": "React",
+    "category": "web_frontend",
+    "prerequisites": ["html", "css", "javascript"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_react_docs", "title": "Official React Learn Docs", "url": "https://react.dev/learn", "type": "doc", "free": true },
+      { "id": "res_react_roadmap", "title": "roadmap.sh React", "url": "https://roadmap.sh/react", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "nextjs",
+    "name": "Next.js",
+    "category": "web_frontend",
+    "prerequisites": ["react", "typescript"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_next_docs", "title": "Official Next.js App Router Learn", "url": "https://nextjs.org/learn", "type": "course", "free": true },
+      { "id": "res_next_ref", "title": "Next.js Documentation", "url": "https://nextjs.org/docs", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "nodejs",
+    "name": "Node.js",
+    "category": "web_backend",
+    "prerequisites": ["javascript"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_node_docs", "title": "Official Node.js Learn", "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs", "type": "doc", "free": true },
+      { "id": "res_node_roadmap", "title": "roadmap.sh Node.js", "url": "https://roadmap.sh/nodejs", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "backend_development",
+    "name": "Backend Development",
+    "category": "web_backend",
+    "prerequisites": ["nodejs"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_be_roadmap", "title": "roadmap.sh Backend Developer", "url": "https://roadmap.sh/backend", "type": "doc", "free": true },
+      { "id": "res_be_fcc", "title": "freeCodeCamp Back End Development and APIs", "url": "https://www.freecodecamp.org/learn/back-end-development-and-apis/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "rest_apis",
+    "name": "REST APIs",
+    "category": "web_backend",
+    "prerequisites": ["backend_development"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_rest_mdn", "title": "MDN Web APIs Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", "type": "doc", "free": true },
+      { "id": "res_rest_roadmap", "title": "roadmap.sh API Design", "url": "https://roadmap.sh/api-design", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "databases",
+    "name": "Databases",
+    "category": "web_backend",
+    "prerequisites": ["sql"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_db_pg", "title": "PostgreSQL Official Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial.html", "type": "doc", "free": true },
+      { "id": "res_db_gfg", "title": "GeeksforGeeks DBMS Guide", "url": "https://www.geeksforgeeks.org/dbms/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "category": "cs_core",
+    "prerequisites": [],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_git_book", "title": "Official Pro Git Book", "url": "https://git-scm.com/book/en/v2", "type": "doc", "free": true },
+      { "id": "res_git_roadmap", "title": "roadmap.sh Git and GitHub", "url": "https://roadmap.sh/git-github", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "dsa",
+    "name": "DSA",
+    "category": "cs_core",
+    "prerequisites": [],
+    "hoursPerLevel": 6,
+    "resources": [
+      { "id": "res_dsa_lc", "title": "LeetCode Study Plans", "url": "https://leetcode.com/problemset/", "type": "practice", "free": true },
+      { "id": "res_dsa_gfg", "title": "GeeksforGeeks Data Structures", "url": "https://www.geeksforgeeks.org/data-structures/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "oop",
+    "name": "OOP",
+    "category": "cs_core",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_oop_gfg", "title": "GeeksforGeeks Object Oriented Programming", "url": "https://www.geeksforgeeks.org/object-oriented-programming-oops-concept-in-java/", "type": "doc", "free": true },
+      { "id": "res_oop_cs50", "title": "CS50 Object-Oriented Python", "url": "https://cs50.harvard.edu/python/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "operating_systems",
+    "name": "Operating Systems",
+    "category": "cs_core",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_os_gfg", "title": "GeeksforGeeks Operating Systems", "url": "https://www.geeksforgeeks.org/operating-systems/", "type": "doc", "free": true },
+      { "id": "res_os_nptel", "title": "NPTEL Operating Systems", "url": "https://nptel.ac.in/", "type": "video", "free": true }
+    ]
+  },
+  {
+    "id": "computer_networks",
+    "name": "Computer Networks",
+    "category": "cs_core",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_cn_gfg", "title": "GeeksforGeeks Computer Networks", "url": "https://www.geeksforgeeks.org/computer-network-tutorials/", "type": "doc", "free": true },
+      { "id": "res_cn_mdn", "title": "MDN How the Web Works", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "system_design",
+    "name": "System Design",
+    "category": "cs_core",
+    "prerequisites": ["databases", "computer_networks", "rest_apis"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_sd_roadmap", "title": "roadmap.sh System Design", "url": "https://roadmap.sh/system-design", "type": "doc", "free": true },
+      { "id": "res_sd_gfg", "title": "GeeksforGeeks System Design Tutorial", "url": "https://www.geeksforgeeks.org/system-design-tutorial/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "testing_qa",
+    "name": "Testing & QA",
+    "category": "cs_core",
+    "prerequisites": ["git"],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_qa_roadmap", "title": "roadmap.sh QA Engineer", "url": "https://roadmap.sh/qa", "type": "doc", "free": true },
+      { "id": "res_qa_mdn", "title": "MDN Cross-Browser & Automated Testing", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Testing", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "category": "devops",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_linux_roadmap", "title": "roadmap.sh Linux Roadmap", "url": "https://roadmap.sh/linux", "type": "doc", "free": true },
+      { "id": "res_linux_fcc", "title": "freeCodeCamp Bash & Linux Basics", "url": "https://www.freecodecamp.org/learn/relational-database/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "devops",
+    "prerequisites": ["linux"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_docker_docs", "title": "Official Docker Getting Started", "url": "https://docs.docker.com/get-started/", "type": "doc", "free": true },
+      { "id": "res_docker_roadmap", "title": "roadmap.sh Docker", "url": "https://roadmap.sh/docker", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "cloud_basics",
+    "name": "Cloud Basics",
+    "category": "cloud",
+    "prerequisites": ["linux", "computer_networks"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_cloud_roadmap", "title": "roadmap.sh DevOps & Cloud", "url": "https://roadmap.sh/devops", "type": "doc", "free": true },
+      { "id": "res_cloud_cs50", "title": "CS50 Web & Cloud Concepts", "url": "https://cs50.harvard.edu/web/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "cicd",
+    "name": "CI/CD",
+    "category": "devops",
+    "prerequisites": ["git", "docker"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_cicd_gh", "title": "GitHub Actions Official Docs", "url": "https://docs.github.com/en/actions", "type": "doc", "free": true },
+      { "id": "res_cicd_roadmap", "title": "roadmap.sh CI/CD Guide", "url": "https://roadmap.sh/devops", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "kubernetes",
+    "name": "Kubernetes",
+    "category": "cloud",
+    "prerequisites": ["docker", "cloud_basics"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_k8s_docs", "title": "Official Kubernetes Basics", "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/", "type": "doc", "free": true },
+      { "id": "res_k8s_roadmap", "title": "roadmap.sh Kubernetes", "url": "https://roadmap.sh/kubernetes", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "data_engineering_etl",
+    "name": "ETL & Pipelines",
+    "category": "data",
+    "prerequisites": ["python", "sql"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_etl_roadmap", "title": "roadmap.sh Data Engineer", "url": "https://roadmap.sh/data-engineer", "type": "doc", "free": true },
+      { "id": "res_etl_gfg", "title": "GeeksforGeeks ETL Pipeline Concepts", "url": "https://www.geeksforgeeks.org/etl-process-in-data-warehouse/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "data_warehousing",
+    "name": "Data Warehousing",
+    "category": "data",
+    "prerequisites": ["sql", "databases"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_dw_gfg", "title": "GeeksforGeeks Data Warehousing", "url": "https://www.geeksforgeeks.org/data-warehousing/", "type": "doc", "free": true },
+      { "id": "res_dw_kaggle", "title": "Kaggle Learn Advanced SQL", "url": "https://www.kaggle.com/learn/advanced-sql", "type": "practice", "free": true }
+    ]
+  },
+  {
+    "id": "security_basics",
+    "name": "Security Basics",
+    "category": "security",
+    "prerequisites": ["computer_networks", "linux"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_sec_roadmap", "title": "roadmap.sh Cyber Security", "url": "https://roadmap.sh/cyber-security", "type": "doc", "free": true },
+      { "id": "res_sec_fcc", "title": "freeCodeCamp Information Security", "url": "https://www.freecodecamp.org/learn/information-security/", "type": "course", "free": true }
+    ]
+  },
+  {
+    "id": "web_security",
+    "name": "Web Security",
+    "category": "security",
+    "prerequisites": ["security_basics", "html"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_wsec_mdn", "title": "MDN Website Security", "url": "https://developer.mozilla.org/en-US/docs/Web/Security", "type": "doc", "free": true },
+      { "id": "res_wsec_owasp", "title": "OWASP Top 10 Reference", "url": "https://owasp.org/www-project-top-ten/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "network_security",
+    "name": "Network Security",
+    "category": "security",
+    "prerequisites": ["computer_networks", "security_basics"],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_nsec_gfg", "title": "GeeksforGeeks Network Security", "url": "https://www.geeksforgeeks.org/network-security/", "type": "doc", "free": true },
+      { "id": "res_nsec_nptel", "title": "NPTEL Information Security", "url": "https://nptel.ac.in/", "type": "video", "free": true }
+    ]
+  },
+  {
+    "id": "mobile_development",
+    "name": "Mobile Development",
+    "category": "mobile",
+    "prerequisites": ["oop"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_mob_android", "title": "Android Developers Training", "url": "https://developer.android.com/courses", "type": "course", "free": true },
+      { "id": "res_mob_roadmap", "title": "roadmap.sh Android & Mobile", "url": "https://roadmap.sh/android", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "cross_platform_mobile",
+    "name": "React Native / Flutter",
+    "category": "mobile",
+    "prerequisites": ["mobile_development", "javascript"],
+    "hoursPerLevel": 5,
+    "resources": [
+      { "id": "res_rn_docs", "title": "React Native Official Docs", "url": "https://reactnative.dev/docs/getting-started", "type": "doc", "free": true },
+      { "id": "res_flutter_docs", "title": "Flutter Official Docs", "url": "https://docs.flutter.dev/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "product_thinking",
+    "name": "Product Thinking",
+    "category": "product",
+    "prerequisites": [],
+    "hoursPerLevel": 4,
+    "resources": [
+      { "id": "res_pm_roadmap", "title": "roadmap.sh Product Manager", "url": "https://roadmap.sh/product-manager", "type": "doc", "free": true },
+      { "id": "res_pm_gfg", "title": "GeeksforGeeks Product Management", "url": "https://www.geeksforgeeks.org/product-management/", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "agile_scrum",
+    "name": "Agile & Sprint Execution",
+    "category": "product",
+    "prerequisites": ["product_thinking"],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_agile_gfg", "title": "GeeksforGeeks Agile & Scrum", "url": "https://www.geeksforgeeks.org/agile-software-development/", "type": "doc", "free": true },
+      { "id": "res_agile_roadmap", "title": "roadmap.sh Engineering Manager", "url": "https://roadmap.sh/engineering-manager", "type": "doc", "free": true }
+    ]
+  },
+  {
+    "id": "communication",
+    "name": "Communication",
+    "category": "soft",
+    "prerequisites": [],
+    "hoursPerLevel": 3,
+    "resources": [
+      { "id": "res_comm_nptel", "title": "NPTEL Soft Skills & Communication", "url": "https://nptel.ac.in/", "type": "video", "free": true },
+      { "id": "res_comm_gfg", "title": "GeeksforGeeks Technical Communication", "url": "https://www.geeksforgeeks.org/technical-writing/", "type": "doc", "free": true }
+    ]
+  }
+]

@@ -1,0 +1,935 @@
+[
+  {
+    "id": "ai_ml_engineer",
+    "teamId": "ai",
+    "teamName": "AI Team",
+    "title": "AI/ML Engineer",
+    "summary": "Build, evaluate, and deploy machine learning and LLM-powered features into production products.",
+    "dayInLife": [
+      "Clean messy feature tables, run baseline scikit-learn experiments, and track validation metrics.",
+      "Debug data leakage, tune preprocessing pipelines, and review model inference code with peers.",
+      "Wrap trained models behind clean Python APIs and monitor latency and accuracy in production."
+    ],
+    "interestTags": ["ai", "problem_solving", "math", "data"],
+    "skills": [
+      { "skillId": "python", "targetLevel": 3, "weight": 3 },
+      { "skillId": "basic_mathematics", "targetLevel": 2, "weight": 1 },
+      { "skillId": "statistics", "targetLevel": 3, "weight": 3 },
+      { "skillId": "linear_algebra", "targetLevel": 2, "weight": 2 },
+      { "skillId": "probability", "targetLevel": 2, "weight": 2 },
+      { "skillId": "data_analysis", "targetLevel": 3, "weight": 2 },
+      { "skillId": "sql", "targetLevel": 2, "weight": 2 },
+      { "skillId": "ml_fundamentals", "targetLevel": 3, "weight": 3 },
+      { "skillId": "deep_learning_basics", "targetLevel": 2, "weight": 2 },
+      { "skillId": "git", "targetLevel": 1, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior ML Engineer",
+      "AI Engineer Trainee",
+      "Associate Data & ML Engineer",
+      "Applied AI Intern"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_ai_1",
+        "title": "Student Placement & Attrition Predictor",
+        "level": "beginner",
+        "skillIds": ["python", "data_analysis", "statistics", "ml_fundamentals"],
+        "description": "Clean an anonymized campus dataset, build a reproducible train/test split pipeline, compare Logistic Regression and Decision Trees, and report precision/recall with clear error analysis.",
+        "acceptanceCriteria": [
+          "Reproducible preprocessing script with zero data leakage between train and test splits",
+          "Baseline vs tuned model comparison table with at least 2 metrics",
+          "README explaining top feature drivers and failure cases"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_ai_2",
+        "title": "Support Ticket Triage Classifier & API",
+        "level": "intermediate",
+        "skillIds": ["python", "ml_fundamentals", "sql", "git"],
+        "description": "Train a multi-class text classifier on customer support tickets, log metrics, and expose a FastAPI/Flask prediction endpoint with input validation and unit tests.",
+        "acceptanceCriteria": [
+          "TF-IDF + classifier pipeline serialized with evaluation report",
+          "REST endpoint returning category and confidence score",
+          "Automated pytest suite covering edge cases"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_ai_3",
+        "title": "RAG Study Assistant with Grounded Citations",
+        "level": "advanced",
+        "skillIds": ["python", "deep_learning_basics", "nlp_llm_basics", "ml_fundamentals"],
+        "description": "Build a retrieval-augmented question answering service over technical PDFs with chunk evaluation, cosine similarity ranking, and citation checks.",
+        "acceptanceCriteria": [
+          "Chunking and embedding retrieval benchmarked on 20 test questions",
+          "Every response cites exact source chunk IDs",
+          "Latency and hallucination guardrails documented"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "Bias-variance tradeoff and overfitting prevention",
+      "Train/validation/test split and data leakage",
+      "Precision, recall, F1, and ROC-AUC on imbalanced data",
+      "Linear and logistic regression intuition and loss functions",
+      "Gradient descent, learning rate, and regularization (L1/L2)",
+      "Decision trees, random forests, and gradient boosting",
+      "Vector dot products, cosine similarity, and matrix shapes",
+      "Python data structures and complexity for preprocessing"
+    ]
+  },
+  {
+    "id": "data_scientist",
+    "teamId": "data",
+    "teamName": "Data Team",
+    "title": "Data Scientist",
+    "summary": "Turn messy product and business data into statistical insights, experiments, and predictive models.",
+    "dayInLife": [
+      "Write SQL queries to extract cohort behavior and check funnel drop-offs.",
+      "Run hypothesis tests and exploratory notebooks in Python to explain why metrics moved.",
+      "Build interpretable regression or churn models and present findings to product leads."
+    ],
+    "interestTags": ["data", "math", "ai", "problem_solving"],
+    "skills": [
+      { "skillId": "python", "targetLevel": 3, "weight": 3 },
+      { "skillId": "sql", "targetLevel": 3, "weight": 3 },
+      { "skillId": "statistics", "targetLevel": 3, "weight": 3 },
+      { "skillId": "probability", "targetLevel": 3, "weight": 2 },
+      { "skillId": "data_analysis", "targetLevel": 3, "weight": 3 },
+      { "skillId": "data_visualization", "targetLevel": 2, "weight": 2 },
+      { "skillId": "ml_fundamentals", "targetLevel": 3, "weight": 3 },
+      { "skillId": "pandas_numpy", "targetLevel": 3, "weight": 2 },
+      { "skillId": "communication", "targetLevel": 2, "weight": 2 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Data Scientist",
+      "Associate Decision Scientist",
+      "Data Science Intern",
+      "Product Analyst - Data Science"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_ds_1",
+        "title": "EdTech Funnel & Retention Cohort Analysis",
+        "level": "beginner",
+        "skillIds": ["sql", "python", "data_analysis", "data_visualization"],
+        "description": "Analyze user signup-to-completion cohorts using SQL and Python, quantify 7-day retention drivers, and summarize actionable product recommendations.",
+        "acceptanceCriteria": [
+          "SQL queries calculating weekly retention cohorts",
+          "At least 3 clear charts with written takeaways",
+          "Hypothesis test comparing two user segments"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_ds_2",
+        "title": "A/B Experimentation & Uplift Simulator",
+        "level": "intermediate",
+        "skillIds": ["statistics", "probability", "python", "communication"],
+        "description": "Build a statistical A/B test analyzer supporting sample size power calculation, t-tests, chi-square tests, and p-hacking guards.",
+        "acceptanceCriteria": [
+          "Power and minimum detectable effect calculator",
+          "Automated check for sample ratio mismatch",
+          "Plain-English executive summary template"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_ds_3",
+        "title": "E-Commerce Churn Prediction & Segmentation",
+        "level": "advanced",
+        "skillIds": ["python", "sql", "ml_fundamentals", "statistics"],
+        "description": "Engineer RFM features in SQL, cluster customer personas, and train an explainable churn probability model.",
+        "acceptanceCriteria": [
+          "Feature engineering pipeline in SQL + Python",
+          "Cross-validated AUC >= 0.78 on synthetic or public dataset",
+          "Segment-level retention playbook"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "SQL joins, window functions, and cohort queries",
+      "Hypothesis testing, p-values, confidence intervals, and A/B testing",
+      "Handling missing data, outliers, and skewed distributions",
+      "Linear/logistic regression assumptions and interpretation",
+      "Conditional probability and Bayes theorem",
+      "Metric selection for business case studies"
+    ]
+  },
+  {
+    "id": "data_analyst",
+    "teamId": "data",
+    "teamName": "Data Team",
+    "title": "Data Analyst",
+    "summary": "Answer business questions accurately with SQL, spreadsheets, dashboards, and crisp storytelling.",
+    "dayInLife": [
+      "Write SQL aggregations to audit daily active users, revenue, and operational SLAs.",
+      "Clean spreadsheet exports and build weekly executive KPI views.",
+      "Partner with operations and product managers to investigate metric anomalies."
+    ],
+    "interestTags": ["data", "business", "problem_solving", "people"],
+    "skills": [
+      { "skillId": "sql", "targetLevel": 4, "weight": 3 },
+      { "skillId": "excel_sheets", "targetLevel": 3, "weight": 3 },
+      { "skillId": "data_analysis", "targetLevel": 3, "weight": 3 },
+      { "skillId": "data_visualization", "targetLevel": 3, "weight": 3 },
+      { "skillId": "statistics", "targetLevel": 2, "weight": 2 },
+      { "skillId": "python", "targetLevel": 2, "weight": 2 },
+      { "skillId": "communication", "targetLevel": 3, "weight": 2 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Data Analyst",
+      "Business Analyst",
+      "Operations Analyst",
+      "BI Analyst Trainee"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_da_1",
+        "title": "UPI & Retail Sales KPI Workbook",
+        "level": "beginner",
+        "skillIds": ["sql", "excel_sheets", "data_visualization"],
+        "description": "Audit a retail transactions table with SQL, fix duplicate order rows, and design an executive KPI summary with month-over-month growth.",
+        "acceptanceCriteria": [
+          "SQL scripts answering 6 business questions accurately",
+          "Clean KPI summary table with anomaly notes",
+          "3 stakeholder-ready visual charts"
+        ],
+        "estimatedHours": 8
+      },
+      {
+        "id": "proj_da_2",
+        "title": "Supply Chain SLA & Delay Diagnostic",
+        "level": "intermediate",
+        "skillIds": ["sql", "data_analysis", "python", "communication"],
+        "description": "Investigate regional delivery delays across warehouses using SQL window functions and Python summary statistics.",
+        "acceptanceCriteria": [
+          "Root-cause breakdown by hub and carrier",
+          "Statistical comparison of weekend vs weekday SLAs",
+          "1-page recommendation memo"
+        ],
+        "estimatedHours": 12
+      },
+      {
+        "id": "proj_da_3",
+        "title": "SaaS Revenue & Churn Dashboard",
+        "level": "advanced",
+        "skillIds": ["sql", "data_analysis", "data_visualization", "statistics"],
+        "description": "Compute MRR, net dollar retention, and expansion revenue from subscription event logs.",
+        "acceptanceCriteria": [
+          "Cohort MRR SQL model handling upgrades and cancellations",
+          "Interactive chart views with clear definitions",
+          "Data quality checks documented"
+        ],
+        "estimatedHours": 15
+      }
+    ],
+    "interviewTopics": [
+      "SQL GROUP BY, HAVING, CASE WHEN, and JOIN types",
+      "Window functions: ROW_NUMBER, RANK, running totals",
+      "Guesstimates and root-cause analysis (metric drops)",
+      "Spreadsheet VLOOKUP/XLOOKUP and pivot tables",
+      "Choosing the right chart for comparisons vs trends"
+    ]
+  },
+  {
+    "id": "full_stack_developer",
+    "teamId": "web_platform",
+    "teamName": "Web Platform Team",
+    "title": "Full Stack Developer",
+    "summary": "Ship complete web features end to end across accessible UI components, REST APIs, and relational databases.",
+    "dayInLife": [
+      "Build responsive React/Next.js screens wired to typed API endpoints.",
+      "Design database schemas, write backend validation, and handle auth and error states.",
+      "Review pull requests with teammates and write tests for critical user flows."
+    ],
+    "interestTags": ["building_products", "design", "problem_solving"],
+    "skills": [
+      { "skillId": "html", "targetLevel": 3, "weight": 2 },
+      { "skillId": "css", "targetLevel": 3, "weight": 2 },
+      { "skillId": "javascript", "targetLevel": 3, "weight": 3 },
+      { "skillId": "typescript", "targetLevel": 2, "weight": 2 },
+      { "skillId": "react", "targetLevel": 3, "weight": 3 },
+      { "skillId": "nodejs", "targetLevel": 3, "weight": 2 },
+      { "skillId": "backend_development", "targetLevel": 3, "weight": 3 },
+      { "skillId": "rest_apis", "targetLevel": 3, "weight": 3 },
+      { "skillId": "databases", "targetLevel": 3, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 2 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Full Stack Developer",
+      "Associate Software Engineer (Full Stack)",
+      "Web Developer Trainee",
+      "Product Engineering Intern"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_fs_1",
+        "title": "Campus Study Room Booking App",
+        "level": "beginner",
+        "skillIds": ["html", "css", "javascript", "react", "rest_apis"],
+        "description": "Build a responsive room reservation app with conflict detection, filterable slots, and persisted booking state.",
+        "acceptanceCriteria": [
+          "Accessible form with client and server validation",
+          "Prevents double-booking overlapping time slots",
+          "Responsive layout verified on 390px mobile"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_fs_2",
+        "title": "Issue Tracker with REST API & SQLite/Postgres",
+        "level": "intermediate",
+        "skillIds": ["react", "backend_development", "rest_apis", "databases", "git"],
+        "description": "Create a team bug tracker supporting CRUD tickets, status filters, comments, and clean REST status codes.",
+        "acceptanceCriteria": [
+          "Normalized relational schema with foreign keys",
+          "REST endpoints with Zod validation and proper 4xx responses",
+          "Clean Git commit history and README setup guide"
+        ],
+        "estimatedHours": 16
+      },
+      {
+        "id": "proj_fs_3",
+        "title": "Full-Stack Mock Interview Scheduler",
+        "level": "advanced",
+        "skillIds": ["typescript", "nextjs", "backend_development", "databases", "testing_qa"],
+        "description": "End-to-end peer interview scheduling platform with timezone-safe slots, feedback forms, and automated tests.",
+        "acceptanceCriteria": [
+          "Type-safe API and frontend contracts",
+          "Unit and integration tests for booking conflicts",
+          "Deployed live preview URL"
+        ],
+        "estimatedHours": 20
+      }
+    ],
+    "interviewTopics": [
+      "Event loop, promises, async/await, and closures in JavaScript",
+      "React state, effects, rendering performance, and component composition",
+      "RESTful API design, HTTP status codes, and validation",
+      "SQL joins, indexing basics, and schema normalization",
+      "CORS, cookies/JWT basics, and common web security bugs"
+    ]
+  },
+  {
+    "id": "frontend_developer",
+    "teamId": "web_platform",
+    "teamName": "Web Platform Team",
+    "title": "Frontend Developer",
+    "summary": "Craft fast, accessible, responsive web interfaces with clean component architecture and state management.",
+    "dayInLife": [
+      "Translate product specs into semantic HTML, responsive CSS, and reusable React components.",
+      "Debug state edge cases, loading skeletons, and keyboard accessibility.",
+      "Collaborate with backend engineers on API contracts and optimize Core Web Vitals."
+    ],
+    "interestTags": ["design", "building_products", "problem_solving"],
+    "skills": [
+      { "skillId": "html", "targetLevel": 4, "weight": 3 },
+      { "skillId": "css", "targetLevel": 4, "weight": 3 },
+      { "skillId": "javascript", "targetLevel": 4, "weight": 3 },
+      { "skillId": "typescript", "targetLevel": 3, "weight": 2 },
+      { "skillId": "react", "targetLevel": 4, "weight": 3 },
+      { "skillId": "nextjs", "targetLevel": 2, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 2 },
+      { "skillId": "testing_qa", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Frontend Developer",
+      "UI Engineer Trainee",
+      "React Developer Intern",
+      "Associate Web Engineer"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_fe_1",
+        "title": "Accessible Job Board Filter & Saved List",
+        "level": "beginner",
+        "skillIds": ["html", "css", "javascript"],
+        "description": "Build a keyboard-accessible job search interface with multi-tag filtering, empty states, and localStorage bookmarks.",
+        "acceptanceCriteria": [
+          "Full keyboard navigation and visible focus rings",
+          "Zero layout shift at 390px and 1280px",
+          "Instant multi-criteria filtering"
+        ],
+        "estimatedHours": 8
+      },
+      {
+        "id": "proj_fe_2",
+        "title": "Interactive Component Library & Theme Studio",
+        "level": "intermediate",
+        "skillIds": ["react", "typescript", "css", "testing_qa"],
+        "description": "Design 6 reusable accessible React components (Modal, Tabs, Toast, Select, DataTable, Stepper) with unit tests.",
+        "acceptanceCriteria": [
+          "ARIA attributes and Escape/Tab handling on overlays",
+          "Strict TypeScript props without any",
+          "Component tests covering interactions"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_fe_3",
+        "title": "Offline-First Study Flashcard Workspace",
+        "level": "advanced",
+        "skillIds": ["react", "nextjs", "typescript", "css"],
+        "description": "Spaced-repetition study dashboard with keyboard shortcuts, progress charts, and JSON import/export.",
+        "acceptanceCriteria": [
+          "Smoothed chart visualizations and filter views",
+          "Schema-validated JSON import/export",
+          "Lighthouse Accessibility >= 95"
+        ],
+        "estimatedHours": 16
+      }
+    ],
+    "interviewTopics": [
+      "Semantic HTML, ARIA, and keyboard accessibility",
+      "CSS Flexbox, Grid, specificity, and responsive breakpoints",
+      "JavaScript closures, prototypes, debouncing, and event delegation",
+      "React hooks, state updates, keys, and avoiding unnecessary re-renders",
+      "Browser rendering pipeline and bundle performance"
+    ]
+  },
+  {
+    "id": "backend_developer",
+    "teamId": "web_platform",
+    "teamName": "Web Platform Team",
+    "title": "Backend Developer",
+    "summary": "Design reliable APIs, data models, authentication flows, and scalable server-side business logic.",
+    "dayInLife": [
+      "Build validated REST endpoints and background jobs in Node.js or Python.",
+      "Model relational tables, tune slow SQL queries, and prevent race conditions.",
+      "Write integration tests and review logs to keep production services healthy."
+    ],
+    "interestTags": ["problem_solving", "building_products", "infrastructure", "data"],
+    "skills": [
+      { "skillId": "nodejs", "targetLevel": 3, "weight": 3 },
+      { "skillId": "backend_development", "targetLevel": 4, "weight": 3 },
+      { "skillId": "rest_apis", "targetLevel": 4, "weight": 3 },
+      { "skillId": "sql", "targetLevel": 3, "weight": 3 },
+      { "skillId": "databases", "targetLevel": 3, "weight": 3 },
+      { "skillId": "javascript", "targetLevel": 3, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 2 },
+      { "skillId": "docker", "targetLevel": 2, "weight": 1 },
+      { "skillId": "system_design", "targetLevel": 2, "weight": 2 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Backend Developer",
+      "Associate API Engineer",
+      "Node.js / Python Backend Trainee",
+      "SDE-1 (Backend)"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_be_1",
+        "title": "Rate-Limited URL Shortener Service",
+        "level": "beginner",
+        "skillIds": ["nodejs", "rest_apis", "databases"],
+        "description": "Implement a clean REST API that generates short codes, tracks click counts, and enforces per-IP rate limiting.",
+        "acceptanceCriteria": [
+          "Collision-safe short code generation",
+          "Sliding-window or token-bucket rate limiter",
+          "Input validation with clear 400/404/429 responses"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_be_2",
+        "title": "Idempotent Wallet & Ledger API",
+        "level": "intermediate",
+        "skillIds": ["backend_development", "sql", "databases", "rest_apis"],
+        "description": "Design a double-entry ledger API with transactional transfers and idempotency keys to prevent duplicate charges.",
+        "acceptanceCriteria": [
+          "ACID transaction handling for debit/credit pairs",
+          "Idempotency-Key header deduplication",
+          "Automated tests for concurrent insufficient-balance edge cases"
+        ],
+        "estimatedHours": 15
+      },
+      {
+        "id": "proj_be_3",
+        "title": "Containerized Webhook Relay & Retry Worker",
+        "level": "advanced",
+        "skillIds": ["backend_development", "docker", "system_design", "git"],
+        "description": "Build a reliable webhook delivery queue with exponential backoff retries, dead-letter logging, and Docker setup.",
+        "acceptanceCriteria": [
+          "HMAC signature verification helper",
+          "Retry schedule with dead-letter inspection endpoint",
+          "Dockerfile + docker-compose reproducible run"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "REST principles, idempotency, pagination, and rate limiting",
+      "SQL joins, transactions, ACID properties, and B-tree indexes",
+      "Authentication (sessions vs JWT) and password hashing",
+      "Caching strategies, queues, and handling traffic spikes",
+      "Error handling, structured logging, and unit/integration testing"
+    ]
+  },
+  {
+    "id": "software_engineer_dsa",
+    "teamId": "core_engineering",
+    "teamName": "Core Engineering",
+    "title": "Software Engineer (DSA focused)",
+    "summary": "Solve core algorithmic, systems, and object-oriented engineering problems with clean, tested code.",
+    "dayInLife": [
+      "Implement efficient data structures and core library logic with predictable time and space bounds.",
+      "Design modular object-oriented services and debug concurrency or memory issues.",
+      "Participate in rigorous code reviews focused on edge cases and maintainability."
+    ],
+    "interestTags": ["problem_solving", "building_products", "infrastructure"],
+    "skills": [
+      { "skillId": "dsa", "targetLevel": 4, "weight": 3 },
+      { "skillId": "oop", "targetLevel": 3, "weight": 3 },
+      { "skillId": "python", "targetLevel": 3, "weight": 2 },
+      { "skillId": "operating_systems", "targetLevel": 3, "weight": 2 },
+      { "skillId": "computer_networks", "targetLevel": 2, "weight": 2 },
+      { "skillId": "databases", "targetLevel": 2, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 2 },
+      { "skillId": "system_design", "targetLevel": 2, "weight": 2 }
+    ],
+    "entryTitlesIndia": [
+      "SDE-1",
+      "Graduate Software Engineer",
+      "Associate Software Developer",
+      "Software Engineering Intern"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_sde_1",
+        "title": "In-Memory LRU Cache & Rate Limiter Library",
+        "level": "beginner",
+        "skillIds": ["dsa", "oop", "python"],
+        "description": "Implement an O(1) LRU Cache using a hash map and doubly linked list with TTL expiry and full unit tests.",
+        "acceptanceCriteria": [
+          "O(1) get and put verified by timing/operation tests",
+          "Clean OOP interface with generics/typing",
+          "Edge-case suite (capacity 0/1, expired keys)"
+        ],
+        "estimatedHours": 8
+      },
+      {
+        "id": "proj_sde_2",
+        "title": "Mini Task Dependency Scheduler",
+        "level": "intermediate",
+        "skillIds": ["dsa", "oop", "git", "testing_qa"],
+        "description": "Build a DAG task runner supporting topological execution order, cycle detection, and priority queues.",
+        "acceptanceCriteria": [
+          "Detects and reports exact dependency cycles",
+          "Deterministic tie-breaking with min-heap",
+          "Comprehensive unit test coverage"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_sde_3",
+        "title": "Concurrent Log Search Indexer",
+        "level": "advanced",
+        "skillIds": ["dsa", "operating_systems", "system_design", "oop"],
+        "description": "Create an inverted index and prefix autocomplete engine over structured application logs with benchmarked query latency.",
+        "acceptanceCriteria": [
+          "Trie + inverted index implementation",
+          "Benchmark report comparing naive scan vs indexed query",
+          "Thread/async safety documented"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "Arrays, hashing, two pointers, sliding window, and binary search",
+      "Stacks, queues, trees, graphs (BFS/DFS), and dynamic programming basics",
+      "Time and space complexity analysis",
+      "OOP design principles (SOLID, encapsulation, polymorphism)",
+      "OS processes vs threads, deadlocks, memory management, and HTTP/TCP"
+    ]
+  },
+  {
+    "id": "data_engineer",
+    "teamId": "data_platform",
+    "teamName": "Data Platform",
+    "title": "Data Engineer",
+    "summary": "Build reliable ETL pipelines, clean data warehouses, and automated quality checks that power analytics and ML.",
+    "dayInLife": [
+      "Write Python and SQL ingestion jobs that normalize raw event feeds into clean tables.",
+      "Model star schemas, partition large tables, and handle late-arriving records.",
+      "Monitor pipeline failures and add automated schema and null-rate assertions."
+    ],
+    "interestTags": ["data", "infrastructure", "problem_solving"],
+    "skills": [
+      { "skillId": "python", "targetLevel": 3, "weight": 3 },
+      { "skillId": "sql", "targetLevel": 4, "weight": 3 },
+      { "skillId": "data_engineering_etl", "targetLevel": 3, "weight": 3 },
+      { "skillId": "data_warehousing", "targetLevel": 3, "weight": 3 },
+      { "skillId": "databases", "targetLevel": 3, "weight": 2 },
+      { "skillId": "linux", "targetLevel": 2, "weight": 2 },
+      { "skillId": "docker", "targetLevel": 2, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Data Engineer",
+      "Associate ETL Developer",
+      "Data Platform Intern",
+      "Analytics Engineer Trainee"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_de_1",
+        "title": "Idempotent CSV-to-SQLite Ingestion Pipeline",
+        "level": "beginner",
+        "skillIds": ["python", "sql", "data_engineering_etl"],
+        "description": "Write a Python pipeline that validates messy CSVs, deduplicates by natural key, and loads clean dimension and fact tables.",
+        "acceptanceCriteria": [
+          "Re-running the pipeline produces zero duplicate rows",
+          "Dead-letter quarantine file for malformed records",
+          "Row-count reconciliation summary"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_de_2",
+        "title": "Star Schema Retail Warehouse & Data Tests",
+        "level": "intermediate",
+        "skillIds": ["sql", "data_warehousing", "databases", "git"],
+        "description": "Transform raw order events into a star schema (dim_users, dim_products, fact_orders) with automated SQL quality checks.",
+        "acceptanceCriteria": [
+          "Clean ERD and DDL scripts",
+          "SQL assertions checking uniqueness, referential integrity, and non-negative amounts",
+          "Sample analytical queries running in < 100ms"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_de_3",
+        "title": "Containerized Daily Batch Pipeline",
+        "level": "advanced",
+        "skillIds": ["python", "data_engineering_etl", "docker", "linux"],
+        "description": "Package a multi-step extract-transform-load workflow in Docker with structured logging and incremental watermarks.",
+        "acceptanceCriteria": [
+          "Incremental watermark state persisted across runs",
+          "Dockerfile and reproducible test harness",
+          "Backfill CLI flag for date ranges"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "ETL vs ELT and idempotent pipeline design",
+      "Star schema vs snowflake schema and slowly changing dimensions",
+      "SQL window functions, CTEs, and query optimization",
+      "Handling duplicates, late-arriving data, and schema drift",
+      "Batch vs streaming trade-offs and partitioning"
+    ]
+  },
+  {
+    "id": "devops_cloud_engineer",
+    "teamId": "cloud",
+    "teamName": "Cloud Team",
+    "title": "DevOps/Cloud Engineer",
+    "summary": "Automate builds, containerize applications, manage cloud infrastructure, and keep deployments reliable.",
+    "dayInLife": [
+      "Write Dockerfiles and CI/CD workflows that test and ship code safely.",
+      "Debug Linux permissions, networking, and container health checks.",
+      "Monitor service uptime, alerts, and cloud resource costs."
+    ],
+    "interestTags": ["infrastructure", "problem_solving", "security"],
+    "skills": [
+      { "skillId": "linux", "targetLevel": 4, "weight": 3 },
+      { "skillId": "docker", "targetLevel": 4, "weight": 3 },
+      { "skillId": "cicd", "targetLevel": 3, "weight": 3 },
+      { "skillId": "cloud_basics", "targetLevel": 3, "weight": 3 },
+      { "skillId": "computer_networks", "targetLevel": 3, "weight": 2 },
+      { "skillId": "git", "targetLevel": 3, "weight": 2 },
+      { "skillId": "kubernetes", "targetLevel": 2, "weight": 2 },
+      { "skillId": "python", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior DevOps Engineer",
+      "Cloud Support Associate",
+      "Site Reliability Intern",
+      "Platform Engineer Trainee"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_cloud_1",
+        "title": "Multi-Stage Dockerfile & Healthcheck Kit",
+        "level": "beginner",
+        "skillIds": ["linux", "docker", "git"],
+        "description": "Containerize a web API using a non-root user and multi-stage build, shrinking image size and adding a healthcheck.",
+        "acceptanceCriteria": [
+          "Image size reduced by > 40% via multi-stage build",
+          "Runs as non-root user with explicit HEALTHCHECK",
+          "Clear troubleshooting runbook in README"
+        ],
+        "estimatedHours": 8
+      },
+      {
+        "id": "proj_cloud_2",
+        "title": "Automated CI/CD Pipeline with Rollback Gates",
+        "level": "intermediate",
+        "skillIds": ["cicd", "docker", "git", "cloud_basics"],
+        "description": "Create a GitHub Actions workflow running lint, tests, container build, and environment-gated deployment checks.",
+        "acceptanceCriteria": [
+          "PR check blocks merge on failing tests",
+          "Cached dependency installation",
+          "Zero secrets hardcoded in workflow YAML"
+        ],
+        "estimatedHours": 12
+      },
+      {
+        "id": "proj_cloud_3",
+        "title": "Kubernetes Microservice Manifest & Observability Setup",
+        "level": "advanced",
+        "skillIds": ["kubernetes", "docker", "cloud_basics", "computer_networks"],
+        "description": "Author Kubernetes Deployment, Service, ConfigMap, readiness/liveness probes, and HPA manifests for a 2-tier app.",
+        "acceptanceCriteria": [
+          "Resource requests/limits and probes configured",
+          "Zero-downtime rolling update strategy",
+          "Architecture diagram and failure recovery notes"
+        ],
+        "estimatedHours": 16
+      }
+    ],
+    "interviewTopics": [
+      "Linux processes, permissions, systemd, and troubleshooting commands",
+      "DNS, TCP/UDP, HTTP/TLS, load balancers, and reverse proxies",
+      "Docker layers, multi-stage builds, volumes, and bridge networking",
+      "CI/CD pipeline stages, blue-green vs canary deployments",
+      "Cloud IAM, VPC/subnets, and container orchestration basics"
+    ]
+  },
+  {
+    "id": "cybersecurity_analyst",
+    "teamId": "security",
+    "teamName": "Security Team",
+    "title": "Cybersecurity Analyst",
+    "summary": "Identify vulnerabilities in web apps, networks, and logs, and help teams ship secure systems by design.",
+    "dayInLife": [
+      "Audit pull requests and APIs for injection, broken access control, and exposed secrets.",
+      "Inspect network traffic and authentication logs for suspicious patterns.",
+      "Write clear remediation guides so developers can patch issues fast."
+    ],
+    "interestTags": ["security", "problem_solving", "infrastructure"],
+    "skills": [
+      { "skillId": "security_basics", "targetLevel": 4, "weight": 3 },
+      { "skillId": "web_security", "targetLevel": 4, "weight": 3 },
+      { "skillId": "network_security", "targetLevel": 3, "weight": 3 },
+      { "skillId": "computer_networks", "targetLevel": 3, "weight": 3 },
+      { "skillId": "linux", "targetLevel": 3, "weight": 2 },
+      { "skillId": "python", "targetLevel": 2, "weight": 2 },
+      { "skillId": "sql", "targetLevel": 2, "weight": 2 },
+      { "skillId": "communication", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Security Analyst",
+      "SOC Analyst L1",
+      "Application Security Intern",
+      "Cybersecurity Trainee"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_sec_1",
+        "title": "Auth Log Brute-Force & Anomaly Detector",
+        "level": "beginner",
+        "skillIds": ["python", "linux", "security_basics"],
+        "description": "Write a Python CLI parser for SSH/HTTP logs that flags credential stuffing bursts and outputs a triage report.",
+        "acceptanceCriteria": [
+          "Sliding time-window burst detection per IP",
+          "Clean JSON and markdown incident summary",
+          "Unit tests on sample attack logs"
+        ],
+        "estimatedHours": 9
+      },
+      {
+        "id": "proj_sec_2",
+        "title": "OWASP Top 10 Vulnerable-to-Patched Lab",
+        "level": "intermediate",
+        "skillIds": ["web_security", "sql", "security_basics"],
+        "description": "Document and patch 5 classic vulnerabilities (SQLi, XSS, IDOR, CSRF, weak hashing) in a small demo app with before/after tests.",
+        "acceptanceCriteria": [
+          "Parameterized queries and output encoding verified",
+          "Authorization check prevents IDOR across user IDs",
+          "Security test cases proving each fix"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_sec_3",
+        "title": "Static Secret & Dependency Risk Scanner",
+        "level": "advanced",
+        "skillIds": ["python", "security_basics", "network_security", "communication"],
+        "description": "Build a pre-commit scanner detecting API key patterns, insecure HTTP URLs, and risky config flags with severity triage.",
+        "acceptanceCriteria": [
+          "Low false-positive regex + entropy heuristics",
+          "Actionable remediation guidance per rule",
+          "CI exit-code integration"
+        ],
+        "estimatedHours": 16
+      }
+    ],
+    "interviewTopics": [
+      "OWASP Top 10: SQL injection, XSS, CSRF, SSRF, and IDOR",
+      "Symmetric vs asymmetric encryption, hashing (bcrypt/Argon2), and TLS handshake",
+      "TCP/IP, firewalls, ports, DNS, and HTTP security headers",
+      "SOC triage steps for phishing, brute force, and privilege escalation",
+      "Principle of least privilege and secrets management"
+    ]
+  },
+  {
+    "id": "mobile_developer",
+    "teamId": "mobile",
+    "teamName": "Mobile Team",
+    "title": "Mobile Developer",
+    "summary": "Build smooth, offline-tolerant mobile apps with intuitive navigation, native APIs, and crisp UI polish.",
+    "dayInLife": [
+      "Implement mobile screens, list virtualization, and responsive touch targets.",
+      "Integrate REST APIs with local caching so the app works reliably on patchy networks.",
+      "Profile frame drops, memory usage, and state restoration across app restarts."
+    ],
+    "interestTags": ["mobile", "design", "building_products"],
+    "skills": [
+      { "skillId": "mobile_development", "targetLevel": 4, "weight": 3 },
+      { "skillId": "cross_platform_mobile", "targetLevel": 3, "weight": 3 },
+      { "skillId": "javascript", "targetLevel": 3, "weight": 2 },
+      { "skillId": "typescript", "targetLevel": 2, "weight": 2 },
+      { "skillId": "oop", "targetLevel": 3, "weight": 2 },
+      { "skillId": "rest_apis", "targetLevel": 3, "weight": 2 },
+      { "skillId": "git", "targetLevel": 2, "weight": 2 },
+      { "skillId": "testing_qa", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Junior Mobile App Developer",
+      "Flutter / React Native Trainee",
+      "Android Developer Intern",
+      "Associate Mobile Engineer"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_mob_1",
+        "title": "Offline-Ready Expense Splitter UI",
+        "level": "beginner",
+        "skillIds": ["mobile_development", "javascript", "oop"],
+        "description": "Design a mobile-first expense tracker that splits group bills accurately and persists balances offline.",
+        "acceptanceCriteria": [
+          "Minimum 44px touch targets and clear empty states",
+          "Accurate debt-simplification calculation tested with unit tests",
+          "Persisted state across reloads"
+        ],
+        "estimatedHours": 10
+      },
+      {
+        "id": "proj_mob_2",
+        "title": "Commuter Bus & Metro Arrival App",
+        "level": "intermediate",
+        "skillIds": ["cross_platform_mobile", "rest_apis", "typescript"],
+        "description": "Create a cross-platform transit companion with favorite stops, pull-to-refresh, and stale-cache fallback.",
+        "acceptanceCriteria": [
+          "Graceful offline banner with cached timetable",
+          "Typed API client with retry handling",
+          "Smooth list rendering for 500+ stops"
+        ],
+        "estimatedHours": 14
+      },
+      {
+        "id": "proj_mob_3",
+        "title": "Habit Streak Coach with Local Notifications Plan",
+        "level": "advanced",
+        "skillIds": ["mobile_development", "cross_platform_mobile", "testing_qa", "git"],
+        "description": "Full mobile habit tracker with streak grace days, weekly heatmaps, and automated state reducer tests.",
+        "acceptanceCriteria": [
+          "Pure streak calculation engine with 100% test coverage",
+          "Accessible dark/light theme contrast",
+          "Demo video or APK/web build"
+        ],
+        "estimatedHours": 18
+      }
+    ],
+    "interviewTopics": [
+      "Mobile app lifecycle and state preservation",
+      "List virtualization (FlatList/RecyclerView) and 60fps rendering",
+      "Offline storage (SQLite/AsyncStorage) and sync conflicts",
+      "REST API pagination, caching, and error states on slow 3G",
+      "Responsive layouts across screen sizes and safe areas"
+    ]
+  },
+  {
+    "id": "technical_product_manager",
+    "teamId": "product",
+    "teamName": "Product Team",
+    "title": "Technical Product Manager",
+    "summary": "Define high-impact user problems, write crisp specs, align engineering sprints, and measure product outcomes.",
+    "dayInLife": [
+      "Analyze user funnel data in SQL to find where users get stuck and prioritize fixes.",
+      "Write clear PRDs with user stories, edge cases, and acceptance criteria.",
+      "Run sprint planning and trade-off discussions with designers and engineers."
+    ],
+    "interestTags": ["people", "business", "building_products", "data"],
+    "skills": [
+      { "skillId": "product_thinking", "targetLevel": 4, "weight": 3 },
+      { "skillId": "communication", "targetLevel": 4, "weight": 3 },
+      { "skillId": "agile_scrum", "targetLevel": 3, "weight": 3 },
+      { "skillId": "data_analysis", "targetLevel": 3, "weight": 2 },
+      { "skillId": "sql", "targetLevel": 2, "weight": 2 },
+      { "skillId": "rest_apis", "targetLevel": 2, "weight": 2 },
+      { "skillId": "system_design", "targetLevel": 2, "weight": 1 },
+      { "skillId": "data_visualization", "targetLevel": 2, "weight": 1 }
+    ],
+    "entryTitlesIndia": [
+      "Associate Product Manager (APM)",
+      "Product Analyst",
+      "Junior Technical PM",
+      "Product Management Intern"
+    ],
+    "projectIdeas": [
+      {
+        "id": "proj_pm_1",
+        "title": "Teardown & PRD: Improving First-Week Onboarding",
+        "level": "beginner",
+        "skillIds": ["product_thinking", "communication"],
+        "description": "Audit a real student app's onboarding drop-off, define a North Star metric, and write a 2-page PRD with wireframes and success metrics.",
+        "acceptanceCriteria": [
+          "Clear problem statement backed by funnel assumptions",
+          "Prioritized scope (Must/Should/Won't) with edge cases",
+          "Counter-metrics to prevent gaming"
+        ],
+        "estimatedHours": 8
+      },
+      {
+        "id": "proj_pm_2",
+        "title": "SQL Funnel Diagnosis & Experiment Spec",
+        "level": "intermediate",
+        "skillIds": ["sql", "data_analysis", "product_thinking", "agile_scrum"],
+        "description": "Query a product event dataset to isolate a checkout drop, then design an A/B test spec and 2-week engineering sprint plan.",
+        "acceptanceCriteria": [
+          "SQL queries identifying exact step drop-off",
+          "Hypothesis, primary metric, guardrail metric, and sample size notes",
+          "Sprint backlog broken into shippable tickets"
+        ],
+        "estimatedHours": 12
+      },
+      {
+        "id": "proj_pm_3",
+        "title": "API Integration Spec for Campus Payments",
+        "level": "advanced",
+        "skillIds": ["product_thinking", "rest_apis", "system_design", "communication"],
+        "description": "Author a technical PRD covering sequence flows, webhook failure states, SLA targets, and launch rollout checklist.",
+        "acceptanceCriteria": [
+          "Sequence diagram and error-state matrix",
+          "API contract expectations for engineering",
+          "Phased rollout & rollback plan"
+        ],
+        "estimatedHours": 16
+      }
+    ],
+    "interviewTopics": [
+      "Product design questions (CIRCLES / user segmentation / pain points)",
+      "Root-cause analysis when a core KPI drops 15%",
+      "Prioritization frameworks (RICE, impact vs effort)",
+      "Writing acceptance criteria and handling engineering trade-offs",
+      "Basic SQL querying and API/system architecture literacy"
+    ]
+  }
+]

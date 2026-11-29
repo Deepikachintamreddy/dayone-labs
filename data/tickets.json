@@ -1,0 +1,1116 @@
+[
+  {
+    "id": "DL-101",
+    "teamId": "ai",
+    "skillIds": ["python", "basic_mathematics"],
+    "level": 1,
+    "type": "python",
+    "title": "Clean & Normalize Sensor Readings",
+    "context": "Our ML ingestion script receives raw temperature readings with None values and out-of-range spikes (> 120). Write clean_readings(values) that drops None values and numbers > 120 or < -50, and returns the rounded mean to 2 decimal places (return 0.0 if empty).",
+    "starterCode": "def clean_readings(values):\n    # Filter out None and values < -50 or > 120, then return round(mean, 2)\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert clean_readings([20, 30, None, 200, 40]) == 30.0",
+        "assert clean_readings([None, -60, 150]) == 0.0",
+        "assert clean_readings([22.333, 24.667]) == 23.5",
+        "assert clean_readings([]) == 0.0"
+      ]
+    },
+    "referenceSolution": "def clean_readings(values):\n    valid = [v for v in values if v is not None and -50 <= v <= 120]\n    if not valid:\n        return 0.0\n    return round(sum(valid) / len(valid), 2)\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["python-lists", "filtering", "edge-cases"]
+  },
+  {
+    "id": "DL-102",
+    "teamId": "ai",
+    "skillIds": ["python", "data_analysis"],
+    "level": 2,
+    "type": "python",
+    "title": "Deduplicate Customer Records by Email",
+    "context": "The marketing team's customer list has duplicate rows with different timestamps. Write dedupe(rows) where each row is a dict with 'email', 'name', and 'updated_at' (int). Keep only the record with the highest updated_at per lowercased email, sorted alphabetically by email.",
+    "starterCode": "def dedupe(rows):\n    # Keep latest record per case-insensitive email, sorted by email\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "res = dedupe([{'email': 'A@x.com', 'name': 'Old', 'updated_at': 1}, {'email': 'a@x.com', 'name': 'New', 'updated_at': 5}, {'email': 'b@x.com', 'name': 'B', 'updated_at': 2}])",
+        "assert len(res) == 2",
+        "assert res[0]['name'] == 'New' and res[0]['email'] == 'a@x.com'",
+        "assert res[1]['email'] == 'b@x.com'",
+        "assert dedupe([]) == []"
+      ]
+    },
+    "referenceSolution": "def dedupe(rows):\n    latest = {}\n    for row in rows:\n        key = row['email'].strip().lower()\n        if key not in latest or row['updated_at'] > latest[key]['updated_at']:\n            latest[key] = {**row, 'email': key}\n    return [latest[k] for k in sorted(latest.keys())]\n",
+    "estimatedMinutes": 20,
+    "conceptTags": ["dictionaries", "deduplication", "sorting"]
+  },
+  {
+    "id": "DL-103",
+    "teamId": "ai",
+    "skillIds": ["ml_fundamentals", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Compute Classification Accuracy & Precision",
+    "context": "Before wiring scikit-learn metrics into our evaluation job, write eval_metrics(y_true, y_pred) for binary labels (0 or 1). Return a tuple (accuracy, precision) rounded to 3 decimals. If predicted positives == 0, precision should be 0.0.",
+    "starterCode": "def eval_metrics(y_true, y_pred):\n    # Return (accuracy, precision) rounded to 3 decimal places\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert eval_metrics([1, 0, 1, 1], [1, 0, 0, 1]) == (0.75, 1.0)",
+        "assert eval_metrics([1, 0, 0, 0], [1, 1, 0, 0]) == (0.75, 0.5)",
+        "assert eval_metrics([1, 1], [0, 0]) == (0.0, 0.0)"
+      ]
+    },
+    "referenceSolution": "def eval_metrics(y_true, y_pred):\n    if not y_true:\n        return (0.0, 0.0)\n    correct = sum(1 for t, p in zip(y_true, y_pred) if t == p)\n    tp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)\n    pred_pos = sum(1 for p in y_pred if p == 1)\n    acc = round(correct / len(y_true), 3)\n    prec = round(tp / pred_pos, 3) if pred_pos > 0 else 0.0\n    return (acc, prec)\n",
+    "estimatedMinutes": 20,
+    "conceptTags": ["classification-metrics", "confusion-matrix"]
+  },
+  {
+    "id": "DL-104",
+    "teamId": "ai",
+    "skillIds": ["ml_fundamentals", "statistics"],
+    "level": 3,
+    "type": "python",
+    "title": "Deterministic Train/Test Split",
+    "context": "A teammate's evaluation script leaks data because it doesn't split deterministically. Write train_test_split(items, test_ratio) that takes a list and a float test_ratio (0 < test_ratio < 1), computes split_idx = int(len(items) * (1 - test_ratio)), and returns (items[:split_idx], items[split_idx:]).",
+    "starterCode": "def train_test_split(items, test_ratio):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "tr, te = train_test_split([1, 2, 3, 4, 5], 0.2)",
+        "assert tr == [1, 2, 3, 4] and te == [5]",
+        "tr2, te2 = train_test_split(list(range(10)), 0.3)",
+        "assert len(tr2) == 7 and len(te2) == 3"
+      ]
+    },
+    "referenceSolution": "def train_test_split(items, test_ratio):\n    split_idx = int(len(items) * (1 - test_ratio))\n    return (items[:split_idx], items[split_idx:])\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["train-test-split", "data-leakage"]
+  },
+  {
+    "id": "DL-105",
+    "teamId": "ai",
+    "skillIds": ["linear_algebra", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Vector Cosine Similarity for Embeddings",
+    "context": "Our semantic search prototype compares document vectors. Write cosine_similarity(a, b) returning the dot product divided by the product of L2 norms, rounded to 4 decimal places. Return 0.0 if either vector has zero norm.",
+    "starterCode": "import math\n\ndef cosine_similarity(a, b):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert cosine_similarity([1, 0], [1, 0]) == 1.0",
+        "assert cosine_similarity([1, 0], [0, 1]) == 0.0",
+        "assert cosine_similarity([1, 2, 3], [2, 4, 6]) == 1.0",
+        "assert cosine_similarity([0, 0], [1, 2]) == 0.0"
+      ]
+    },
+    "referenceSolution": "import math\n\ndef cosine_similarity(a, b):\n    norm_a = math.sqrt(sum(x * x for x in a))\n    norm_b = math.sqrt(sum(y * y for y in b))\n    if norm_a == 0 or norm_b == 0:\n        return 0.0\n    dot = sum(x * y for x, y in zip(a, b))\n    return round(dot / (norm_a * norm_b), 4)\n",
+    "estimatedMinutes": 20,
+    "conceptTags": ["cosine-similarity", "vectors", "embeddings"]
+  },
+  {
+    "id": "DL-106",
+    "teamId": "ai",
+    "skillIds": ["ml_fundamentals", "deep_learning_basics"],
+    "level": 3,
+    "type": "written",
+    "title": "Diagnose Overfitting in Campus Placement Model",
+    "context": "An intern trained a decision tree with unlimited depth on 400 student records. Training accuracy is 99.5%, but validation accuracy is 61.0%. Explain why this happens (bias vs variance) and propose 3 concrete fixes before shipping.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["overfitting", "variance", "depth", "validation"],
+      "minWords": 45
+    },
+    "referenceSolution": "The model is suffering from overfitting and high variance because an unrestricted decision tree memorizes noise in the small 400-row training set rather than generalizable patterns. To fix this: (1) limit tree complexity with max_depth or min_samples_leaf, (2) use k-fold cross-validation to tune hyperparameters reliably on small data, and (3) try regularized or ensemble models like Random Forest or Logistic Regression with L2 regularization.",
+    "rubric": [
+      "Correctly identifies overfitting / high variance",
+      "Explains why small dataset + unlimited depth memorizes noise",
+      "Proposes at least 3 valid technical mitigations (max_depth, pruning, cross-validation, regularization, more data)"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["overfitting", "bias-variance", "regularization"]
+  },
+  {
+    "id": "DL-107",
+    "teamId": "ai",
+    "skillIds": ["deep_learning_basics", "nlp_llm_basics"],
+    "level": 3,
+    "type": "python",
+    "title": "Implement Softmax Probabilities",
+    "context": "Our classifier outputs raw logits and needs calibrated probabilities. Write softmax(logits) using the max-subtraction trick for numerical stability, rounding each probability to 4 decimal places.",
+    "starterCode": "import math\n\ndef softmax(logits):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert softmax([0, 0]) == [0.5, 0.5]",
+        "res = softmax([2.0, 1.0, 0.1])",
+        "assert abs(sum(res) - 1.0) < 0.01",
+        "assert res[0] > res[1] > res[2]",
+        "assert softmax([1000, 1000]) == [0.5, 0.5]"
+      ]
+    },
+    "referenceSolution": "import math\n\ndef softmax(logits):\n    if not logits:\n        return []\n    m = max(logits)\n    exps = [math.exp(x - m) for x in logits]\n    total = sum(exps)\n    return [round(e / total, 4) for e in exps]\n",
+    "estimatedMinutes": 20,
+    "conceptTags": ["softmax", "numerical-stability", "neural-networks"]
+  },
+  {
+    "id": "DL-108",
+    "teamId": "data",
+    "skillIds": ["sql"],
+    "level": 1,
+    "type": "sql",
+    "title": "Active Pro Users by City",
+    "context": "Product needs a breakdown of active 'pro' plan users per city. Query the users table to return city and user_count for users where plan = 'pro' and is_active = 1, ordered by user_count DESC, city ASC.",
+    "starterCode": "SELECT city, COUNT(*) AS user_count\nFROM users\n-- filter active pro users and group by city\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, city TEXT, plan TEXT, is_active INTEGER);",
+      "seedSql": "INSERT INTO users VALUES (1,'Asha','Bengaluru','pro',1),(2,'Rohan','Bengaluru','pro',1),(3,'Neha','Pune','pro',1),(4,'Vikram','Pune','free',1),(5,'Kiran','Delhi','pro',0),(6,'Megha','Mumbai','pro',1);",
+      "ordered": true,
+      "expectedColumns": ["city", "user_count"],
+      "expectedRows": [
+        ["Bengaluru", 2],
+        ["Mumbai", 1],
+        ["Pune", 1]
+      ]
+    },
+    "referenceSolution": "SELECT city, COUNT(*) AS user_count FROM users WHERE plan = 'pro' AND is_active = 1 GROUP BY city ORDER BY user_count DESC, city ASC;",
+    "estimatedMinutes": 12,
+    "conceptTags": ["sql-where", "group-by", "order-by"]
+  },
+  {
+    "id": "DL-207",
+    "teamId": "data",
+    "skillIds": ["sql", "data_analysis"],
+    "level": 2,
+    "type": "sql",
+    "title": "Top Customers by Completed Spend (SQL Joins)",
+    "context": "Finance needs total completed spend per customer. Join customers and orders, include only orders with status = 'completed', and return customer_name and total_spend (SUM of amount) for customers with total_spend >= 1000, ordered by total_spend DESC.",
+    "starterCode": "SELECT c.name AS customer_name, SUM(o.amount) AS total_spend\nFROM customers c\n-- join orders and filter completed\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER, status TEXT);",
+      "seedSql": "INSERT INTO customers VALUES (1,'Ananya'),(2,'Kabir'),(3,'Zoya'); INSERT INTO orders VALUES (10,1,700,'completed'),(11,1,500,'completed'),(12,2,900,'completed'),(13,2,400,'cancelled'),(14,3,1500,'completed');",
+      "ordered": true,
+      "expectedColumns": ["customer_name", "total_spend"],
+      "expectedRows": [
+        ["Zoya", 1500],
+        ["Ananya", 1200]
+      ]
+    },
+    "referenceSolution": "SELECT c.name AS customer_name, SUM(o.amount) AS total_spend FROM customers c INNER JOIN orders o ON c.id = o.customer_id WHERE o.status = 'completed' GROUP BY c.id, c.name HAVING SUM(o.amount) >= 1000 ORDER BY total_spend DESC;",
+    "estimatedMinutes": 18,
+    "conceptTags": ["sql-joins", "having", "aggregation"]
+  },
+  {
+    "id": "DL-109",
+    "teamId": "data",
+    "skillIds": ["statistics", "probability", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Sample Mean, Variance & Z-Score Check",
+    "context": "Write summarize_scores(nums) returning a dict {'mean': float, 'std': float} using population standard deviation, rounded to 2 decimal places. If empty, return {'mean': 0.0, 'std': 0.0}.",
+    "starterCode": "import math\n\ndef summarize_scores(nums):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert summarize_scores([2, 4, 4, 4, 5, 5, 7, 9]) == {'mean': 5.0, 'std': 2.0}",
+        "assert summarize_scores([10, 10]) == {'mean': 10.0, 'std': 0.0}",
+        "assert summarize_scores([]) == {'mean': 0.0, 'std': 0.0}"
+      ]
+    },
+    "referenceSolution": "import math\n\ndef summarize_scores(nums):\n    if not nums:\n        return {'mean': 0.0, 'std': 0.0}\n    mean = sum(nums) / len(nums)\n    var = sum((x - mean) ** 2 for x in nums) / len(nums)\n    return {'mean': round(mean, 2), 'std': round(math.sqrt(var), 2)}\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["mean", "standard-deviation", "descriptive-stats"]
+  },
+  {
+    "id": "DL-110",
+    "teamId": "data",
+    "skillIds": ["probability", "basic_mathematics"],
+    "level": 2,
+    "type": "python",
+    "title": "Bayes Rule Spam Probability",
+    "context": "Write posterior_spam(p_spam, p_word_given_spam, p_word_given_ham) implementing Bayes' theorem P(Spam | Word), rounded to 4 decimal places.",
+    "starterCode": "def posterior_spam(p_spam, p_word_given_spam, p_word_given_ham):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert posterior_spam(0.2, 0.8, 0.1) == 0.6667",
+        "assert posterior_spam(0.5, 0.5, 0.5) == 0.5",
+        "assert posterior_spam(0.0, 0.9, 0.1) == 0.0"
+      ]
+    },
+    "referenceSolution": "def posterior_spam(p_spam, p_word_given_spam, p_word_given_ham):\n    num = p_word_given_spam * p_spam\n    den = num + p_word_given_ham * (1 - p_spam)\n    if den == 0:\n        return 0.0\n    return round(num / den, 4)\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["bayes-theorem", "conditional-probability"]
+  },
+  {
+    "id": "DL-111",
+    "teamId": "data",
+    "skillIds": ["sql", "data_analysis"],
+    "level": 3,
+    "type": "sql",
+    "title": "Detect Users with Zero Orders (LEFT JOIN)",
+    "context": "Marketing wants to re-engage signed-up users who never placed an order. Return id and name from users who have no matching row in orders, ordered by id ASC.",
+    "starterCode": "SELECT u.id, u.name\nFROM users u\n-- find users with no orders\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT); CREATE TABLE orders (id INTEGER PRIMARY KEY, user_id INTEGER, total INTEGER);",
+      "seedSql": "INSERT INTO users VALUES (1,'Dev'),(2,'Isha'),(3,'Tara'),(4,'Om'); INSERT INTO orders VALUES (1,1,200),(2,3,450);",
+      "ordered": true,
+      "expectedColumns": ["id", "name"],
+      "expectedRows": [
+        [2, "Isha"],
+        [4, "Om"]
+      ]
+    },
+    "referenceSolution": "SELECT u.id, u.name FROM users u LEFT JOIN orders o ON u.id = o.user_id WHERE o.id IS NULL ORDER BY u.id ASC;",
+    "estimatedMinutes": 15,
+    "conceptTags": ["left-join", "null-filtering"]
+  },
+  {
+    "id": "DL-112",
+    "teamId": "data",
+    "skillIds": ["data_visualization", "excel_sheets", "communication"],
+    "level": 1,
+    "type": "written",
+    "title": "Choose Charts & Investigate a Funnel Drop",
+    "context": "Weekly signups stayed flat at 4,000, but Day-1 activation dropped from 52% to 31% right after a mobile app release. Explain which charts you would build and the exact 3 slices you would check first to isolate the root cause.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["line", "funnel", "platform", "version"],
+      "minWords": 45
+    },
+    "referenceSolution": "I would plot a daily line chart of activation rate annotated with the release date and a step-by-step funnel bar chart comparing pre-release vs post-release conversion. To isolate the root cause, I would segment by (1) app version, (2) platform (Android vs iOS/web), and (3) signup source or device tier to confirm whether a bug in the new mobile release broke a specific onboarding step.",
+    "rubric": [
+      "Selects appropriate charts (time-series line chart and funnel/bar chart)",
+      "Checks segmentation by platform, app version, and funnel step",
+      "Connects findings to an actionable recommendation"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["funnel-analysis", "data-storytelling", "root-cause"]
+  },
+  {
+    "id": "DL-113",
+    "teamId": "web_platform",
+    "skillIds": ["html"],
+    "level": 1,
+    "type": "html",
+    "title": "Accessible Candidate Profile Card",
+    "context": "Build a clean semantic profile card inside <main class=\"profile-card\"> containing an <h1> with text 'Aarav Sharma', a <p class=\"role\"> with 'Frontend Intern', and an <a class=\"portfolio-link\" href=\"https://dayone.dev\">View Portfolio</a>.",
+    "starterCode": "<main class=\"profile-card\">\n  <!-- Add h1, p.role, and a.portfolio-link -->\n</main>\n",
+    "hiddenTests": {
+      "kind": "html",
+      "checks": [
+        { "name": "Has main.profile-card", "selector": "main.profile-card", "check": "exists" },
+        { "name": "Has h1 inside card", "selector": "main.profile-card h1", "check": "text_includes", "value": "Aarav" },
+        { "name": "Has p.role", "selector": "p.role", "check": "text_includes", "value": "Frontend Intern" },
+        { "name": "Link has href", "selector": "a.portfolio-link", "check": "attr_equals", "attr": "href", "value": "https://dayone.dev" }
+      ]
+    },
+    "referenceSolution": "<main class=\"profile-card\">\n  <h1>Aarav Sharma</h1>\n  <p class=\"role\">Frontend Intern</p>\n  <a class=\"portfolio-link\" href=\"https://dayone.dev\">View Portfolio</a>\n</main>\n",
+    "estimatedMinutes": 12,
+    "conceptTags": ["semantic-html", "links", "classes"]
+  },
+  {
+    "id": "DL-114",
+    "teamId": "web_platform",
+    "skillIds": ["html"],
+    "level": 2,
+    "type": "html",
+    "title": "Accessible Bug Report Form",
+    "context": "Create a bug report <form id=\"bug-form\"> with a <label for=\"title-input\">, a required text <input id=\"title-input\" name=\"title\" required>, a <select id=\"severity\" name=\"severity\"> with at least 2 options, and a <button type=\"submit\">Submit Bug</button>.",
+    "starterCode": "<form id=\"bug-form\">\n  <!-- Add accessible label, required input, select, and submit button -->\n</form>\n",
+    "hiddenTests": {
+      "kind": "html",
+      "checks": [
+        { "name": "Form exists", "selector": "form#bug-form", "check": "exists" },
+        { "name": "Label points to title-input", "selector": "label[for='title-input']", "check": "exists" },
+        { "name": "Input is required", "selector": "input#title-input[required]", "check": "exists" },
+        { "name": "At least 2 severity options", "selector": "select#severity option", "check": "count_min", "value": 2 },
+        { "name": "Submit button present", "selector": "button[type='submit']", "check": "text_includes", "value": "Submit" }
+      ]
+    },
+    "referenceSolution": "<form id=\"bug-form\">\n  <label for=\"title-input\">Bug Title</label>\n  <input id=\"title-input\" name=\"title\" type=\"text\" required />\n  <label for=\"severity\">Severity</label>\n  <select id=\"severity\" name=\"severity\">\n    <option value=\"low\">Low</option>\n    <option value=\"high\">High</option>\n  </select>\n  <button type=\"submit\">Submit Bug</button>\n</form>\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["html-forms", "accessibility", "validation"]
+  },
+  {
+    "id": "DL-115",
+    "teamId": "web_platform",
+    "skillIds": ["css", "html"],
+    "level": 2,
+    "type": "html",
+    "title": "Flexbox Sprint Status Header",
+    "context": "Style <header class=\"sprint-bar\"> using CSS Flexbox so items align cleanly in a horizontal row with space-between. Add <span class=\"badge\">Active</span> and <button class=\"cta\">Start Ticket</button> inside it.",
+    "starterCode": "<style>\n  .sprint-bar {\n    /* Add flex layout */\n  }\n</style>\n<header class=\"sprint-bar\">\n  <span class=\"badge\">Active</span>\n  <button class=\"cta\">Start Ticket</button>\n</header>\n",
+    "hiddenTests": {
+      "kind": "html",
+      "checks": [
+        { "name": "Header exists", "selector": "header.sprint-bar", "check": "exists" },
+        { "name": "Uses display flex", "selector": "header.sprint-bar", "check": "style_equals", "styleProp": "display", "value": "flex" },
+        { "name": "Uses space-between", "selector": "header.sprint-bar", "check": "style_equals", "styleProp": "justifyContent", "value": "space-between" },
+        { "name": "Has badge text", "selector": ".sprint-bar .badge", "check": "text_includes", "value": "Active" }
+      ]
+    },
+    "referenceSolution": "<style>\n  .sprint-bar {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding: 12px 16px;\n  }\n</style>\n<header class=\"sprint-bar\">\n  <span class=\"badge\">Active</span>\n  <button class=\"cta\">Start Ticket</button>\n</header>\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["css-flexbox", "layout", "alignment"]
+  },
+  {
+    "id": "DL-116",
+    "teamId": "web_platform",
+    "skillIds": ["css", "html"],
+    "level": 3,
+    "type": "html",
+    "title": "CSS Grid Dashboard Metrics Row",
+    "context": "Create a 3-column CSS Grid container <section class=\"metrics-grid\"> with display: grid and 3 <article class=\"metric-card\"> items showing KPI titles.",
+    "starterCode": "<style>\n  .metrics-grid {\n    /* Set display grid and gap */\n  }\n</style>\n<section class=\"metrics-grid\">\n  <!-- Add 3 article.metric-card elements -->\n</section>\n",
+    "hiddenTests": {
+      "kind": "html",
+      "checks": [
+        { "name": "Grid container exists", "selector": "section.metrics-grid", "check": "exists" },
+        { "name": "Uses display grid", "selector": "section.metrics-grid", "check": "style_equals", "styleProp": "display", "value": "grid" },
+        { "name": "Has 3 metric cards", "selector": "section.metrics-grid article.metric-card", "check": "count_min", "value": 3 }
+      ]
+    },
+    "referenceSolution": "<style>\n  .metrics-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 16px;\n  }\n</style>\n<section class=\"metrics-grid\">\n  <article class=\"metric-card\">Readiness: 64%</article>\n  <article class=\"metric-card\">Tickets: 5</article>\n  <article class=\"metric-card\">Streak: 4d</article>\n</section>\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["css-grid", "dashboard-layout"]
+  },
+  {
+    "id": "DL-117",
+    "teamId": "web_platform",
+    "skillIds": ["javascript"],
+    "level": 1,
+    "type": "javascript",
+    "title": "Group Tickets by Status",
+    "context": "Our board view needs ticket counts per status. Write countByStatus(tickets) that takes an array of objects { id, status } and returns an object mapping each status to its count, e.g. { todo: 2, done: 1 }.",
+    "starterCode": "function countByStatus(tickets) {\n  // Return { status: count }\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "countByStatus",
+      "cases": [
+        { "name": "Counts mixed statuses", "args": [[{ "id": 1, "status": "todo" }, { "id": 2, "status": "done" }, { "id": 3, "status": "todo" }]], "expected": { "todo": 2, "done": 1 } },
+        { "name": "Handles empty array", "args": [[]], "expected": {} }
+      ]
+    },
+    "referenceSolution": "function countByStatus(tickets) {\n  const counts = {};\n  for (const t of tickets) {\n    counts[t.status] = (counts[t.status] || 0) + 1;\n  }\n  return counts;\n}\n",
+    "estimatedMinutes": 12,
+    "conceptTags": ["arrays", "objects", "aggregation"]
+  },
+  {
+    "id": "DL-118",
+    "teamId": "web_platform",
+    "skillIds": ["javascript", "react"],
+    "level": 2,
+    "type": "javascript",
+    "title": "Filter & Sort Search Results",
+    "context": "Build the helper behind our skill search input. Write filterSkills(skills, query) where skills is [{ id, name, hours }]. Match query case-insensitively on name, and return matching items sorted by hours ASC, then name ASC.",
+    "starterCode": "function filterSkills(skills, query) {\n  // Case-insensitive match on name, sorted by hours ASC then name ASC\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "filterSkills",
+      "cases": [
+        {
+          "name": "Matches and sorts",
+          "args": [[{ "id": "1", "name": "Data Analysis", "hours": 5 }, { "id": "2", "name": "Databases", "hours": 4 }, { "id": "3", "name": "Git", "hours": 3 }], "data"],
+          "expected": [{ "id": "2", "name": "Databases", "hours": 4 }, { "id": "1", "name": "Data Analysis", "hours": 5 }]
+        },
+        {
+          "name": "Empty query returns all sorted",
+          "args": [[{ "id": "a", "name": "SQL", "hours": 4 }, { "id": "b", "name": "Git", "hours": 3 }], ""],
+          "expected": [{ "id": "b", "name": "Git", "hours": 3 }, { "id": "a", "name": "SQL", "hours": 4 }]
+        }
+      ]
+    },
+    "referenceSolution": "function filterSkills(skills, query) {\n  const q = query.trim().toLowerCase();\n  return skills\n    .filter((s) => s.name.toLowerCase().includes(q))\n    .slice()\n    .sort((a, b) => a.hours - b.hours || a.name.localeCompare(b.name));\n}\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["array-filter", "sorting", "search"]
+  },
+  {
+    "id": "DL-119",
+    "teamId": "web_platform",
+    "skillIds": ["javascript", "rest_apis"],
+    "level": 3,
+    "type": "javascript",
+    "title": "Async Retry Helper with Fallback",
+    "context": "Our API client needs resilience against transient errors. Write async function runWithRetry(tasks) where tasks is an array of zero-arg async functions returning numbers; execute them sequentially with Promise.resolve/await and return the sum of all resolved values (ignore rejected tasks by treating them as 0).",
+    "starterCode": "async function runWithRetry(tasks) {\n  // Await each task safely; treat rejected tasks as 0 and return total sum\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "runWithRetry",
+      "cases": [
+        { "name": "Sums resolved numbers", "args": [[10, 20, 5]], "expected": 35 },
+        { "name": "Empty list returns 0", "args": [[]], "expected": 0 }
+      ]
+    },
+    "referenceSolution": "async function runWithRetry(tasks) {\n  let total = 0;\n  for (const item of tasks) {\n    try {\n      const val = typeof item === 'function' ? await item() : await Promise.resolve(item);\n      if (typeof val === 'number') total += val;\n    } catch {\n      total += 0;\n    }\n  }\n  return total;\n}\n",
+    "estimatedMinutes": 20,
+    "conceptTags": ["async-await", "promises", "error-handling"]
+  },
+  {
+    "id": "DL-120",
+    "teamId": "web_platform",
+    "skillIds": ["rest_apis", "backend_development"],
+    "level": 2,
+    "type": "written",
+    "title": "Design Pagination & Error Contract for /api/tickets",
+    "context": "Our frontend team needs a GET /api/tickets endpoint supporting team filtering and cursor or page pagination, plus clean HTTP status codes for invalid queries. Specify the query params, response JSON shape, status codes (200, 400, 404, 500), and validation rules.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["400", "200", "limit", "cursor"],
+      "minWords": 45
+    },
+    "referenceSolution": "GET /api/tickets accepts optional query params: teamId, limit (default 20, max 100), and cursor (or page). Return 200 OK with { items: [...], nextCursor, total }. Return 400 Bad Request with a structured { error, field } payload if limit is negative or teamId is unknown. Return 404 for single-ticket lookups that do not exist, and 500 only on unexpected server errors without leaking stack traces.",
+    "rubric": [
+      "Defines clear query parameters for filtering and pagination",
+      "Provides consistent JSON response shape",
+      "Maps HTTP status codes (200, 400, 404) accurately"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["rest-api-design", "http-status-codes", "pagination"]
+  },
+  {
+    "id": "DL-121",
+    "teamId": "web_platform",
+    "skillIds": ["databases", "sql"],
+    "level": 3,
+    "type": "design",
+    "title": "Design Schema for Course Enrollments & Certificates",
+    "context": "Design a normalized relational schema (tables, primary keys, foreign keys, unique constraints, and indexes) for students, courses, enrollments, and completion certificates so a student cannot enroll twice in the same course.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "design",
+      "requiredKeywords": ["primary key", "foreign key", "unique", "index"],
+      "minWords": 50
+    },
+    "referenceSolution": "Create four tables: students (id primary key, email unique, name), courses (id primary key, slug unique, title), enrollments (id primary key, student_id foreign key -> students.id, course_id foreign key -> courses.id, enrolled_at, status, with a composite unique(student_id, course_id) constraint), and certificates (id primary key, enrollment_id foreign key unique -> enrollments.id, issued_at, code unique). Add an index on enrollments(student_id) and enrollments(course_id) for fast lookup.",
+    "rubric": [
+      "Normalized tables with explicit primary keys and foreign keys",
+      "Composite unique constraint on (student_id, course_id)",
+      "Includes sensible indexes for common queries"
+    ],
+    "estimatedMinutes": 20,
+    "conceptTags": ["schema-design", "normalization", "constraints"]
+  },
+  {
+    "id": "DL-122",
+    "teamId": "web_platform",
+    "skillIds": ["react", "typescript"],
+    "level": 2,
+    "type": "written",
+    "title": "Fix Stale State & Missing Keys in React List",
+    "context": "A teammate used array index as the React key in an editable todo list and mutated state directly with items.push(newItem) before calling setItems(items). Explain both bugs and show the right TypeScript/React fix.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["key", "immutability", "re-render", "id"],
+      "minWords": 40
+    },
+    "referenceSolution": "Mutating the existing array fails React's shallow reference check, so React may skip a re-render. Instead, create a new array with setItems(prev => [...prev, newItem]) to preserve immutability. Second, using array index as key causes DOM/input state bugs when items are reordered or deleted; use a stable unique id on each item as the key.",
+    "rubric": [
+      "Explains reference equality / immutability for setItems",
+      "Explains why index keys break on reorder/delete",
+      "Shows functional immutable update and stable id key"
+    ],
+    "estimatedMinutes": 12,
+    "conceptTags": ["react-state", "keys", "immutability"]
+  },
+  {
+    "id": "DL-123",
+    "teamId": "web_platform",
+    "skillIds": ["nodejs", "backend_development"],
+    "level": 2,
+    "type": "javascript",
+    "title": "Validate Request Payload Safely",
+    "context": "Write validateSignup(body) that checks body is a non-null object with a non-empty string name and valid email containing '@', and integer hours between 2 and 40. Return { valid: true } or { valid: false, error: '...' }.",
+    "starterCode": "function validateSignup(body) {\n  // Validate name, email, hours (2..40)\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "validateSignup",
+      "cases": [
+        { "name": "Valid payload", "args": [{ "name": "Riya", "email": "riya@dayone.dev", "hours": 10 }], "expected": { "valid": true } },
+        { "name": "Rejects low hours", "args": [{ "name": "Riya", "email": "riya@dayone.dev", "hours": 1 }], "expected": { "valid": false, "error": "hours must be between 2 and 40" } }
+      ]
+    },
+    "referenceSolution": "function validateSignup(body) {\n  if (!body || typeof body !== 'object') return { valid: false, error: 'invalid body' };\n  if (typeof body.name !== 'string' || !body.name.trim()) return { valid: false, error: 'name is required' };\n  if (typeof body.email !== 'string' || !body.email.includes('@')) return { valid: false, error: 'valid email is required' };\n  if (typeof body.hours !== 'number' || body.hours < 2 || body.hours > 40) return { valid: false, error: 'hours must be between 2 and 40' };\n  return { valid: true };\n}\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["input-validation", "api-guards"]
+  },
+  {
+    "id": "DL-124",
+    "teamId": "core_engineering",
+    "skillIds": ["dsa", "python"],
+    "level": 1,
+    "type": "python",
+    "title": "Two Sum with Hash Map (O(n))",
+    "context": "Write two_sum(nums, target) that returns the sorted pair of indices [i, j] (i < j) whose elements add up to target, in O(n) time using a dictionary. Return [] if no pair exists.",
+    "starterCode": "def two_sum(nums, target):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert two_sum([2, 7, 11, 15], 9) == [0, 1]",
+        "assert two_sum([3, 2, 4], 6) == [1, 2]",
+        "assert two_sum([1, 2, 3], 10) == []"
+      ]
+    },
+    "referenceSolution": "def two_sum(nums, target):\n    seen = {}\n    for i, num in enumerate(nums):\n        need = target - num\n        if need in seen:\n            return [seen[need], i]\n        seen[num] = i\n    return []\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["hashing", "arrays", "time-complexity"]
+  },
+  {
+    "id": "DL-125",
+    "teamId": "core_engineering",
+    "skillIds": ["dsa", "javascript"],
+    "level": 2,
+    "type": "javascript",
+    "title": "Two Pointers: Deduplicate Sorted Array Length",
+    "context": "Given a sorted integer array nums, write uniqueCount(nums) using two pointers (O(1) extra space) to return the count of unique elements.",
+    "starterCode": "function uniqueCount(nums) {\n  // Use two pointers on sorted array\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "uniqueCount",
+      "cases": [
+        { "name": "Counts unique in sorted list", "args": [[1, 1, 2, 2, 3]], "expected": 3 },
+        { "name": "Empty array", "args": [[]], "expected": 0 },
+        { "name": "Single item", "args": [[7]], "expected": 1 }
+      ]
+    },
+    "referenceSolution": "function uniqueCount(nums) {\n  if (nums.length === 0) return 0;\n  let slow = 0;\n  for (let fast = 1; fast < nums.length; fast++) {\n    if (nums[fast] !== nums[slow]) {\n      slow++;\n      nums[slow] = nums[fast];\n    }\n  }\n  return slow + 1;\n}\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["two-pointers", "arrays", "space-complexity"]
+  },
+  {
+    "id": "DL-126",
+    "teamId": "core_engineering",
+    "skillIds": ["dsa", "python"],
+    "level": 3,
+    "type": "python",
+    "title": "Valid Balanced Parentheses",
+    "context": "Our expression parser needs bracket validation. Write is_balanced(s) checking (), [], and {} using a stack. Return True if balanced, else False.",
+    "starterCode": "def is_balanced(s):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert is_balanced('({[]})') is True",
+        "assert is_balanced('([)]') is False",
+        "assert is_balanced('') is True",
+        "assert is_balanced('(((') is False"
+      ]
+    },
+    "referenceSolution": "def is_balanced(s):\n    pairs = {')': '(', ']': '[', '}': '{'}\n    stack = []\n    for ch in s:\n        if ch in '([{':\n            stack.append(ch)\n        elif ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n    return len(stack) == 0\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["stack", "strings"]
+  },
+  {
+    "id": "DL-127",
+    "teamId": "core_engineering",
+    "skillIds": ["oop", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Design a Bounded Task Queue Class",
+    "context": "Write a class TaskQueue(capacity) with enqueue(task) (returns True if added, False if full), dequeue() (returns oldest task or None if empty), and size() returning current count.",
+    "starterCode": "class TaskQueue:\n    def __init__(self, capacity):\n        pass\n    def enqueue(self, task):\n        pass\n    def dequeue(self):\n        pass\n    def size(self):\n        pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "q = TaskQueue(2)",
+        "assert q.enqueue('a') is True",
+        "assert q.enqueue('b') is True",
+        "assert q.enqueue('c') is False",
+        "assert q.size() == 2",
+        "assert q.dequeue() == 'a'",
+        "assert q.dequeue() == 'b'",
+        "assert q.dequeue() is None"
+      ]
+    },
+    "referenceSolution": "from collections import deque\n\nclass TaskQueue:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self._items = deque()\n    def enqueue(self, task):\n        if len(self._items) >= self.capacity:\n            return False\n        self._items.append(task)\n        return True\n    def dequeue(self):\n        return self._items.popleft() if self._items else None\n    def size(self):\n        return len(self._items)\n",
+    "estimatedMinutes": 18,
+    "conceptTags": ["oop", "queue", "encapsulation"]
+  },
+  {
+    "id": "DL-128",
+    "teamId": "core_engineering",
+    "skillIds": ["git"],
+    "level": 1,
+    "type": "written",
+    "title": "Resolve a Git Merge Conflict Safely",
+    "context": "You pulled main into your feature branch and hit a merge conflict in routes.ts. Explain the exact Git workflow to inspect the conflict, resolve it cleanly, test, and finish the commit without force-pushing main.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["git status", "conflict", "git add", "git commit"],
+      "minWords": 40
+    },
+    "referenceSolution": "Run git status to identify conflicted files, open routes.ts to review the <<<<<<<, =======, and >>>>>>> markers, and keep the combined working code while removing all conflict markers. Next, run tests to verify nothing broke, stage the resolved file with git add routes.ts, and complete the merge using git commit (never force-push shared main).",
+    "rubric": [
+      "Uses git status and inspects conflict markers",
+      "Tests before committing",
+      "Stages with git add and finalizes with git commit without force pushing"
+    ],
+    "estimatedMinutes": 12,
+    "conceptTags": ["git-merge", "branching", "collaboration"]
+  },
+  {
+    "id": "DL-129",
+    "teamId": "core_engineering",
+    "skillIds": ["operating_systems", "computer_networks"],
+    "level": 2,
+    "type": "written",
+    "title": "Explain Process vs Thread & Deadlock Conditions",
+    "context": "Our worker service hung overnight under load. Explain the difference between processes and threads, and list the 4 Coffman conditions required for a deadlock plus one practical way to prevent it.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["memory", "mutual exclusion", "circular wait", "lock"],
+      "minWords": 45
+    },
+    "referenceSolution": "A process has isolated memory space, whereas threads within the same process share heap memory and open file descriptors. Deadlock occurs when four conditions hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait. A practical fix is enforcing a strict global lock acquisition ordering so circular wait cannot occur.",
+    "rubric": [
+      "Distinguishes process memory isolation vs shared thread memory",
+      "Names the 4 deadlock conditions accurately",
+      "Proposes a concrete prevention strategy (e.g., lock ordering or timeouts)"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["concurrency", "os-fundamentals", "deadlock"]
+  },
+  {
+    "id": "DL-130",
+    "teamId": "data_platform",
+    "skillIds": ["sql", "data_warehousing"],
+    "level": 1,
+    "type": "sql",
+    "title": "Daily Revenue Aggregation",
+    "context": "Warehouse BI needs daily gross revenue from orders. Return order_date and daily_revenue (SUM of amount) ordered by order_date ASC.",
+    "starterCode": "SELECT order_date, SUM(amount) AS daily_revenue\nFROM orders\n-- group and order by order_date\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE orders (id INTEGER PRIMARY KEY, order_date TEXT, amount INTEGER);",
+      "seedSql": "INSERT INTO orders VALUES (1,'2026-01-01',300),(2,'2026-01-01',200),(3,'2026-01-02',450);",
+      "ordered": true,
+      "expectedColumns": ["order_date", "daily_revenue"],
+      "expectedRows": [
+        ["2026-01-01", 500],
+        ["2026-01-02", 450]
+      ]
+    },
+    "referenceSolution": "SELECT order_date, SUM(amount) AS daily_revenue FROM orders GROUP BY order_date ORDER BY order_date ASC;",
+    "estimatedMinutes": 10,
+    "conceptTags": ["sql-aggregation", "date-grouping"]
+  },
+  {
+    "id": "DL-131",
+    "teamId": "data_platform",
+    "skillIds": ["data_engineering_etl", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Normalize & Quarantine Bad ETL Rows",
+    "context": "Write transform_events(rows) where each row is {'event_id': str, 'amount': int|float|None}. Keep valid rows where event_id is non-empty and amount is not None and >= 0, deduplicating by event_id (keep first) and returning (clean_rows, quarantined_count).",
+    "starterCode": "def transform_events(rows):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "clean, bad = transform_events([{'event_id': 'e1', 'amount': 50}, {'event_id': 'e1', 'amount': 50}, {'event_id': '', 'amount': 10}, {'event_id': 'e2', 'amount': -5}, {'event_id': 'e3', 'amount': 20}])",
+        "assert clean == [{'event_id': 'e1', 'amount': 50}, {'event_id': 'e3', 'amount': 20}]",
+        "assert bad == 2"
+      ]
+    },
+    "referenceSolution": "def transform_events(rows):\n    seen = set()\n    clean = []\n    bad = 0\n    for r in rows:\n        eid = r.get('event_id')\n        amt = r.get('amount')\n        if not eid or amt is None or amt < 0:\n            bad += 1\n            continue\n        if eid not in seen:\n            seen.add(eid)\n            clean.append({'event_id': eid, 'amount': amt})\n    return (clean, bad)\n",
+    "estimatedMinutes": 18,
+    "conceptTags": ["etl", "idempotency", "data-quality"]
+  },
+  {
+    "id": "DL-132",
+    "teamId": "data_platform",
+    "skillIds": ["sql", "data_warehousing"],
+    "level": 3,
+    "type": "sql",
+    "title": "Rank Top Product per Category (Window Function)",
+    "context": "Analytics wants the highest-revenue product in each category using ROW_NUMBER(). Return category, product_name, revenue ordered by category ASC.",
+    "starterCode": "WITH ranked AS (\n  SELECT category, product_name, revenue,\n         ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) AS rn\n  FROM product_sales\n)\n-- select top product per category\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE product_sales (id INTEGER PRIMARY KEY, category TEXT, product_name TEXT, revenue INTEGER);",
+      "seedSql": "INSERT INTO product_sales VALUES (1,'Books','SQL Guide',400),(2,'Books','Python 101',700),(3,'Courses','React Pro',900),(4,'Courses','Docker Lab',500);",
+      "ordered": true,
+      "expectedColumns": ["category", "product_name", "revenue"],
+      "expectedRows": [
+        ["Books", "Python 101", 700],
+        ["Courses", "React Pro", 900]
+      ]
+    },
+    "referenceSolution": "WITH ranked AS (SELECT category, product_name, revenue, ROW_NUMBER() OVER (PARTITION BY category ORDER BY revenue DESC) AS rn FROM product_sales) SELECT category, product_name, revenue FROM ranked WHERE rn = 1 ORDER BY category ASC;",
+    "estimatedMinutes": 18,
+    "conceptTags": ["window-functions", "cte", "ranking"]
+  },
+  {
+    "id": "DL-133",
+    "teamId": "cloud",
+    "skillIds": ["linux", "docker"],
+    "level": 1,
+    "type": "written",
+    "title": "Debug a Failing Container & Port Binding",
+    "context": "A teammate built a Node service in Docker, ran `docker run -p 8080:3000 app`, and got 'Connection refused' on localhost:8080. Explain the Linux/Docker commands you would run to inspect logs, verify the listening port inside the container (e.g., 127.0.0.1 vs 0.0.0.0), and fix it.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["docker logs", "0.0.0.0", "127.0.0.1", "port"],
+      "minWords": 45
+    },
+    "referenceSolution": "First check container status and output with docker ps and docker logs <container>. Often the app binds only to 127.0.0.1 inside the container, making it unreachable from the host port mapping. Verify listening sockets inside with docker exec (using ss -tuln or netstat) and update the app server to bind to 0.0.0.0 on port 3000.",
+    "rubric": [
+      "Uses docker ps / docker logs / docker exec diagnostics",
+      "Identifies 127.0.0.1 vs 0.0.0.0 binding issue",
+      "Verifies port alignment (3000)"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["docker-networking", "linux-diagnostics"]
+  },
+  {
+    "id": "DL-134",
+    "teamId": "cloud",
+    "skillIds": ["docker", "cicd", "cloud_basics"],
+    "level": 2,
+    "type": "written",
+    "title": "Shrink a 1.2GB Dockerfile with Multi-Stage Builds",
+    "context": "Our CI build takes 6 minutes and pushes a 1.2GB Node/TypeScript Docker image running as root. Explain how a multi-stage Dockerfile, .dockerignore, layer caching, and non-root USER solve both size and security.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["multi-stage", "dockerignore", "cache", "root"],
+      "minWords": 45
+    },
+    "referenceSolution": "Copy package.json and lockfile before source code so npm ci benefits from Docker layer cache reuse. Add .dockerignore to exclude node_modules and .git. Use a multi-stage build: compile TypeScript in a builder stage, then copy only built artifacts and production dependencies into a slim runtime image, and switch to a non-root USER for least-privilege security.",
+    "rubric": [
+      "Separates builder and runtime stages in multi-stage build",
+      "Orders COPY package*.json before code for layer cache",
+      "Includes .dockerignore and non-root USER"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["dockerfile", "layer-caching", "container-security"]
+  },
+  {
+    "id": "DL-135",
+    "teamId": "cloud",
+    "skillIds": ["python", "linux", "cloud_basics"],
+    "level": 3,
+    "type": "python",
+    "title": "Parse Nginx Access Logs for 5xx Spikes",
+    "context": "Write count_5xx_by_path(lines) where each line looks like 'GET /api/users 502'. Return a dict mapping paths with at least one 5xx status (500-599) to their 5xx error count.",
+    "starterCode": "def count_5xx_by_path(lines):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "logs = ['GET /api/a 200', 'POST /api/b 502', 'GET /api/b 500', 'GET /api/c 404']",
+        "assert count_5xx_by_path(logs) == {'/api/b': 2}",
+        "assert count_5xx_by_path([]) == {}"
+      ]
+    },
+    "referenceSolution": "def count_5xx_by_path(lines):\n    counts = {}\n    for line in lines:\n        parts = line.strip().split()\n        if len(parts) != 3:\n            continue\n        _, path, code_str = parts\n        code = int(code_str)\n        if 500 <= code <= 599:\n            counts[path] = counts.get(path, 0) + 1\n    return counts\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["log-parsing", "observability", "sre"]
+  },
+  {
+    "id": "DL-136",
+    "teamId": "security",
+    "skillIds": ["security_basics", "web_security", "sql"],
+    "level": 1,
+    "type": "written",
+    "title": "Spot and Fix SQL Injection in Login Query",
+    "context": "Code review flagged this snippet: `db.query(\"SELECT * FROM users WHERE email = '\" + req.body.email + \"'\")`. Explain what an attacker can pass to bypass login and how parameterized queries fix it.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["injection", "parameterized", "quote", "placeholder"],
+      "minWords": 40
+    },
+    "referenceSolution": "Concatenating user input directly lets an attacker send a single quote payload like `' OR '1'='1` to alter the SQL syntax and dump or bypass user authentication (SQL injection). Replace string concatenation with parameterized queries (prepared statements using placeholders like `?` or `$1`), so the database treats user input strictly as data rather than executable SQL.",
+    "rubric": [
+      "Identifies SQL injection via string concatenation",
+      "Demonstrates an example payload breaking out of quotes",
+      "Recommends parameterized queries / prepared statements"
+    ],
+    "estimatedMinutes": 12,
+    "conceptTags": ["sql-injection", "owasp-top-10", "secure-coding"]
+  },
+  {
+    "id": "DL-137",
+    "teamId": "security",
+    "skillIds": ["web_security", "security_basics"],
+    "level": 2,
+    "type": "javascript",
+    "title": "Sanitize Untrusted HTML Text",
+    "context": "Before rendering user comments, escape dangerous characters to prevent XSS. Write escapeHtml(str) replacing &, <, >, \", and ' with &amp;, &lt;, &gt;, &quot;, and &#39;.",
+    "starterCode": "function escapeHtml(str) {\n  // Escape &, <, >, \", '\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "escapeHtml",
+      "cases": [
+        { "name": "Escapes script tag", "args": ["<script>alert('xss')</script>"], "expected": "&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;" },
+        { "name": "Escapes ampersand and quotes", "args": ["A & \"B\""], "expected": "A &amp; &quot;B&quot;" }
+      ]
+    },
+    "referenceSolution": "function escapeHtml(str) {\n  return str\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;')\n    .replace(/'/g, '&#39;');\n}\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["xss", "output-encoding", "web-security"]
+  },
+  {
+    "id": "DL-138",
+    "teamId": "security",
+    "skillIds": ["network_security", "computer_networks", "python"],
+    "level": 3,
+    "type": "python",
+    "title": "Flag Brute-Force IPs in Auth Logs",
+    "context": "Security operations needs to detect brute-force attempts. Write detect_bruteforce(attempts, threshold) where attempts is [(ip, success_bool), ...]. Return a sorted list of IPs whose failed attempts (success_bool == False) are >= threshold.",
+    "starterCode": "def detect_bruteforce(attempts, threshold):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "logs = [('10.0.0.1', False), ('10.0.0.1', False), ('10.0.0.2', True), ('10.0.0.1', False), ('10.0.0.3', False)]",
+        "assert detect_bruteforce(logs, 3) == ['10.0.0.1']",
+        "assert detect_bruteforce(logs, 1) == ['10.0.0.1', '10.0.0.3']"
+      ]
+    },
+    "referenceSolution": "def detect_bruteforce(attempts, threshold):\n    failures = {}\n    for ip, ok in attempts:\n        if not ok:\n            failures[ip] = failures.get(ip, 0) + 1\n    return sorted(ip for ip, cnt in failures.items() if cnt >= threshold)\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["soc-triage", "brute-force", "log-analysis"]
+  },
+  {
+    "id": "DL-139",
+    "teamId": "mobile",
+    "skillIds": ["mobile_development", "javascript"],
+    "level": 1,
+    "type": "javascript",
+    "title": "Format Offline Cache Age Label",
+    "context": "Our mobile app works on patchy 3G and shows when data was last synced. Write formatSyncAge(minutesAgo) returning 'Just now' (< 1), 'Xm ago' (< 60), or 'Xh ago' (>= 60, floored).",
+    "starterCode": "function formatSyncAge(minutesAgo) {\n  // Return 'Just now', 'Xm ago', or 'Xh ago'\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "formatSyncAge",
+      "cases": [
+        { "name": "Zero minutes", "args": [0], "expected": "Just now" },
+        { "name": "Minutes label", "args": [14], "expected": "14m ago" },
+        { "name": "Hours label", "args": [125], "expected": "2h ago" }
+      ]
+    },
+    "referenceSolution": "function formatSyncAge(minutesAgo) {\n  if (minutesAgo < 1) return 'Just now';\n  if (minutesAgo < 60) return `${Math.floor(minutesAgo)}m ago`;\n  return `${Math.floor(minutesAgo / 60)}h ago`;\n}\n",
+    "estimatedMinutes": 10,
+    "conceptTags": ["offline-ui", "mobile-ux"]
+  },
+  {
+    "id": "DL-140",
+    "teamId": "mobile",
+    "skillIds": ["cross_platform_mobile", "mobile_development", "typescript"],
+    "level": 2,
+    "type": "javascript",
+    "title": "Group Expense Splits by Payer",
+    "context": "In our mobile bill splitter, write calculateBalances(expenses) where each item is { paidBy, amount, splitAmong: string[] }. Return a map of person -> net balance (positive means owed money, negative means owes money), rounded to 2 decimals.",
+    "starterCode": "function calculateBalances(expenses) {\n  // Net balance per person rounded to 2 decimals\n}\n",
+    "hiddenTests": {
+      "kind": "javascript",
+      "functionName": "calculateBalances",
+      "cases": [
+        {
+          "name": "Splits equally between two friends",
+          "args": [[{ "paidBy": "Riya", "amount": 100, "splitAmong": ["Riya", "Arjun"] }]],
+          "expected": { "Riya": 50, "Arjun": -50 }
+        },
+        {
+          "name": "Empty expenses",
+          "args": [[]],
+          "expected": {}
+        }
+      ]
+    },
+    "referenceSolution": "function calculateBalances(expenses) {\n  const bal = {};\n  for (const exp of expenses) {\n    const share = exp.amount / exp.splitAmong.length;\n    bal[exp.paidBy] = (bal[exp.paidBy] || 0) + exp.amount;\n    for (const person of exp.splitAmong) {\n      bal[person] = (bal[person] || 0) - share;\n    }\n  }\n  for (const k of Object.keys(bal)) {\n    bal[k] = Math.round(bal[k] * 100) / 100;\n  }\n  return bal;\n}\n",
+    "estimatedMinutes": 18,
+    "conceptTags": ["state-logic", "mobile-app"]
+  },
+  {
+    "id": "DL-141",
+    "teamId": "mobile",
+    "skillIds": ["mobile_development", "testing_qa"],
+    "level": 3,
+    "type": "written",
+    "title": "Design Offline-First Caching for Spotty Campus Wi-Fi",
+    "context": "Students lose connectivity in elevators and hostels while submitting practice answers. Describe an offline-first strategy using local persistence, retry queues, optimistic UI, and conflict handling.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["cache", "queue", "retry", "optimistic"],
+      "minWords": 45
+    },
+    "referenceSolution": "Store reads in a local cache with timestamps so screens render immediately offline. For writes, show optimistic UI feedback and enqueue mutations with idempotency keys into a persistent local retry queue. When connectivity returns, flush the queue with exponential backoff and surface non-retriable errors clearly without losing the user's draft.",
+    "rubric": [
+      "Covers local read cache and stale-while-revalidate",
+      "Uses persistent write queue with idempotency and retry",
+      "Explains optimistic UI and graceful error recovery"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["offline-first", "mobile-architecture"]
+  },
+  {
+    "id": "DL-142",
+    "teamId": "product",
+    "skillIds": ["product_thinking", "communication"],
+    "level": 1,
+    "type": "written",
+    "title": "Write Acceptance Criteria for Sprint Replan",
+    "context": "Students sometimes fall behind during university exams. Write a crisp user story, 3 testable acceptance criteria, and 1 guardrail metric for an 'Exam Mode' toggle.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["acceptance", "streak", "hours", "guardrail"],
+      "minWords": 45
+    },
+    "referenceSolution": "User story: As a student in exam week, I want to toggle Exam Mode so my weekly sprint hours drop safely without breaking my streak. Acceptance criteria: (1) Enabling Exam Mode caps weekly sprint load at 2-4 hours and replans non-urgent items. (2) Streak pauses rather than resets for up to 21 days. (3) Users see exact dates and a one-click Resume Normal Pace button. Guardrail metric: 30-day post-exam return rate without increased churn.",
+    "rubric": [
+      "Clear user story format",
+      "3 concrete, testable acceptance criteria",
+      "Defines a meaningful guardrail metric"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["prd", "acceptance-criteria", "metrics"]
+  },
+  {
+    "id": "DL-143",
+    "teamId": "product",
+    "skillIds": ["product_thinking", "agile_scrum", "sql"],
+    "level": 2,
+    "type": "sql",
+    "title": "Measure Onboarding Step Completion Funnel",
+    "context": "Product wants to know how many distinct users completed each onboarding step. Query onboarding_events to return step_name and users_count (COUNT DISTINCT user_id), ordered by users_count DESC.",
+    "starterCode": "SELECT step_name, COUNT(DISTINCT user_id) AS users_count\nFROM onboarding_events\n-- group and order\n",
+    "hiddenTests": {
+      "kind": "sql",
+      "schemaSql": "CREATE TABLE onboarding_events (id INTEGER PRIMARY KEY, user_id INTEGER, step_name TEXT);",
+      "seedSql": "INSERT INTO onboarding_events VALUES (1,1,'about_you'),(2,1,'skills'),(3,2,'about_you'),(4,2,'skills'),(5,3,'about_you'),(6,1,'skills');",
+      "ordered": true,
+      "expectedColumns": ["step_name", "users_count"],
+      "expectedRows": [
+        ["about_you", 3],
+        ["skills", 2]
+      ]
+    },
+    "referenceSolution": "SELECT step_name, COUNT(DISTINCT user_id) AS users_count FROM onboarding_events GROUP BY step_name ORDER BY users_count DESC;",
+    "estimatedMinutes": 12,
+    "conceptTags": ["product-analytics", "funnel-sql"]
+  },
+  {
+    "id": "DL-144",
+    "teamId": "product",
+    "skillIds": ["product_thinking", "agile_scrum"],
+    "level": 3,
+    "type": "written",
+    "title": "Prioritize 4 Competing Features with RICE",
+    "context": "Engineering has capacity for only 2 features next sprint: (A) Dark mode, (B) Live SQL test runner, (C) Social leaderboard, (D) Resume bullet helper. Apply Reach, Impact, Confidence, Effort (RICE) reasoning to rank them and explain why you cut one.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["reach", "impact", "effort", "confidence"],
+      "minWords": 45
+    },
+    "referenceSolution": "Scoring on Reach, Impact, Confidence, and Effort: Live SQL test runner ranks highest because it reaches nearly every student and delivers high Impact on skill verification with strong Confidence. Resume bullet helper ranks second for high job-search value at low Effort. I would cut the social leaderboard because it risks discouraging beginners and has lower learning Impact relative to Effort.",
+    "rubric": [
+      "Explicitly evaluates Reach, Impact, Confidence, and Effort",
+      "Makes a clear prioritized trade-off for 2 features",
+      "Justifies what is cut and why"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["prioritization", "rice", "trade-offs"]
+  },
+  {
+    "id": "DL-145",
+    "teamId": "web_platform",
+    "skillIds": ["html", "css"],
+    "level": 1,
+    "type": "html",
+    "title": "Empty State Card with Call-to-Action",
+    "context": "Create an empty state <div class=\"empty-state\"> with an <h2> saying 'No tickets in review', a <p> guiding the student to 'Pick a ticket from To Do', and an <a class=\"action-btn\" href=\"/board\">Go to Board</a>.",
+    "starterCode": "<div class=\"empty-state\">\n  <!-- Add h2, p, and a.action-btn -->\n</div>\n",
+    "hiddenTests": {
+      "kind": "html",
+      "checks": [
+        { "name": "Empty state container", "selector": "div.empty-state", "check": "exists" },
+        { "name": "Heading present", "selector": "div.empty-state h2", "check": "text_includes", "value": "No tickets" },
+        { "name": "Guidance paragraph", "selector": "div.empty-state p", "check": "text_includes", "value": "To Do" },
+        { "name": "Action link", "selector": "a.action-btn", "check": "attr_equals", "attr": "href", "value": "/board" }
+      ]
+    },
+    "referenceSolution": "<div class=\"empty-state\">\n  <h2>No tickets in review</h2>\n  <p>Pick a ticket from To Do to get started.</p>\n  <a class=\"action-btn\" href=\"/board\">Go to Board</a>\n</div>\n",
+    "estimatedMinutes": 10,
+    "conceptTags": ["empty-states", "semantic-html"]
+  },
+  {
+    "id": "DL-146",
+    "teamId": "data",
+    "skillIds": ["data_analysis", "pandas_numpy", "python"],
+    "level": 2,
+    "type": "python",
+    "title": "Compute Moving Average over Daily Active Users",
+    "context": "Smooth noisy DAU numbers for our weekly report. Write moving_average(values, window) returning a list of window averages rounded to 2 decimals for each complete window (length len(values) - window + 1). Return [] if len(values) < window.",
+    "starterCode": "def moving_average(values, window):\n    pass\n",
+    "hiddenTests": {
+      "kind": "python",
+      "asserts": [
+        "assert moving_average([10, 20, 30, 40], 2) == [15.0, 25.0, 35.0]",
+        "assert moving_average([1, 2, 3], 3) == [2.0]",
+        "assert moving_average([1, 2], 4) == []"
+      ]
+    },
+    "referenceSolution": "def moving_average(values, window):\n    if window <= 0 or len(values) < window:\n        return []\n    return [round(sum(values[i:i + window]) / window, 2) for i in range(len(values) - window + 1)]\n",
+    "estimatedMinutes": 15,
+    "conceptTags": ["time-series", "sliding-window", "python"]
+  },
+  {
+    "id": "DL-147",
+    "teamId": "web_platform",
+    "skillIds": ["system_design", "rest_apis", "databases"],
+    "level": 3,
+    "type": "design",
+    "title": "Design a Rate Limiter & Cache for /api/explore",
+    "context": "Traffic spikes 10x during campus placement season. Design a lightweight caching and rate-limiting architecture for our read-heavy role catalog API, specifying cache TTL, invalidation, HTTP 429 headers, and failure fallback.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "design",
+      "requiredKeywords": ["ttl", "429", "cache", "fallback"],
+      "minWords": 45
+    },
+    "referenceSolution": "Cache the static role catalog at the edge/CDN and in-memory with a 15-minute TTL and ETag headers so repeat requests bypass database reads. Protect dynamic endpoints with a sliding-window rate limiter keyed by IP/session, returning HTTP 429 with a Retry-After header when exceeded. If the cache store is unreachable, use a graceful database fallback with circuit-breaker logging.",
+    "rubric": [
+      "Defines cache layer and TTL/invalidation strategy",
+      "Specifies HTTP 429 and Retry-After rate limiting",
+      "Includes graceful degradation fallback"
+    ],
+    "estimatedMinutes": 20,
+    "conceptTags": ["caching", "rate-limiting", "system-design"]
+  },
+  {
+    "id": "DL-148",
+    "teamId": "cloud",
+    "skillIds": ["kubernetes", "docker"],
+    "level": 3,
+    "type": "written",
+    "title": "Fix CrashLoopBackOff with Readiness & Liveness Probes",
+    "context": "A newly deployed service enters CrashLoopBackOff because its database migration takes 25 seconds on startup, and Kubernetes kills it after 10 seconds. Explain the difference between startupProbe, readinessProbe, and livenessProbe and how to configure them here.",
+    "starterCode": "",
+    "hiddenTests": {
+      "kind": "written",
+      "requiredKeywords": ["liveness", "readiness", "startup", "traffic"],
+      "minWords": 45
+    },
+    "referenceSolution": "livenessProbe restarts the container if it becomes deadlocked, whereas readinessProbe only removes the Pod from Service traffic until it is ready to serve requests. Because migrations take 25 seconds, add a startupProbe with enough failureThreshold and periodSeconds (e.g. 30+ seconds total) so liveness does not kill the Pod prematurely, and point readinessProbe at a /ready endpoint that succeeds once DB migrations finish.",
+    "rubric": [
+      "Distinguishes liveness (restart) vs readiness (traffic routing)",
+      "Uses startupProbe or initialDelaySeconds for slow initialization",
+      "Prevents premature restarts during DB migration"
+    ],
+    "estimatedMinutes": 15,
+    "conceptTags": ["kubernetes", "probes", "reliability"]
+  }
+]
