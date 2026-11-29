@@ -27,7 +27,7 @@ export default function LandingPage() {
 
   const handleTryExample = (id: ExampleScenario["id"]) => {
     loadExample(id, false);
-    router.push(`/join?example=${id}`);
+    router.push("/channels/welcome");
   };
 
   return (
@@ -78,7 +78,7 @@ export default function LandingPage() {
 
             <p className="text-lg text-zinc-600 leading-relaxed max-w-2xl">
               Join <strong>DayOne Labs</strong> as an Intern. Try real tickets
-              across 8 engineering teams with live automated tests, get
+              across 9 engineering and product teams with live automated tests, get
               Socratic reviews from senior teammates, and turn verified skill
               gaps into adaptive weekly sprints.
             </p>

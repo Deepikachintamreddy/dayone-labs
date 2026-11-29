@@ -21,22 +21,22 @@ async function getPyodide(): Promise<PyodideInterface> {
   return pyodideInstance;
 }
 
-async function runPythonTicket(ticket: Ticket, tests: PythonHiddenTests): Promise<void> {
+async function runPythonCode(code: string, tests: PythonHiddenTests): Promise<void> {
   const pyodide = await getPyodide();
-  const script = `${ticket.referenceSolution}\n\n${tests.asserts.join("\n")}\n`;
+  const script = `${code}\n\n${tests.asserts.join("\n")}\n`;
   await pyodide.runPythonAsync(script);
 }
 
-async function runSqlTicket(
+async function runSqlCode(
   SQL: Awaited<ReturnType<typeof initSqlJs>>,
-  ticket: Ticket,
+  code: string,
   tests: SqlHiddenTests
 ): Promise<void> {
   const db = new SQL.Database();
   try {
     db.run(tests.schemaSql);
     db.run(tests.seedSql);
-    const res = db.exec(ticket.referenceSolution);
+    const res = db.exec(code);
     if (res.length === 0) {
       throw new Error("Query returned no result sets");
     }
@@ -47,8 +47,7 @@ async function runSqlTicket(
         `Column mismatch: expected ${JSON.stringify(tests.expectedColumns)}, got ${JSON.stringify(actualCols)}`
       );
     }
-    const normalize = (rows: unknown[][]) =>
-      rows.map((r) => JSON.stringify(r));
+    const normalize = (rows: unknown[][]) => rows.map((r) => JSON.stringify(r));
     const actualNorm = normalize(last.values);
     const expectedNorm = normalize(tests.expectedRows);
 
@@ -72,7 +71,7 @@ async function runSqlTicket(
   }
 }
 
-async function runJsTicket(ticket: Ticket, tests: JsHiddenTests): Promise<void> {
+async function runJsCode(code: string, tests: JsHiddenTests): Promise<void> {
   const context = vm.createContext({
     Promise,
     Math,
@@ -83,8 +82,8 @@ async function runJsTicket(ticket: Ticket, tests: JsHiddenTests): Promise<void> 
     Number,
     Boolean,
   });
-  const fnExpr = `${ticket.referenceSolution}\n;${tests.functionName};`;
-  const fn = vm.runInContext(fnExpr, context) as (...args: unknown[]) => unknown;
+  const fnExpr = `${code}\n;typeof ${tests.functionName} !== 'undefined' ? ${tests.functionName} : undefined;`;
+  const fn = vm.runInContext(fnExpr, context) as ((...args: unknown[]) => unknown) | undefined;
   if (typeof fn !== "function") {
     throw new Error(`Function ${tests.functionName} not defined`);
   }
@@ -98,8 +97,8 @@ async function runJsTicket(ticket: Ticket, tests: JsHiddenTests): Promise<void> 
   }
 }
 
-function runHtmlTicket(ticket: Ticket, tests: HtmlHiddenTests): void {
-  const dom = new JSDOM(`<!DOCTYPE html><html><head></head><body>${ticket.referenceSolution}</body></html>`);
+function runHtmlCode(code: string, tests: HtmlHiddenTests): void {
+  const dom = new JSDOM(`<!DOCTYPE html><html><head></head><body>${code}</body></html>`);
   const doc = dom.window.document;
 
   for (const chk of tests.checks) {
@@ -158,38 +157,82 @@ function runWrittenTicket(ticket: Ticket, tests: WrittenHiddenTests): void {
   }
 }
 
+async function runTicketCode(
+  SQL: Awaited<ReturnType<typeof initSqlJs>>,
+  ticket: Ticket,
+  code: string
+): Promise<void> {
+  const ht = ticket.hiddenTests;
+  if (ht.kind === "python") {
+    await runPythonCode(code, ht);
+  } else if (ht.kind === "sql") {
+    await runSqlCode(SQL, code, ht);
+  } else if (ht.kind === "javascript") {
+    await runJsCode(code, ht);
+  } else if (ht.kind === "html") {
+    runHtmlCode(code, ht);
+  } else {
+    runWrittenTicket(ticket, ht);
+  }
+}
+
 async function main() {
-  console.log(`Running reference solution checks for ${TICKETS.length} tickets...`);
+  console.log(`Running reference & starter-failure checks for ${TICKETS.length} tickets...`);
   const SQL = await initSqlJs();
-  let passed = 0;
-  let failed = 0;
+  let refPassed = 0;
+  let refFailed = 0;
+  let codeTicketsChecked = 0;
+  let starterFailedProperly = 0;
+  let starterPassedWeakly = 0;
 
   for (const ticket of TICKETS) {
     try {
-      const ht = ticket.hiddenTests;
-      if (ht.kind === "python") {
-        await runPythonTicket(ticket, ht);
-      } else if (ht.kind === "sql") {
-        await runSqlTicket(SQL, ticket, ht);
-      } else if (ht.kind === "javascript") {
-        await runJsTicket(ticket, ht);
-      } else if (ht.kind === "html") {
-        runHtmlTicket(ticket, ht);
-      } else {
-        runWrittenTicket(ticket, ht);
-      }
-      passed++;
-      console.log(`  PASS ${ticket.id} (${ticket.type}): ${ticket.title}`);
+      await runTicketCode(SQL, ticket, ticket.referenceSolution);
+      refPassed++;
     } catch (err) {
-      failed++;
+      refFailed++;
       console.error(
-        `  FAIL ${ticket.id} (${ticket.type}): ${err instanceof Error ? err.message : String(err)}`
+        `  REF FAIL ${ticket.id} (${ticket.type}): ${err instanceof Error ? err.message : String(err)}`
       );
+      continue;
+    }
+
+    const isCodeTicket =
+      ticket.type === "python" ||
+      ticket.type === "sql" ||
+      ticket.type === "javascript" ||
+      ticket.type === "html";
+
+    if (isCodeTicket) {
+      codeTicketsChecked++;
+      let starterPassed = false;
+      try {
+        await runTicketCode(SQL, ticket, ticket.starterCode);
+        starterPassed = true;
+      } catch {
+        starterPassed = false;
+      }
+
+      if (starterPassed) {
+        starterPassedWeakly++;
+        console.error(
+          `  WEAK TEST ${ticket.id} (${ticket.type}): starterCode passed hidden tests!`
+        );
+      } else {
+        starterFailedProperly++;
+        console.log(`  PASS ${ticket.id} (${ticket.type}): ref passes & starter fails`);
+      }
+    } else {
+      console.log(`  PASS ${ticket.id} (${ticket.type}): ref passes`);
     }
   }
 
-  console.log(`\nTicket verification complete: ${passed} passed, ${failed} failed (total ${TICKETS.length}).`);
-  if (failed > 0 || TICKETS.length < 44) {
+  console.log(
+    `\nSummary: referenceSolution ${refPassed}/${TICKETS.length} passed (${refFailed} failed). ` +
+      `Starter failure check: ${starterFailedProperly}/${codeTicketsChecked} code tickets failed starterCode as expected (${starterPassedWeakly} weak).`
+  );
+
+  if (refFailed > 0 || starterPassedWeakly > 0 || TICKETS.length < 44) {
     process.exit(1);
   }
 }

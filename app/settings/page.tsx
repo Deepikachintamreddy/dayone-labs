@@ -1,14 +1,31 @@
 "use client";
 
-import { useState } from "react";
-import { Download, RotateCcw, Upload } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Cpu, Download, Loader2, RotateCcw, Upload, XCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { useDayOneStore } from "@/lib/store";
+import { preloadPyodide } from "@/lib/runner/pyodidePreload";
 
 export default function SettingsPage() {
   const store = useDayOneStore();
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [sqlAssetOk, setSqlAssetOk] = useState<"checking" | "ready" | "error">("checking");
+
+  useEffect(() => {
+    let active = true;
+    fetch("/wasm/sql-wasm.wasm", { method: "HEAD" })
+      .then((res) => {
+        if (active) setSqlAssetOk(res.ok ? "ready" : "error");
+      })
+      .catch(() => {
+        if (active) setSqlAssetOk("error");
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleExport = () => {
     const payload = {
@@ -55,6 +72,81 @@ export default function SettingsPage() {
           anytime.
         </p>
       </div>
+
+      {/* Browser Code Runtimes */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <Cpu className="h-4 w-4 text-indigo-700" aria-hidden="true" />
+            In-Browser Code Runtimes
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5">
+            <div>
+              <div className="text-sm font-semibold text-zinc-900">
+                Python Runtime (Pyodide Web Worker)
+              </div>
+              <p className="text-xs text-zinc-600">
+                Preloads automatically after joining so Python tickets run locally in your browser.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              {store.pyodideStatus === "ready" && (
+                <Badge variant="emerald" className="gap-1">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  Ready
+                </Badge>
+              )}
+              {store.pyodideStatus === "loading" && (
+                <Badge variant="indigo" className="gap-1">
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                  Preloading...
+                </Badge>
+              )}
+              {store.pyodideStatus === "idle" && (
+                <Badge variant="outline">Idle</Badge>
+              )}
+              {store.pyodideStatus === "error" && (
+                <Badge variant="red" className="gap-1">
+                  <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  Blocked / Offline
+                </Badge>
+              )}
+              {(store.pyodideStatus === "idle" || store.pyodideStatus === "error") && (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  onClick={() => preloadPyodide(true)}
+                >
+                  {store.pyodideStatus === "error" ? "Retry" : "Preload Now"}
+                </Button>
+              )}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5">
+            <div>
+              <div className="text-sm font-semibold text-zinc-900">
+                SQL Runtime (sql.js WASM)
+              </div>
+              <p className="text-xs text-zinc-600">
+                Local SQLite WebAssembly asset at <code className="text-zinc-800">/wasm/sql-wasm.wasm</code>.
+              </p>
+            </div>
+            {sqlAssetOk === "ready" ? (
+              <Badge variant="emerald" className="gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Asset Ready
+              </Badge>
+            ) : sqlAssetOk === "checking" ? (
+              <Badge variant="outline">Checking...</Badge>
+            ) : (
+              <Badge variant="red">Asset Missing</Badge>
+            )}
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>

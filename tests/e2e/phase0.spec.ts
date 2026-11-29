@@ -27,7 +27,7 @@ test.describe("Phase 0 Foundation Smoke Tests", () => {
 
     // Example 1 flow
     await page.getByRole("button", { name: "Try Example 1" }).first().click();
-    await expect(page).toHaveURL(/\/join/);
+    await expect(page).toHaveURL(/\/channels\/welcome/);
     await expect(page.getByText("Ananya Verma").first()).toBeVisible();
     await page.screenshot({
       path: "docs/screenshots/phase0-workspace-example1.png",
@@ -37,7 +37,7 @@ test.describe("Phase 0 Foundation Smoke Tests", () => {
     // Example 2 flow
     await page.goto("/");
     await page.getByRole("button", { name: "Try Example 2" }).first().click();
-    await expect(page).toHaveURL(/\/join/);
+    await expect(page).toHaveURL(/\/channels\/welcome/);
     await expect(page.getByText("Rohan Kulkarni").first()).toBeVisible();
 
     // Check health route

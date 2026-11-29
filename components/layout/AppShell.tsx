@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { HeaderBar } from "./HeaderBar";
 import { JourneyStepper } from "./JourneyStepper";
+import { PyodidePreloader } from "@/components/providers/PyodidePreloader";
 import { useDayOneStore } from "@/lib/store";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -21,6 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-[#fafaf9] text-zinc-900">
+      <PyodidePreloader />
       <Sidebar
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
