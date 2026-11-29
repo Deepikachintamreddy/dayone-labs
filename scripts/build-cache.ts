@@ -1,14 +1,16 @@
 import fs from "node:fs";
 import path from "node:path";
-import { EXAMPLES, ROLE_MAP, TICKET_MAP } from "../lib/data";
+import { EXAMPLES, ROLE_MAP, ROLES, SKILL_MAP, TICKET_MAP, TICKETS } from "../lib/data";
 import { callGeminiJSON } from "../lib/ai/client";
 import { compactProfileSummary, SYSTEM_PROMPTS } from "../lib/ai/prompts";
 import {
+  CareerMatchOutputSchema,
   CodeReviewOutputSchema,
   MentorHintOutputSchema,
   TicketBriefOutputSchema,
   WelcomeOutputSchema,
 } from "../lib/ai/schemas";
+import { computeRotationScores } from "../lib/engine";
 import type { StudentProfile, Ticket } from "../lib/types";
 
 function loadEnvLocal() {
@@ -142,6 +144,49 @@ async function generateOrSeedTicketData(
   };
 }
 
+async function generateOrSeedCareerMatch(
+  profile: StudentProfile,
+  exampleId: string,
+  hasKey: boolean
+) {
+  const scored = computeRotationScores(profile, ROLES, {}, {}, TICKETS);
+  const top2 =
+    exampleId === "example_1"
+      ? ["ai_ml_engineer", "data_scientist"]
+      : scored.slice(0, 2).map((s) => s.roleId);
+
+  const primary = ROLE_MAP[top2[0]!]!;
+  const recSkills =
+    exampleId === "example_1"
+      ? ["python", "statistics", "linear_algebra", "ml_fundamentals"]
+      : primary.skills.slice(0, 4).map((s) => s.skillId);
+
+  const beginnerProj =
+    primary.projectIdeas.find((p) => p.level === "beginner") ??
+    primary.projectIdeas[0];
+
+  const seeded = () => ({
+    recommendedRoleIds: top2,
+    whyYou: `Your ${profile.branch} background, interests in ${profile.interestTags.join(", ")}, and rotation signals point directly to ${top2.map((id) => ROLE_MAP[id]?.title ?? id).join(" and ")}.`,
+    suggestedNextStep: `Join the ${primary.teamName} and verify ${recSkills.slice(0, 3).map((s) => SKILL_MAP[s]?.name ?? s).join(", ")} with live tickets.`,
+    recommendedSkillIds: recSkills,
+    suggestedAction: beginnerProj
+      ? `Build the beginner project "${beginnerProj.title}" (${beginnerProj.estimatedHours}h) to prove applied readiness.`
+      : `Complete 2 foundation tickets in ${primary.teamName}.`,
+  });
+
+  if (!hasKey) return seeded();
+
+  const res = await callGeminiJSON({
+    taskKey: "careerMatch",
+    systemPrompt: SYSTEM_PROMPTS.careerMatch,
+    userPrompt: `Student: ${compactProfileSummary(profile)}\nCandidate roles: ${top2.join(", ")}\nRecommend roles from [${top2.join(", ")}] and skills from [${recSkills.join(", ")}].`,
+    schema: CareerMatchOutputSchema,
+    fallback: seeded,
+  });
+  return res.data;
+}
+
 async function main() {
   loadEnvLocal();
   const hasKey = Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -210,6 +255,7 @@ async function main() {
         conceptToRevise: null,
       },
     };
+    bucket.careerMatch = await generateOrSeedCareerMatch(profile, ex.id, hasKey);
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

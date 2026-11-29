@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { EXAMPLES, ROLE_MAP, ROLES, SKILL_MAP, SKILLS } from "@/lib/data";
+import { EXAMPLES, ROLE_MAP, ROLES, SKILL_MAP, SKILLS, TICKETS } from "@/lib/data";
 import {
   appendXPEvent,
   computeCareerLadder,
+  computeRotationScores,
   computeStreak,
   gaps,
   gradeTicket,
   groupPhases,
   hireReadiness,
   nextBestAction,
+  pickNextRotationTicket,
   planSprints,
+  selectRotationTeams,
   skillLevels,
   teamFit,
   totalXP,
@@ -253,5 +256,38 @@ describe("DayOne Deterministic Engine", () => {
       todayIso: "2026-11-29",
     });
     expect(action.kind).toBe("proof_check");
+  });
+
+  it("rotation puts a fast SQL/JS/HTML team first and adapts ticket level on pass vs fail", () => {
+    const p1 = makeProfile("example_1");
+    const teams = selectRotationTeams(p1, ROLES, TICKETS);
+    expect(teams.length).toBeGreaterThanOrEqual(2);
+    const firstTicket = pickNextRotationTicket(teams[0]!.teamId, [], TICKETS, true);
+    expect(["sql", "javascript", "html"]).toContain(firstTicket?.type);
+
+    // If a level 1 ticket fails (< 0.7), stay at level 1 on a different skill
+    const failedEv: TicketEvidence = {
+      ticketId: "DL-101",
+      skillIds: ["python", "basic_mathematics"],
+      level: 1,
+      passedTests: 1,
+      totalTests: 4,
+      hintsUsed: 0,
+      score: 0.25,
+      attempts: 1,
+      lastAttemptAt: "2026-11-29T00:00:00.000Z",
+    };
+    const nextAfterFail = pickNextRotationTicket("ai", [failedEv], TICKETS, false);
+    expect(nextAfterFail?.id).not.toBe("DL-101");
+    expect(nextAfterFail?.level).toBeLessThanOrEqual(2);
+
+    const scores = computeRotationScores(
+      p1,
+      ROLES,
+      {},
+      { ai: { rating: 5 }, data: { rating: 4 } },
+      TICKETS
+    );
+    expect(["ai_ml_engineer", "data_scientist"]).toContain(scores[0]?.roleId);
   });
 });

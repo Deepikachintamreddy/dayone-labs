@@ -1,39 +1,34 @@
 # DayOne Build Progress
 
-Last updated: Phase 2 (Code runners, Ticket Drawer & Demo Mode)
+Last updated: Phase 3 (Career Explorer and Rotation Week)
 
 ## Deployment Status
-- Deployed URL: **Pending** (waiting for GitHub remote push + Vercel deploy; hosted Demo Mode is ready to run without `GEMINI_API_KEY`).
+- Deployed URL: **Pending** (waiting for GitHub remote push + Vercel deploy; Demo Mode runs cleanly without `GEMINI_API_KEY`).
 
 ## Completed Phases
 - **Phase 0 (Foundation)**: Engine, 45 skills, 12 roles across 9 teams, 49 live-testable tickets (`49/49` ref pass, `34/34` starter fail), Gemini wrapper, AppShell, Landing Page.
 - **Phase 1 (Joining and the workspace)**: 4-step `/join` form, `POST /api/persona/welcome`, `#welcome` sequential persona stream, background Pyodide worker preload, `/wasm/sql-wasm.wasm` check in `/settings`.
-- **Demo Mode (Pre-Phase 2)**:
-  - When `GEMINI_API_KEY` is missing on the server, all AI routes serve Examples 1, 2, and 3 from `data/demo-cache.json` (`meta.source: "demo-cache"`).
-  - Non-example inputs receive the explicit notice: `"Live AI is turned off on this public demo. Try Example 1, 2 or 3, or run locally with a free Gemini key."`
-  - Small `"Demo Mode"` badge rendered in `HeaderBar` when server key is absent.
-  - Added `npm run build:cache` (`scripts/build-cache.ts`) and `tests/e2e/demo-mode.spec.ts`.
-- **Phase 2 (Code runners and the ticket drawer)**:
-  - Browser code runners (`lib/runner/`): Pyodide Web Worker (`5s` execution timeout + worker reset), `sql.js` (`/wasm/sql-wasm.wasm`, order-insensitive unless `ordered`), isolated JS Web Worker (`4s` timeout, no DOM/network), sandboxed HTML/CSS iframe (`sandbox="allow-scripts"`, live preview, DOM + style checks via `postMessage`), and written/design depth checks.
-  - `TicketDrawer` (`components/ticket/TicketDrawer.tsx`): Monaco editor (plus Plain Text toggle), live HTML preview, Run Tests, Ask Arjun hint counter, Submit for Review with PR-style comments, confetti on pass, and evidence recording.
-  - API routes: `POST /api/ticket/brief` (with `extractRequiredIdentifiers` guard), `POST /api/mentor/hint` (Socratic), `POST /api/review/code` (deterministic `gradeTicket` score & pass/fail verdict).
-  - `/board` Practice Tickets workbench for filtering and opening all 49 tickets.
+- **Demo Mode (Pre-Phase 2)**: Cache-backed Responses (`meta.source: "demo-cache"`) for Examples 1-3 when `GEMINI_API_KEY` is missing, explicit non-example notice, `"Demo Mode"` header badge, `npm run build:cache`.
+- **Phase 2 (Code runners and the ticket drawer)**: Pyodide Web Worker, `sql.js`, JS Web Worker, HTML/CSS sandboxed iframe with live preview, `TicketDrawer`, `/board` Practice Tickets workbench, Arjun brief/hint/PR review routes.
+- **Phase 3 (Career Explorer and Rotation Week)**:
+  - `/explore`: All 12 roles across 9 teams with search, team filter, interest tag chips, SVG fit score rings, deterministic "Why you" breakdown, "Try in Rotation", and "Choose this path".
+  - `/rotation`: Meera's Rotation Plan, Quick Check (`~10m`, labelled "Early estimate") & Full Rotation (adaptive 3 tickets/team), always starting with a fast SQL/JS/HTML ticket, per-team 1-5 emoji enjoyment + notes, `POST /api/career/match` (40% performance + 35% enjoyment + 25% fit), Career Snapshot card (`Recommended Career Paths`, `Suggested Next Step`, `Recommended Skills`, `Suggested Action`), `HowAiDecided`, and "Join the <team>" CTA.
 
-## Test Results (Phase 2 Gate)
-- `npm run build:cache`: Built `data/demo-cache.json` for `example_1`, `example_2`, `example_3`.
-- `npm test` (Vitest): 16/16 passing (`tests/engine.test.ts`, `tests/ai-client.test.ts`).
+## Test Results (Phase 3 Gate)
+- `npm run build:cache`: Built `data/demo-cache.json` (`welcome`, `ticketBrief`, `mentorHint`, `codeReview`, `careerMatch`) for `example_1`, `example_2`, `example_3`.
+- `npm test` (Vitest): 17/17 passing (`tests/engine.test.ts`, `tests/ai-client.test.ts`).
 - `npm run test:tickets`: 49/49 `referenceSolution` passing, 34/34 code tickets failing `starterCode` (0 weak).
 - `npm run typecheck`: 0 errors.
-- `npm run build`: Production build succeeded (22 routes).
-- `npx playwright test`: 5/5 passing (`phase0`, `phase1` x2, `demo-mode`, `phase2` covering SQL, JS, HTML/CSS, Python + Arjun hint + PR review), 0 console errors.
+- `npm run build`: Production build succeeded (23 routes).
+- `npx playwright test`: 6/6 passing (`phase0`, `phase1` x2, `demo-mode`, `phase2`, `phase3` verifying Example 1 Career Snapshot with `AI/ML Engineer`, `Data Scientist`, `Python`, `Statistics`, `Linear Algebra`, `ML Fundamentals`), 0 console errors.
 
-## Phase 2 Rubric Gate Scores (Strict Rule: <= 6 until verified on deployed URL)
-- Product Functionality & Implementation: 6/10 — All 4 browser code runners (Pyodide, sql.js, JS worker, HTML iframe), TicketDrawer, and Demo Mode pass locally; capped at 6 until verified on the deployed Vercel URL.
-- AI Integration & Effectiveness: 6/10 — Brief identifier guard, Socratic hints, PR reviews, Demo Mode cache, and `HowAiDecided` work cleanly locally; capped at 6 until verified on Vercel.
-- Problem Understanding & Relevance: 6/10 — Workplace-style tickets across 9 teams with real automated test grading; capped at 6 until verified on Vercel.
-- UI/UX & User Experience: 6/10 — Monaco + live HTML preview + emerald/red test rows + PR review card + Demo Mode badge verified on desktop and 390px mobile with 0 console errors; capped at 6 until verified on Vercel.
-- Innovation & Originality: 6/10 — 4 sandboxed in-browser runners paired with hybrid AI PR reviews and Socratic hints; capped at 6 until verified on Vercel.
-- Demo Readiness: 5/10 — Demo Mode works with zero API key locally; waiting on GitHub push + deployed Vercel URL for live verification.
+## Phase 3 Rubric Gate Scores (Strict Rule: <= 6 until verified on deployed URL)
+- Product Functionality & Implementation: 6/10 — `/explore`, `/rotation` adaptive ticket queue, `POST /api/career/match`, and Career Snapshot pass end-to-end locally; capped at 6 until verified on Vercel.
+- AI Integration & Effectiveness: 6/10 — `careerMatch` role/skill ID filtering, 40/35/25 engine weighting, Demo Mode cache, and `HowAiDecided` verified locally; capped at 6 until verified on Vercel.
+- Problem Understanding & Relevance: 6/10 — Example 1 produces exact `AI/ML Engineer` + `Data Scientist` recommendations and India entry titles; capped at 6 until verified on Vercel.
+- UI/UX & User Experience: 6/10 — Fit rings, "Why you" breakdown, emoji enjoyment ratings, and 390px responsiveness verified with 0 console errors; capped at 6 until verified on Vercel.
+- Innovation & Originality: 6/10 — "Discover by doing" Rotation Week starting on fast SQL/JS/HTML live tickets before committing to a role; capped at 6 until verified on Vercel.
+- Demo Readiness: 5/10 — All flows pass locally in Demo Mode; awaiting GitHub push + deployed Vercel URL.
 
 ## Known Issues & Next Phase
-- Next Phase: **Phase 3 — Career Explorer and Rotation Week** (`/explore` 12 role cards + fit rings, `/rotation` Quick Check & Full Rotation, `POST /api/career/match`, Career Snapshot card).
+- Next Phase: **Phase 4 — Performance Review (skill gap analysis)** (`/review` 3-series radar chart, self-view vs evidence callouts, Hire Readiness, `POST /api/review/write`, Gap Snapshot, Example 2 gate check).

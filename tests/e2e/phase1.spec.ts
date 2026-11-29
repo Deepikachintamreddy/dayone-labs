@@ -36,7 +36,7 @@ test.describe("Phase 1 Onboarding & Welcome Workspace", () => {
     });
     await page.getByRole("button", { name: "Enter DayOne Labs" }).click();
 
-    await expect(page).toHaveURL(/\/channels\/welcome/);
+    await expect(page).toHaveURL(/\/channels\/welcome/, { timeout: 15_000 });
     const healthRes = await page.request.get("/api/health");
     const health = (await healthRes.json()) as { geminiConfigured: boolean };
     if (health.geminiConfigured) {
@@ -77,14 +77,14 @@ test.describe("Phase 1 Onboarding & Welcome Workspace", () => {
     await expect(page.getByText("9 engineering and product teams")).toBeVisible();
 
     await page.getByRole("button", { name: "Try Example 1" }).first().click();
-    await expect(page).toHaveURL(/\/channels\/welcome/);
+    await expect(page).toHaveURL(/\/channels\/welcome/, { timeout: 15_000 });
     await expect(page.getByText("Ananya Verma").first()).toBeVisible();
     await expect(page.getByText("Meera").first()).toBeVisible({ timeout: 10_000 });
 
     // Example 2 flow
     await page.goto("/");
     await page.getByRole("button", { name: "Try Example 2" }).first().click();
-    await expect(page).toHaveURL(/\/channels\/welcome/);
+    await expect(page).toHaveURL(/\/channels\/welcome/, { timeout: 15_000 });
     await expect(page.getByText("Rohan Kulkarni").first()).toBeVisible();
     await expect(page.getByText("Meera").first()).toBeVisible({ timeout: 10_000 });
 

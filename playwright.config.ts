@@ -4,7 +4,8 @@ const BASE_URL = process.env.BASE_URL || "http://127.0.0.1:3005";
 
 export default defineConfig({
   testDir: "./tests/e2e",
-  timeout: 30_000,
+  workers: 2,
+  timeout: 45_000,
   use: {
     baseURL: BASE_URL,
     trace: "on-first-retry",

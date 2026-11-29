@@ -120,6 +120,21 @@
         "improvements": [],
         "conceptToRevise": null
       }
+    },
+    "careerMatch": {
+      "recommendedRoleIds": [
+        "ai_ml_engineer",
+        "data_scientist"
+      ],
+      "whyYou": "Your Computer Science background, interests in ai, problem_solving, and rotation signals point directly to AI/ML Engineer and Data Scientist.",
+      "suggestedNextStep": "Join the AI Team and verify Python, Statistics, Linear Algebra with live tickets.",
+      "recommendedSkillIds": [
+        "python",
+        "statistics",
+        "linear_algebra",
+        "ml_fundamentals"
+      ],
+      "suggestedAction": "Build the beginner project \"Student Placement & Attrition Predictor\" (10h) to prove applied readiness."
     }
   },
   "example_2": {
@@ -263,6 +278,21 @@
         "improvements": [],
         "conceptToRevise": null
       }
+    },
+    "careerMatch": {
+      "recommendedRoleIds": [
+        "frontend_developer",
+        "full_stack_developer"
+      ],
+      "whyYou": "Your Information Technology background, interests in building_products, design, and rotation signals point directly to Frontend Developer and Full Stack Developer.",
+      "suggestedNextStep": "Join the Web Platform Team and verify HTML, CSS, JavaScript with live tickets.",
+      "recommendedSkillIds": [
+        "html",
+        "css",
+        "javascript",
+        "typescript"
+      ],
+      "suggestedAction": "Build the beginner project \"Accessible Job Board Filter & Saved List\" (8h) to prove applied readiness."
     }
   },
   "example_3": {
@@ -386,6 +416,21 @@
         "improvements": [],
         "conceptToRevise": null
       }
+    },
+    "careerMatch": {
+      "recommendedRoleIds": [
+        "ai_ml_engineer",
+        "data_scientist"
+      ],
+      "whyYou": "Your Computer Science & AI background, interests in ai, math, problem_solving, and rotation signals point directly to AI/ML Engineer and Data Scientist.",
+      "suggestedNextStep": "Join the AI Team and verify Python, Basic Mathematics, Statistics with live tickets.",
+      "recommendedSkillIds": [
+        "python",
+        "basic_mathematics",
+        "statistics",
+        "linear_algebra"
+      ],
+      "suggestedAction": "Build the beginner project \"Student Placement & Attrition Predictor\" (10h) to prove applied readiness."
     }
   }
 }
