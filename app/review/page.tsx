@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   Clock,
   RefreshCw,
-  Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
@@ -176,11 +175,11 @@ export default function ReviewPage() {
   return (
     <div className="space-y-6 min-w-0 overflow-x-hidden">
       {/* Header + Target Role Selector */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
             Meera&apos;s Performance Review
-          </Badge>
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Skill Gap Analysis &amp; Hire Readiness
           </h1>
@@ -354,7 +353,7 @@ export default function ReviewPage() {
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">{g.skillName}</span>
                   <Badge variant="emerald" className="gap-1">
-                    <Sparkles className="h-3 w-3" />
+                    <TrendingUp className="h-3 w-3" />
                     Hidden strength
                   </Badge>
                 </div>

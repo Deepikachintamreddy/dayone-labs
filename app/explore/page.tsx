@@ -128,18 +128,18 @@ export default function ExplorePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2 gap-1">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
             <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-            12 Roles • 9 DayOne Labs Teams
-          </Badge>
+            DayOne Labs Engineering Teams
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Career Explorer
           </h1>
           <p className="mt-1 text-sm text-zinc-600">
             Compare roles by day-in-the-life work, core skills, and Indian
-            entry titles—sorted by your deterministic team fit.
+            entry titles, sorted by your deterministic team fit.
           </p>
         </div>
 

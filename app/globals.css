@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --bg-page: #fafaf9;
+  --bg-page: #f7f6f2;
   --bg-surface: #ffffff;
-  --bg-subtle: #f4f4f5;
-  --text-primary: #18181b;
+  --bg-subtle: #efede6;
+  --text-primary: #16161a;
   --text-secondary: #52525b;
   --accent-indigo: #4338ca;
   --accent-amber: #d97706;
@@ -17,6 +17,10 @@ body {
   color: var(--text-primary);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 *:focus-visible {

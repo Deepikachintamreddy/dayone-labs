@@ -10,7 +10,6 @@ import {
   Lightbulb,
   Printer,
   ShieldCheck,
-  Sparkles,
   Volume2,
   VolumeX,
 } from "lucide-react";
@@ -176,7 +175,7 @@ export default function ProfilePage() {
               </p>
               <div className="flex flex-wrap items-center gap-3 mt-2 text-xs font-semibold">
                 <span className="inline-flex items-center gap-1 text-indigo-700">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Award className="h-3.5 w-3.5" />
                   {xp} XP
                 </span>
                 <span className="inline-flex items-center gap-1 text-amber-700">

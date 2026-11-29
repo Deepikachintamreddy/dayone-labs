@@ -17,7 +17,7 @@ test.describe("Phase 3 Career Explorer & Rotation Week", () => {
 
     // Career Explorer
     await page.goto("/explore");
-    await expect(page.getByText("12 Roles • 9 DayOne Labs Teams")).toBeVisible();
+    await expect(page.getByText("DayOne Labs Engineering Teams")).toBeVisible();
     await expect(page.getByText("AI/ML Engineer").first()).toBeVisible();
     await expect(page.getByText("Technical Product Manager").first()).toBeVisible();
 

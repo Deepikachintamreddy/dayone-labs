@@ -53,7 +53,7 @@ export function JourneyStepper() {
               <Link
                 href={step.href}
                 className={cn(
-                  "flex items-center gap-2 rounded-xl px-2.5 py-1 text-xs font-medium transition-colors",
+                  "flex items-center gap-2 rounded-md px-2 py-1 text-xs font-medium transition-colors",
                   isCurrent
                     ? "bg-indigo-50 text-indigo-800 ring-1 ring-indigo-200"
                     : isDone

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Loader2, Sparkles, X, XCircle } from "lucide-react";
+import { CheckCircle2, Loader2, X, XCircle } from "lucide-react";
 import { SKILL_MAP } from "@/lib/data";
 import { useDayOneStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -299,7 +299,7 @@ export function ProofCheckModal({
 
             <div className="flex justify-end">
               <Button onClick={onClose} className="gap-1.5">
-                <Sparkles className="h-4 w-4" />
+                <CheckCircle2 className="h-4 w-4" />
                 Back to Sprint Board
               </Button>
             </div>

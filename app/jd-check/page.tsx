@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   FileSearch,
   Loader2,
-  Sparkles,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
 import { skillLevels } from "@/lib/engine";
@@ -145,11 +144,11 @@ export default function JdCheckPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <Badge variant="indigo" className="mb-2 gap-1">
-          <FileSearch className="h-3.5 w-3.5" />
+      <div className="border-b border-[#e3e0d8] pb-4">
+        <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
+          <FileSearch className="h-3.5 w-3.5" aria-hidden="true" />
           JD Match &amp; Gap Planner
-        </Badge>
+        </div>
         <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
           Job Description Check
         </h1>
@@ -188,7 +187,7 @@ export default function JdCheckPage() {
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Sparkles className="h-4 w-4" />
+                <FileSearch className="h-4 w-4" />
               )}
               Analyze JD Match
             </Button>

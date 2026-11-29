@@ -7,10 +7,10 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
+  FileText,
   FolderPlus,
   Loader2,
   Send,
-  Sparkles,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
 import { useDayOneStore } from "@/lib/store";
@@ -207,12 +207,12 @@ export default function ProjectsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2 gap-1">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
             <Briefcase className="h-3.5 w-3.5" aria-hidden="true" />
-            Portfolio Deliverables • {role.title}
-          </Badge>
+            Portfolio Deliverables · {role.title}
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Assigned Projects
           </h1>
@@ -498,7 +498,7 @@ export default function ProjectsPage() {
                       proj.reviewFeedback.resumeBullets.length > 0 && (
                         <div className="rounded-xl border border-amber-200 bg-white p-3 space-y-1.5">
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-900">
-                            <Sparkles className="h-3.5 w-3.5 text-amber-600" />
+                            <FileText className="h-3.5 w-3.5 text-amber-700" />
                             Riya&apos;s Grounded Resume Bullets
                           </div>
                           <ul className="list-disc pl-4 text-xs text-zinc-700 space-y-1">

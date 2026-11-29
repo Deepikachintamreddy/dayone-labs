@@ -9,7 +9,6 @@ import {
   Code2,
   Loader2,
   RefreshCw,
-  Sparkles,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP, TICKETS } from "@/lib/data";
 import {
@@ -173,12 +172,12 @@ function RotationInner() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2 gap-1">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
             <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
             Discover by Doing
-          </Badge>
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Rotation Week
           </h1>
@@ -480,7 +479,7 @@ function RotationInner() {
           {matchLoading ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           )}
           Get Career Snapshot from Riya
         </Button>

@@ -4,12 +4,12 @@ import { useMemo } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
   CheckCircle2,
   Compass,
   Download,
   Flame,
   MapPin,
-  Sparkles,
   Target,
   Zap,
 } from "lucide-react";
@@ -157,75 +157,77 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      {/* Three Questions Header */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+      {/* Three Questions Header — Unified Split Command Strip */}
+      <div className="grid rounded-xl border border-[#dedad0] bg-white divide-y md:divide-y-0 md:divide-x divide-[#e5e2da] md:grid-cols-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden">
+        <div className="p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               <MapPin className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
               Where you stand
             </div>
-            <CardTitle className="text-xl">{ladder.displayTitle}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1">
+            <h2 className="mt-1 text-lg font-bold tracking-tight text-zinc-950">
+              {ladder.displayTitle}
+            </h2>
+          </div>
+          <div className="space-y-1">
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-bold text-indigo-700">
+              <span className="font-mono text-3xl font-bold tabular-nums text-indigo-700">
                 {readiness}%
               </span>
               <span className="text-xs text-zinc-600">Hire Readiness</span>
             </div>
             <p className="text-xs text-zinc-600">
-              {passedTickets.length} verified ticket(s) • {proofChecks.filter((p) => p.passed).length} proof check(s)
+              {passedTickets.length} verified ticket(s) · {proofChecks.filter((p) => p.passed).length} proof check(s)
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+        <div className="p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
               <Target className="h-3.5 w-3.5 text-emerald-700" aria-hidden="true" />
               Where you&apos;re going
             </div>
-            <CardTitle className="text-xl">
+            <h2 className="mt-1 text-lg font-bold tracking-tight text-zinc-950">
               {profile.goalRoleId === "not_sure" && !rotationSummary
                 ? "Exploring Paths"
                 : role.title}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1">
-            <div className="text-sm font-semibold text-zinc-900">
+            </h2>
+          </div>
+          <div className="space-y-1">
+            <div className="font-mono text-sm font-semibold text-zinc-900">
               {sprints.length > 0
                 ? `${doneSprintItems} / ${totalSprintItems} sprint items done`
-                : `${profile.hoursPerWeek}h/week • ${profile.targetWeeks} weeks`}
+                : `${profile.hoursPerWeek}h/week · ${profile.targetWeeks} weeks`}
             </div>
             <p className="text-xs text-zinc-600">
               {profile.examMode
                 ? "Exam Mode active — gentle load & streak paused safely"
                 : `Sprint ${currentSprintNumber} active`}
             </p>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
 
-        <Card className="border-amber-300 bg-amber-50/70">
-          <CardHeader className="pb-2">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-800">
+        <div className="p-5 bg-amber-50/45 flex flex-col justify-between space-y-3">
+          <div>
+            <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-800">
               <Zap className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
               What&apos;s next
             </div>
-            <CardTitle className="text-base">{nextAction.title}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-xs text-zinc-700 line-clamp-2">
+            <h2 className="mt-1 text-base font-bold tracking-tight text-zinc-950">
+              {nextAction.title}
+            </h2>
+            <p className="mt-1 text-xs text-zinc-700 line-clamp-2">
               {nextAction.description}
             </p>
-            <Link href={nextAction.href}>
-              <Button variant="amber" size="sm" className="gap-1.5 w-full">
-                {nextAction.ctaLabel}
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
+          </div>
+          <Link href={nextAction.href}>
+            <Button variant="amber" size="sm" className="gap-1.5 w-full">
+              {nextAction.ctaLabel}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Journey Map SVG */}
@@ -324,7 +326,7 @@ export default function DashboardPage() {
           <CardContent className="space-y-2 text-sm">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 text-zinc-600">
-                <Sparkles className="h-4 w-4 text-indigo-700" />
+                <Award className="h-4 w-4 text-indigo-700" />
                 Total XP
               </span>
               <strong>{xp} XP</strong>

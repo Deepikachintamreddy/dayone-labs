@@ -11,7 +11,6 @@ import {
   HelpCircle,
   Loader2,
   Play,
-  Sparkles,
   Terminal,
   X,
   XCircle,
@@ -741,7 +740,7 @@ export function TicketDrawer({
 
               {reviewData.data.conceptToRevise && (
                 <div className="flex items-center gap-1.5 text-xs font-medium text-indigo-800">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <Terminal className="h-3.5 w-3.5" />
                   Concept to revise: {reviewData.data.conceptToRevise}
                 </div>
               )}

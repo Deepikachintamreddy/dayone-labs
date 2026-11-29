@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Search, Sparkles, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Search, X } from "lucide-react";
 import { EXAMPLES, ROLES, SKILLS } from "@/lib/data";
 import { useDayOneStore } from "@/lib/store";
 import { Button } from "@/components/ui/button";
@@ -186,11 +186,11 @@ export default function JoinPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2">
-            DayOne Labs • Intern Onboarding
-          </Badge>
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
+            DayOne Labs · Intern Onboarding
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Join DayOne Labs
           </h1>
@@ -607,8 +607,8 @@ export default function JoinPage() {
             <Button type="button" onClick={handleNext}>
               {step === 3 ? (
                 <>
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
                   Enter DayOne Labs
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </>
               ) : (
                 <>

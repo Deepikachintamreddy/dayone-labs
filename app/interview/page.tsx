@@ -8,9 +8,9 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
+  MessageSquare,
   Mic,
   Send,
-  Sparkles,
 } from "lucide-react";
 import { PREP_GUIDES, ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
 import { hireReadiness, skillLevels } from "@/lib/engine";
@@ -211,12 +211,12 @@ export default function InterviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e3e0d8] pb-4">
         <div>
-          <Badge variant="indigo" className="mb-2 gap-1">
-            <Mic className="h-3.5 w-3.5" />
-            Interview Practice Room • {role.title}
-          </Badge>
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-indigo-700 mb-1">
+            <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+            Interview Practice Room · {role.title}
+          </div>
           <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
             Interview Practice &amp; Prep Guide
           </h1>
@@ -454,7 +454,7 @@ export default function InterviewPage() {
                 </div>
                 {r.followUp && (
                   <div className="flex items-center gap-1.5 text-indigo-800 font-medium">
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <MessageSquare className="h-3.5 w-3.5" />
                     Follow-up: {r.followUp}
                   </div>
                 )}

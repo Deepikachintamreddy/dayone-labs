@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import confetti from "canvas-confetti";
-import { Award, Sparkles, X } from "lucide-react";
+import { Award, CheckCircle2, X } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
 import {
   computeCareerLadder,
@@ -99,7 +99,7 @@ export function PromotionWatcher() {
         </div>
 
         <Badge variant="emerald" className="gap-1">
-          <Sparkles className="h-3.5 w-3.5" />
+          <CheckCircle2 className="h-3.5 w-3.5" />
           Promotion Earned
         </Badge>
 

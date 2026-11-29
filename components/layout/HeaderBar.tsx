@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Flame, Menu, Sparkles } from "lucide-react";
+import { Award, Flame, Menu } from "lucide-react";
 import { ROLE_MAP, SKILLS } from "@/lib/data";
 import {
   computeCareerLadder,
@@ -124,10 +124,10 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
             Demo Mode
           </Badge>
         )}
-        <div className="flex items-center gap-2 rounded-xl bg-zinc-100 px-2.5 py-1">
-          <Sparkles className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
-          <span className="text-xs font-semibold text-zinc-800">{xp} XP</span>
-          <div className="hidden sm:block h-1.5 w-16 overflow-hidden rounded-full bg-zinc-300">
+        <div className="flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1">
+          <Award className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
+          <span className="font-mono text-xs font-semibold tabular-nums text-zinc-800">{xp} XP</span>
+          <div className="hidden sm:block h-1.5 w-14 overflow-hidden rounded-full bg-zinc-200">
             <div
               className="h-full rounded-full bg-indigo-700"
               style={{ width: `${xpProgress}%` }}
@@ -136,7 +136,7 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
         </div>
 
         <div
-          className="flex items-center gap-1.5 rounded-xl bg-amber-50 px-2.5 py-1 text-amber-800 border border-amber-200"
+          className="flex items-center gap-1.5 rounded-md bg-amber-50 px-2.5 py-1 text-amber-800 border border-amber-200"
           title={
             profile?.examMode
               ? "Exam Mode active — streak paused safely"
@@ -144,7 +144,7 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
           }
         >
           <Flame className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
-          <span className="text-xs font-semibold">
+          <span className="font-mono text-xs font-semibold tabular-nums">
             {streak.currentStreak}d
             {profile?.examMode ? " (Paused)" : ""}
           </span>

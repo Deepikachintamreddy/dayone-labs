@@ -50,20 +50,20 @@ export function Sidebar({
   const pathname = usePathname();
 
   const content = (
-    <div className="flex h-full flex-col bg-zinc-950 text-zinc-200 w-64">
-      <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-4">
+    <div className="flex h-full flex-col bg-[#141518] text-zinc-300 w-60 border-r border-zinc-800/80">
+      <div className="flex items-center justify-between border-b border-zinc-800/80 px-4 py-3.5">
         <Link
           href="/"
           onClick={onCloseMobile}
           className="flex items-center gap-2.5 text-white font-semibold tracking-tight"
         >
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-600 text-sm font-bold text-white">
+          <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-indigo-600 font-mono text-xs font-bold text-white">
             D1
           </span>
           <div>
-            <div className="text-sm font-semibold leading-none">DayOne Labs</div>
-            <div className="mt-1 text-[11px] font-normal text-zinc-400">
-              Engineering Workspace
+            <div className="text-sm font-semibold leading-none tracking-tight">DayOne Labs</div>
+            <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400">
+              Engineering
             </div>
           </div>
         </Link>
@@ -71,15 +71,15 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Close navigation menu"
-          className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white lg:hidden cursor-pointer"
+          className="rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white lg:hidden cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
+      <div className="flex-1 overflow-y-auto px-2.5 py-4 space-y-6">
         <div>
-          <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="px-2.5 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
             Workspace
           </div>
           <nav aria-label="Primary workspace navigation" className="space-y-0.5">
@@ -92,13 +92,13 @@ export function Sidebar({
                   href={item.href}
                   onClick={onCloseMobile}
                   className={cn(
-                    "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium transition-colors",
+                    "flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors",
                     active
-                      ? "bg-indigo-600 text-white"
-                      : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+                      ? "bg-white/[0.09] text-white border-l-2 border-indigo-400"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
                   )}
                 >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <Icon className={cn("h-4 w-4 shrink-0", active ? "text-indigo-400" : "text-zinc-500")} aria-hidden="true" />
                   <span>{item.label}</span>
                 </Link>
               );
@@ -107,7 +107,7 @@ export function Sidebar({
         </div>
 
         <div>
-          <div className="px-2.5 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="px-2.5 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-widest text-zinc-500">
             Channels
           </div>
           <nav aria-label="Team channels" className="space-y-0.5">
@@ -119,10 +119,10 @@ export function Sidebar({
                   href={ch.href}
                   onClick={onCloseMobile}
                   className={cn(
-                    "flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-sm transition-colors",
+                    "flex items-center gap-2 rounded-md px-2.5 py-1.5 font-mono text-[12px] transition-colors",
                     active
-                      ? "bg-zinc-800 font-medium text-white"
-                      : "text-zinc-400 hover:bg-zinc-900 hover:text-zinc-200"
+                      ? "bg-white/[0.09] font-medium text-white border-l-2 border-indigo-400"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
                   )}
                 >
                   <Hash className="h-3.5 w-3.5 shrink-0 text-zinc-500" aria-hidden="true" />
@@ -134,10 +134,10 @@ export function Sidebar({
         </div>
       </div>
 
-      <div className="border-t border-zinc-800 px-4 py-3 text-[11px] text-zinc-400">
-        Fictional practice company.
+      <div className="border-t border-zinc-800/80 px-3.5 py-3 font-mono text-[10px] leading-relaxed text-zinc-500">
+        DayOne Labs Simulation
         <br />
-        AI teammates: Meera, Arjun, Riya.
+        Meera · Arjun · Riya
       </div>
     </div>
   );
