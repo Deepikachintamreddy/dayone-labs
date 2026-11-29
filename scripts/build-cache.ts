@@ -474,6 +474,23 @@ async function main() {
     const sr = seedStandupAndReplan(profile, spMap._default!);
     bucket.standup = sr.standup;
     bucket.sprintReplan = sr.replan;
+    bucket.kudos = {
+      ticket_passed: {
+        message: `Great job ${profile.name}! Shipped ticket with all tests passing and raised your verified skill level.`,
+      },
+      demo_day: {
+        message: `Sprint Demo Day completed, ${profile.name}! Consistent weekly execution builds real engineering proof.`,
+      },
+      project_approved: {
+        message: `Project approved, ${profile.name}! Strong applied engineering ready for your Verified Skill Record.`,
+      },
+      promotion: {
+        message: `Promotion earned, ${profile.name}! Every test you passed moved your readiness up cleanly.`,
+      },
+      _default: {
+        message: `Well done, ${profile.name}! Another verified milestone shipped at DayOne Labs.`,
+      },
+    };
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

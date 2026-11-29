@@ -1203,6 +1203,23 @@
           "reason": "Exam week constraint shared in standup"
         }
       ]
+    },
+    "kudos": {
+      "ticket_passed": {
+        "message": "Great job Ananya Verma! Shipped ticket with all tests passing and raised your verified skill level."
+      },
+      "demo_day": {
+        "message": "Sprint Demo Day completed, Ananya Verma! Consistent weekly execution builds real engineering proof."
+      },
+      "project_approved": {
+        "message": "Project approved, Ananya Verma! Strong applied engineering ready for your Verified Skill Record."
+      },
+      "promotion": {
+        "message": "Promotion earned, Ananya Verma! Every test you passed moved your readiness up cleanly."
+      },
+      "_default": {
+        "message": "Well done, Ananya Verma! Another verified milestone shipped at DayOne Labs."
+      }
     }
   },
   "example_2": {
@@ -2393,6 +2410,23 @@
           "reason": "Exam week constraint shared in standup"
         }
       ]
+    },
+    "kudos": {
+      "ticket_passed": {
+        "message": "Great job Rohan Kulkarni! Shipped ticket with all tests passing and raised your verified skill level."
+      },
+      "demo_day": {
+        "message": "Sprint Demo Day completed, Rohan Kulkarni! Consistent weekly execution builds real engineering proof."
+      },
+      "project_approved": {
+        "message": "Project approved, Rohan Kulkarni! Strong applied engineering ready for your Verified Skill Record."
+      },
+      "promotion": {
+        "message": "Promotion earned, Rohan Kulkarni! Every test you passed moved your readiness up cleanly."
+      },
+      "_default": {
+        "message": "Well done, Rohan Kulkarni! Another verified milestone shipped at DayOne Labs."
+      }
     }
   },
   "example_3": {
@@ -3545,6 +3579,23 @@
           "reason": "Exam week constraint shared in standup"
         }
       ]
+    },
+    "kudos": {
+      "ticket_passed": {
+        "message": "Great job Meera Nair! Shipped ticket with all tests passing and raised your verified skill level."
+      },
+      "demo_day": {
+        "message": "Sprint Demo Day completed, Meera Nair! Consistent weekly execution builds real engineering proof."
+      },
+      "project_approved": {
+        "message": "Project approved, Meera Nair! Strong applied engineering ready for your Verified Skill Record."
+      },
+      "promotion": {
+        "message": "Promotion earned, Meera Nair! Every test you passed moved your readiness up cleanly."
+      },
+      "_default": {
+        "message": "Well done, Meera Nair! Another verified milestone shipped at DayOne Labs."
+      }
     }
   }
 }

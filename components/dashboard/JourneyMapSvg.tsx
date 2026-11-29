@@ -27,8 +27,8 @@ export function JourneyMapSvg({
 
   const landmarkIndices =
     sprints.length <= 4
-      ? sprints.map((_, i) => i)
-      : [0, Math.floor(sprints.length / 3), Math.floor((2 * sprints.length) / 3), sprints.length - 1];
+      ? sprints.slice(0, Math.max(0, sprints.length - 1)).map((_, i) => i)
+      : [0, Math.floor(sprints.length / 3), Math.floor((2 * sprints.length) / 3)];
 
   return (
     <div className="w-full overflow-x-auto">

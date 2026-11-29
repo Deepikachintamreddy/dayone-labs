@@ -6,6 +6,7 @@ import { Sidebar } from "./Sidebar";
 import { HeaderBar } from "./HeaderBar";
 import { JourneyStepper } from "./JourneyStepper";
 import { PyodidePreloader } from "@/components/providers/PyodidePreloader";
+import { PromotionWatcher } from "@/components/growth/PromotionModal";
 import { TicketDrawer } from "@/components/ticket/TicketDrawer";
 import { useDayOneStore } from "@/lib/store";
 
@@ -24,6 +25,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[#fafaf9] text-zinc-900">
       <PyodidePreloader />
+      <PromotionWatcher />
       <Sidebar
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}

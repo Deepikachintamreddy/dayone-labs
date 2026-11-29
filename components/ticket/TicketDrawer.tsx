@@ -93,6 +93,7 @@ export function TicketDrawer({
   const activeExampleId = useDayOneStore((s) => s.activeExampleId);
   const recordTicketAttempt = useDayOneStore((s) => s.recordTicketAttempt);
   const maybeUnlockInsight = useDayOneStore((s) => s.maybeUnlockInsight);
+  const addMessage = useDayOneStore((s) => s.addMessage);
 
   const [code, setCode] = useState(ticket?.starterCode ?? "");
   const [simpleEditor, setSimpleEditor] = useState(false);
@@ -319,6 +320,37 @@ export function TicketDrawer({
       recordTicketAttempt(ev);
       if (validReview.data.score >= 0.7) {
         maybeUnlockInsight(ticket.id);
+        if (profile) {
+          void fetch("/api/kudos", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              eventType: "ticket_passed",
+              facts: {
+                studentName: profile.name,
+                ticketId: ticket.id,
+                passedTests: currentResults.passed,
+                totalTests: currentResults.total,
+                skillName: SKILL_MAP[ticket.skillIds[0] ?? ""]?.name ?? ticket.skillIds[0],
+                newLevel: ticket.level,
+              },
+              profileId: profile.id,
+              exampleId: activeExampleId,
+            }),
+          })
+            .then((r) => r.json())
+            .then((kJson: { data?: { message: string }; demoMode?: boolean }) => {
+              if (!kJson.demoMode && kJson.data?.message) {
+                addMessage({
+                  channel: "kudos",
+                  sender: "meera",
+                  senderName: "Meera",
+                  text: kJson.data.message,
+                });
+              }
+            })
+            .catch(() => undefined);
+        }
         const reduced =
           typeof window !== "undefined" &&
           window.matchMedia("(prefers-reduced-motion: reduce)").matches;
