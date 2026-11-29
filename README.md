@@ -4,13 +4,25 @@
 
 > **Pitch:** *The AI plays the people. Code keeps the facts honest.*
 
+- **Repository:** https://github.com/Deepikachintamreddy/dayone-labs
 - **Live URL:** `https://YOUR-URL.vercel.app`
-- **Demo Video:** [Watch the 4.5-minute Demo Video](DEMO_VIDEO_LINK)
+- **Demo Link:** [Watch the 4.5-minute Demo Video](DEMO_VIDEO_LINK)
 - **For Evaluators:** Click **"For Judges: 3 minute tour"** on `/` to launch the guided 8-step interactive walkthrough across all core screens.
 
 > **IMPORTANT - Free-Tier API Limit & Judge Demo Notice:**  
 > Because this project runs on Google Gemini's **free tier**, shared API keys quickly hit rate/quota limits (`API Limit Exceeded`) under concurrent traffic. To keep evaluation fast and reliable, live AI calls are turned off on the public demo, and all features for **For Judges: 3 minute tour** plus **Try Example 1, 2, and 3** (`Ananya Verma`, `Rohan Kulkarni`, `Meera Nair`) run smoothly from pre-verified `data/demo-cache.json`.  
-> **Please go through the Judge Demo (`For Judges: 3 minute tour` or Examples 1-3) first.** If you enter custom inputs beyond the three cached personas—or hit a free-tier quota limit—the workspace shows a clear notification prompting you to **use your own free Gemini API key** in `.env.local`.
+> **Please go through the Judge Demo (`For Judges: 3 minute tour` or Examples 1-3) first.** If you enter custom inputs beyond the three cached personas - or hit a free-tier quota limit - the workspace shows a clear notification prompting you to **use your own free Gemini API key** in `.env.local`.
+
+## Quick Overview & Key Features (Submission Summary)
+
+- **Project Overview & Problem Solved:** Students and fresh graduates rarely lack effort; they struggle because career platforms rely on self-rated checkboxes and static playlists instead of real proof. **DayOne** places learners inside **DayOne Labs**, a simulated tech company where skills are proven against live browser-executed tests while deterministic code handles grading, Hire Readiness math, and weekly hour caps.
+- **Key Features:**
+  - **Simulated Tech Company Onboarding (`/join`, `#welcome`):** Captures background, interests, skills, and weekly hours, greeting interns with Meera (EM), Arjun (Senior Engineer), and Riya (Talent Partner).
+  - **Rotation Week & Career Explorer (`/explore`, `/rotation`):** Try real tickets across 9 company teams (`fitScore` + execution + enjoyment) to earn a grounded Career Snapshot.
+  - **Live Browser Code Runners (Ticket Drawer):** Executes Python (Pyodide Web Worker), SQL (`sql.js` WebAssembly), JavaScript (isolated Web Worker), HTML/CSS (sandboxed iframe DOM checks), and written/design rubrics right in the browser, paired with Socratic hints and PR reviews from Arjun.
+  - **Performance Review & Gap Snapshot (`/review`):** Separates verified evidence from unverified self-ratings using a 3-series radar chart, Hidden Strength detection, and exact Gap Snapshot.
+  - **Adaptive Sprint Board & `#standup` (`/board`, `/channels/standup`):** Topologically sorts missing prerequisites into hour-capped weekly sprints (80% learning/tickets, 20% project work), triggers live Sprint Diff replans when exam weeks hit, and includes Proof Checks + `.ics` export.
+  - **Projects, Growth System & Interview Prep (`/projects`, `#kudos`, `/dashboard`, `/profile`, `/interview`, `/riya`, `/jd-check`):** GitHub repo reviews with grounded resume bullets, evidence-gated career ladder promotions (`Intern` -> `Junior` -> `Associate` -> `Full`), Three Questions Dashboard, SVG Journey Map, Ask Riya coaching, and JD Match analyzer.
 
 ---
 
@@ -208,10 +220,13 @@ Measured via Lighthouse CLI v13.6.0 against local production `next start` (`http
 
 ---
 
-## 11. Tech Stack, AI Tools, and Services
+## 11. Tech Stack & AI Tools Used & Their Contribution
 
-- **LLM Integration:** Google Gemini API (`@google/genai`, configured model in `.env.example`: `gemini-2.5-flash`) with server-side JSON response schema, Zod validation, 429 backoff, and Demo Cache (`data/demo-cache.json`).
-- **Development Environment:** Google Antigravity (used to architect, implement, test, and verify the full application).
+### AI Tools Used & Their Contribution
+- **Google Gemini API (`@google/genai`, `gemini-2.5-flash`):** Powers natural-language reasoning across 16 scoped JSON tasks (onboarding messages, Slack-style ticket briefs preserving code identifiers, Socratic hints, PR reviews, Career Snapshots, Performance Reviews, sprint item selection, daily standups, Sprint Diff explanations, project reviews, interview grading, Ask Riya coaching, and JD skill extraction) strictly validated with Zod schemas and grounded against catalog allowlists.
+- **Google Antigravity:** Used end-to-end as the AI engineering workspace to design the hybrid architecture, implement UI routes and deterministic engines, write unit/ticket/Playwright test suites, run Lighthouse and 24-profile stress evaluations, and verify all code quality gates.
+
+### Tech Stack Used
 - **Framework & UI:** Next.js 15 App Router, React 19, TypeScript (strict), Tailwind CSS v4, shadcn/ui patterns, `lucide-react`, Recharts, `framer-motion`, `canvas-confetti`, `@monaco-editor/react`.
 - **State & Validation:** Zustand (`persist` middleware on `localStorage`), Zod schemas.
 - **In-Browser Code Runtimes:** Pyodide Web Worker (`public/workers/pyodide.worker.js`), `sql.js` WebAssembly (`public/wasm/sql-wasm.wasm`), isolated JS Web Worker, sandboxed HTML/CSS iframe runner.
@@ -219,12 +234,12 @@ Measured via Lighthouse CLI v13.6.0 against local production `next start` (`http
 
 ---
 
-## 12. Local Setup & Commands
+## 12. How to Run the Project (Local Setup)
 
 ```bash
 # 1. Clone repository and enter directory
-git clone https://github.com/YOUR-USERNAME/dayone.git
-cd dayone
+git clone https://github.com/Deepikachintamreddy/dayone-labs.git
+cd dayone-labs
 
 # 2. Install dependencies
 npm install
