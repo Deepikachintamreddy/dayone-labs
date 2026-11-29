@@ -7,10 +7,11 @@ import {
   CareerMatchOutputSchema,
   CodeReviewOutputSchema,
   MentorHintOutputSchema,
+  PerformanceReviewOutputSchema,
   TicketBriefOutputSchema,
   WelcomeOutputSchema,
 } from "../lib/ai/schemas";
-import { computeRotationScores } from "../lib/engine";
+import { computeRotationScores, gaps, hireReadiness, skillLevels } from "../lib/engine";
 import type { StudentProfile, Ticket } from "../lib/types";
 
 function loadEnvLocal() {
@@ -187,6 +188,67 @@ async function generateOrSeedCareerMatch(
   return res.data;
 }
 
+async function generateOrSeedPerformanceReview(
+  profile: StudentProfile,
+  exampleId: string,
+  hasKey: boolean
+) {
+  const roleId =
+    profile.goalRoleId !== "not_sure" && ROLE_MAP[profile.goalRoleId]
+      ? profile.goalRoleId
+      : exampleId === "example_1"
+      ? "ai_ml_engineer"
+      : "full_stack_developer";
+  const role = ROLE_MAP[roleId]!;
+  const levels = skillLevels([], profile.selfRatings, Object.keys(SKILL_MAP), []);
+  const readiness = hireReadiness(levels, role);
+  const roleGaps = gaps(levels, role, SKILL_MAP);
+
+  const existingLabel =
+    exampleId === "example_2"
+      ? "Frontend Fundamentals"
+      : "Python & Quantitative Foundations";
+  const developIds =
+    exampleId === "example_2"
+      ? ["react", "backend_development", "rest_apis", "databases", "git"]
+      : roleGaps
+          .filter((g) => g.gap >= 2 || g.verified === 0)
+          .slice(0, 5)
+          .map((g) => g.skillId);
+
+  const totalHours = roleGaps.reduce((s, g) => s + g.estimatedHours, 0);
+
+  const seeded = () => ({
+    summary: `Your verified Hire Readiness for ${role.title} is ${readiness}%. You bring ${existingLabel}, and closing your core gaps takes roughly ${totalHours} hours.`,
+    existingSkillsLabel: existingLabel,
+    skillsToDevelop: developIds,
+    identifiedGap:
+      exampleId === "example_2"
+        ? "No verified full-stack component, backend API, or relational database experience yet."
+        : `Missing verified proof in ${developIds.slice(0, 3).map((id) => SKILL_MAP[id]?.name ?? id).join(", ")}.`,
+    recommendedNextStep:
+      exampleId === "example_2"
+        ? "Verify your HTML/CSS/JS fundamentals with quick tickets, then build a structured React + Node/REST + SQL sprint plan."
+        : `Start your Sprint Plan focusing on ${developIds.slice(0, 3).map((id) => SKILL_MAP[id]?.name ?? id).join(", ")}.`,
+    encouragement:
+      "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!",
+  });
+
+  if (!hasKey) {
+    return { [role.id]: seeded(), _default: seeded() };
+  }
+
+  const res = await callGeminiJSON({
+    taskKey: "performanceReview",
+    systemPrompt: SYSTEM_PROMPTS.performanceReview,
+    userPrompt: `Student: ${compactProfileSummary(profile)}\nRole: ${role.title}\nExisting label: ${existingLabel}\nDevelop IDs: ${developIds.join(", ")}\nWrite Meera's review.`,
+    schema: PerformanceReviewOutputSchema,
+    fallback: seeded,
+  });
+
+  return { [role.id]: res.data, _default: res.data };
+}
+
 async function main() {
   loadEnvLocal();
   const hasKey = Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -256,6 +318,11 @@ async function main() {
       },
     };
     bucket.careerMatch = await generateOrSeedCareerMatch(profile, ex.id, hasKey);
+    bucket.performanceReview = await generateOrSeedPerformanceReview(
+      profile,
+      ex.id,
+      hasKey
+    );
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

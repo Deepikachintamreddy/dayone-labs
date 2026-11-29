@@ -135,6 +135,36 @@
         "ml_fundamentals"
       ],
       "suggestedAction": "Build the beginner project \"Student Placement & Attrition Predictor\" (10h) to prove applied readiness."
+    },
+    "performanceReview": {
+      "ai_ml_engineer": {
+        "summary": "Your verified Hire Readiness for AI/ML Engineer is 0%. You bring Python & Quantitative Foundations, and closing your core gaps takes roughly 81 hours.",
+        "existingSkillsLabel": "Python & Quantitative Foundations",
+        "skillsToDevelop": [
+          "statistics",
+          "ml_fundamentals",
+          "data_analysis",
+          "linear_algebra",
+          "probability"
+        ],
+        "identifiedGap": "Missing verified proof in Statistics, ML Fundamentals, Data Analysis.",
+        "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      },
+      "_default": {
+        "summary": "Your verified Hire Readiness for AI/ML Engineer is 0%. You bring Python & Quantitative Foundations, and closing your core gaps takes roughly 81 hours.",
+        "existingSkillsLabel": "Python & Quantitative Foundations",
+        "skillsToDevelop": [
+          "statistics",
+          "ml_fundamentals",
+          "data_analysis",
+          "linear_algebra",
+          "probability"
+        ],
+        "identifiedGap": "Missing verified proof in Statistics, ML Fundamentals, Data Analysis.",
+        "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      }
     }
   },
   "example_2": {
@@ -293,6 +323,36 @@
         "typescript"
       ],
       "suggestedAction": "Build the beginner project \"Accessible Job Board Filter & Saved List\" (8h) to prove applied readiness."
+    },
+    "performanceReview": {
+      "full_stack_developer": {
+        "summary": "Your verified Hire Readiness for Full Stack Developer is 0%. You bring Frontend Fundamentals, and closing your core gaps takes roughly 92 hours.",
+        "existingSkillsLabel": "Frontend Fundamentals",
+        "skillsToDevelop": [
+          "react",
+          "backend_development",
+          "rest_apis",
+          "databases",
+          "git"
+        ],
+        "identifiedGap": "No verified full-stack component, backend API, or relational database experience yet.",
+        "recommendedNextStep": "Verify your HTML/CSS/JS fundamentals with quick tickets, then build a structured React + Node/REST + SQL sprint plan.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      },
+      "_default": {
+        "summary": "Your verified Hire Readiness for Full Stack Developer is 0%. You bring Frontend Fundamentals, and closing your core gaps takes roughly 92 hours.",
+        "existingSkillsLabel": "Frontend Fundamentals",
+        "skillsToDevelop": [
+          "react",
+          "backend_development",
+          "rest_apis",
+          "databases",
+          "git"
+        ],
+        "identifiedGap": "No verified full-stack component, backend API, or relational database experience yet.",
+        "recommendedNextStep": "Verify your HTML/CSS/JS fundamentals with quick tickets, then build a structured React + Node/REST + SQL sprint plan.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      }
     }
   },
   "example_3": {
@@ -431,6 +491,36 @@
         "linear_algebra"
       ],
       "suggestedAction": "Build the beginner project \"Student Placement & Attrition Predictor\" (10h) to prove applied readiness."
+    },
+    "performanceReview": {
+      "ai_ml_engineer": {
+        "summary": "Your verified Hire Readiness for AI/ML Engineer is 0%. You bring Python & Quantitative Foundations, and closing your core gaps takes roughly 81 hours.",
+        "existingSkillsLabel": "Python & Quantitative Foundations",
+        "skillsToDevelop": [
+          "statistics",
+          "ml_fundamentals",
+          "data_analysis",
+          "linear_algebra",
+          "probability"
+        ],
+        "identifiedGap": "Missing verified proof in Statistics, ML Fundamentals, Data Analysis.",
+        "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      },
+      "_default": {
+        "summary": "Your verified Hire Readiness for AI/ML Engineer is 0%. You bring Python & Quantitative Foundations, and closing your core gaps takes roughly 81 hours.",
+        "existingSkillsLabel": "Python & Quantitative Foundations",
+        "skillsToDevelop": [
+          "statistics",
+          "ml_fundamentals",
+          "data_analysis",
+          "linear_algebra",
+          "probability"
+        ],
+        "identifiedGap": "Missing verified proof in Statistics, ML Fundamentals, Data Analysis.",
+        "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
+        "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      }
     }
   }
 }
