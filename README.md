@@ -5,7 +5,7 @@
 > **Pitch:** *The AI plays the people. Code keeps the facts honest.*
 
 - **Repository:** https://github.com/Deepikachintamreddy/dayone-labs
-- **Live URL:** `https://YOUR-URL.vercel.app`
+- **Live URL:** https://dayone-labs.vercel.app
 - **Demo Link:** [Watch the 4.5-minute Demo Video](DEMO_VIDEO_LINK)
 - **For Evaluators:** Click **"For Judges: 3 minute tour"** on `/` to launch the guided 8-step interactive walkthrough across all core screens.
 
@@ -276,7 +276,7 @@ npx playwright test      # Run full 13-test Chromium E2E suite
 ### Limitations
 - Persistence uses browser `localStorage` without user accounts (`Export JSON` / `Import JSON` in `/settings` backs up workspace progress).
 - **Free-Tier API Limits:** Because the Gemini API free tier has strict requests-per-minute/day quotas that can trigger "API limit exceeded" errors during public judging, the hosted site runs in Demo Mode via pre-verified `data/demo-cache.json` for **"For Judges: 3 minute tour"** and **Examples 1, 2, and 3**. When a visitor explores custom non-cached inputs (or hits a `429` rate limit), DayOne displays a notification instructing them to use their own free `GEMINI_API_KEY` locally in `.env.local`.
-- Live Vercel production deployment (`https://YOUR-URL.vercel.app`) is configured cleanly for Vercel builds, but this repo snapshot has not yet been pushed to a live remote deployment URL or audited with a live `GEMINI_API_KEY`.
+- **Live Deployment:** Deployed at https://dayone-labs.vercel.app (in Demo Mode without a server `GEMINI_API_KEY`; run locally with `.env.local` for live Gemini responses on arbitrary custom inputs).
 
 ### Fictional Company Notice
 *DayOne Labs and its teammates (Meera, Arjun, and Riya) are entirely fictional characters inside a learning simulation designed for structured career practice.*
