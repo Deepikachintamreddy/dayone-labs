@@ -6,7 +6,9 @@
 
 - **Repository:** https://github.com/Deepikachintamreddy/dayone-labs
 - **Live URL:** https://dayone-labs.vercel.app
-- **Demo Link:** [Watch the 4.5-minute Demo Video](DEMO_VIDEO_LINK)
+- **Demo Links (Both links show the same walkthrough):**
+  - **Primary (Google Drive):** [Watch Demo on Google Drive](https://drive.google.com/file/d/1FgwbGe4OFiRm0c01vM2rzeVBsiKXZvFo/view?usp=sharing)
+  - **Backup Mirror (YouTube):** [Watch Demo on YouTube](https://youtu.be/zt758PlFAa4) *(Provided as a backup mirror for reliability in case Google Drive preview fails to open or stalls on a judge's browser.)*
 - **For Evaluators:** Click **"For Judges: 3 minute tour"** on `/` to launch the guided 8-step interactive walkthrough across all core screens.
 
 > **IMPORTANT - Free-Tier API Limit & Judge Demo Notice:**  
