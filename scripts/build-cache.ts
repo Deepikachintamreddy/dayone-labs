@@ -11,6 +11,8 @@ import {
   ProofCheckGradeSchema,
   ProofCheckQuestionsSchema,
   SprintPlanOutputSchema,
+  SprintReplanOutputSchema,
+  StandupOutputSchema,
   TicketBriefOutputSchema,
   WelcomeOutputSchema,
 } from "../lib/ai/schemas";
@@ -362,6 +364,34 @@ function seedProofChecks() {
   };
 }
 
+function seedStandupAndReplan(profile: StudentProfile, sprintData: { sprints: Array<{ sprint: number; goal: string; items: Array<{ id: string; kind: "ticket" | "learn" | "project"; refId: string; skillId?: string; title: string; hours: number; doneWhen: string }>; demoDay: string }> }) {
+  const standup = {
+    reply: `Got it, ${profile.name}—university exams always come first! I've trimmed this week's sprint down to 3 hours so you can stay on track without burning out.`,
+    action: "replan" as const,
+    replanReason: "Exam week: reduced available time to 3 hours",
+    arjunHint:
+      "Arjun's hint on DL-207: Join customers and orders on customer_id, keep only status = 'completed' in WHERE, and filter total_spend >= 1000 in HAVING after GROUP BY.",
+  };
+
+  const replan = {
+    sprints: sprintData.sprints.map((sp) => ({
+      ...sp,
+      items: sp.items.slice(0, 1).map((it) => ({
+        ...it,
+        hours: Math.min(3, it.hours),
+      })),
+    })),
+    changelog: [
+      {
+        change: "Reduced this week's sprint load to 3 hours",
+        reason: "Exam week constraint shared in standup",
+      },
+    ],
+  };
+
+  return { standup, replan };
+}
+
 async function main() {
   loadEnvLocal();
   const hasKey = Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -440,6 +470,10 @@ async function main() {
     const pc = seedProofChecks();
     bucket.proofCheckGenerate = pc.proofCheckGenerate;
     bucket.proofCheckGrade = pc.proofCheckGrade;
+    const spMap = bucket.sprintPlan as Record<string, { sprints: Array<{ sprint: number; goal: string; items: Array<{ id: string; kind: "ticket" | "learn" | "project"; refId: string; skillId?: string; title: string; hours: number; doneWhen: string }>; demoDay: string }> }>;
+    const sr = seedStandupAndReplan(profile, spMap._default!);
+    bucket.standup = sr.standup;
+    bucket.sprintReplan = sr.replan;
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

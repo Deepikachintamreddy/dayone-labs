@@ -73,6 +73,48 @@ export default function SettingsPage() {
         </p>
       </div>
 
+      {/* Exam Mode */}
+      {store.profile && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Exam Mode (Pause Streak Safely)</CardTitle>
+          </CardHeader>
+          <CardContent className="flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-sm font-medium text-zinc-900">
+                {store.profile.examMode
+                  ? "Exam Mode is Active — weekly load reduced and streak paused (up to 21 days)."
+                  : "University exams coming up? Reduce sprint hours without losing your streak."}
+              </div>
+              <p className="text-xs text-zinc-600">
+                Current pace: {store.profile.hoursPerWeek}h/week
+              </p>
+            </div>
+            <Button
+              variant={store.profile.examMode ? "outline" : "amber"}
+              onClick={() => {
+                if (!store.profile) return;
+                const nextExam = !store.profile.examMode;
+                store.updateProfile({
+                  examMode: nextExam,
+                  examModeSince: nextExam ? new Date().toISOString() : undefined,
+                  hoursPerWeek: nextExam
+                    ? Math.max(2, Math.min(4, Math.floor(store.profile.hoursPerWeek / 2)))
+                    : 8,
+                });
+                setStatusMsg(
+                  nextExam
+                    ? "Exam Mode enabled — streak paused safely and load reduced."
+                    : "Exam Mode turned off — back to regular pace!"
+                );
+              }}
+            >
+              {store.profile.examMode ? "Turn Off Exam Mode" : "Enable Exam Mode"}
+            </Button>
+          </CardContent>
+        </Card>
+      )}
+
       {/* Browser Code Runtimes */}
       <Card>
         <CardHeader>
