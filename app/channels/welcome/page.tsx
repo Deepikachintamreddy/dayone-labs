@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, RefreshCw } from "lucide-react";
+import { EXAMPLES } from "@/lib/data";
 import { useDayOneStore } from "@/lib/store";
 import { hashInput, readClientAiCache, writeClientAiCache } from "@/lib/ai/cache";
 import { PersonaAvatar, getPersonaMeta } from "@/components/ai/PersonaAvatar";
@@ -11,7 +12,7 @@ import { HowAiDecided } from "@/components/ai/HowAiDecided";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import type { AuditPayload, PersonaId } from "@/lib/types";
+import type { AuditPayload, ExampleScenario, PersonaId } from "@/lib/types";
 
 interface WelcomeMsg {
   persona: PersonaId;
@@ -26,17 +27,20 @@ interface WelcomeApiResponse {
 export default function WelcomeChannelPage() {
   const profile = useDayOneStore((s) => s.profile);
   const activeExampleId = useDayOneStore((s) => s.activeExampleId);
+  const loadExample = useDayOneStore((s) => s.loadExample);
 
   const [messages, setMessages] = useState<WelcomeMsg[]>([]);
   const [visibleCount, setVisibleCount] = useState(0);
   const [audit, setAudit] = useState<AuditPayload | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isDemoBlocked, setIsDemoBlocked] = useState(false);
 
   const fetchWelcome = useCallback(async () => {
     if (!profile) return;
     setLoading(true);
     setError(null);
+    setIsDemoBlocked(false);
     setVisibleCount(0);
 
     const cacheKey = hashInput({
@@ -62,13 +66,22 @@ export default function WelcomeChannelPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ profile, exampleId: activeExampleId }),
       });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+      const payload = (await res.json()) as Partial<WelcomeApiResponse> & {
+        error?: string;
+        demoMode?: boolean;
+      };
+      if (!res.ok || payload.demoMode || !payload.data) {
+        setIsDemoBlocked(Boolean(payload.demoMode));
+        setError(
+          payload.error ||
+            "Could not load team welcome messages. Please try again."
+        );
+        return;
       }
-      const payload = (await res.json()) as WelcomeApiResponse;
-      writeClientAiCache(cacheKey, payload);
-      setMessages(payload.data.messages);
-      setAudit(payload.meta);
+      const validPayload = payload as WelcomeApiResponse;
+      writeClientAiCache(cacheKey, validPayload);
+      setMessages(validPayload.data.messages);
+      setAudit(validPayload.meta);
     } catch {
       setError("Could not load team welcome messages. Please try again.");
     } finally {
@@ -140,13 +153,29 @@ export default function WelcomeChannelPage() {
       </div>
 
       {error && (
-        <Card className="border-red-200 bg-red-50">
-          <CardContent className="flex items-center justify-between gap-4 py-4">
-            <span className="text-sm text-red-700">{error}</span>
-            <Button variant="outline" size="sm" onClick={() => void fetchWelcome()}>
-              <RefreshCw className="h-3.5 w-3.5" />
-              Retry
-            </Button>
+        <Card className="border-amber-200 bg-amber-50">
+          <CardContent className="space-y-3 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <span className="text-sm font-medium text-amber-950">{error}</span>
+              <Button variant="outline" size="sm" onClick={() => void fetchWelcome()}>
+                <RefreshCw className="h-3.5 w-3.5" />
+                Retry
+              </Button>
+            </div>
+            {isDemoBlocked && (
+              <div className="flex flex-wrap items-center gap-2">
+                {EXAMPLES.map((ex, idx) => (
+                  <Button
+                    key={ex.id}
+                    size="sm"
+                    variant="outline"
+                    onClick={() => loadExample(ex.id as ExampleScenario["id"], false)}
+                  >
+                    Try Example {idx + 1}
+                  </Button>
+                ))}
+              </div>
+            )}
           </CardContent>
         </Card>
       )}

@@ -1,6 +1,43 @@
 import { GoogleGenAI } from "@google/genai";
 import type { ZodType } from "zod";
-import { DEMO_CACHE } from "@/lib/data";
+import { DEMO_CACHE, EXAMPLES } from "@/lib/data";
+
+export const DEMO_MODE_BLOCKED_MESSAGE =
+  "Live AI is turned off on this public demo. Try Example 1, 2 or 3, or run locally with a free Gemini key.";
+
+export function isLiveGeminiEnabled(): boolean {
+  return Boolean(process.env.GEMINI_API_KEY?.trim());
+}
+
+export function detectExampleId(
+  profile?: { id?: string; name?: string } | null,
+  explicitExampleId?: string | null
+): string | null {
+  if (
+    explicitExampleId === "example_1" ||
+    explicitExampleId === "example_2" ||
+    explicitExampleId === "example_3"
+  ) {
+    return explicitExampleId;
+  }
+  if (profile?.id) {
+    const stripped = profile.id.replace(/^student_/, "");
+    if (
+      stripped === "example_1" ||
+      stripped === "example_2" ||
+      stripped === "example_3"
+    ) {
+      return stripped;
+    }
+  }
+  if (profile?.name) {
+    const match = EXAMPLES.find(
+      (ex) => ex.profile.name.toLowerCase() === profile.name!.trim().toLowerCase()
+    );
+    if (match) return match.id;
+  }
+  return null;
+}
 
 export interface CallGeminiOptions<T> {
   taskKey: string;
@@ -19,6 +56,7 @@ export interface CallGeminiResult<T> {
   data: T;
   source: "gemini" | "demo-cache" | "fallback";
   usedFallback: boolean;
+  demoBlocked?: boolean;
   firstTryValid: boolean;
   model: string;
   errorMessage?: string;
@@ -72,9 +110,13 @@ function lookupDemoCache<T>(
   const exampleBucket = DEMO_CACHE[exampleId];
   if (!exampleBucket || typeof exampleBucket !== "object") return null;
   const record = exampleBucket as Record<string, unknown>;
-  const candidate = subKey
-    ? (record[taskKey] as Record<string, unknown> | undefined)?.[subKey]
-    : record[taskKey];
+  const taskEntry = record[taskKey];
+  if (!taskEntry) return null;
+  const candidate =
+    subKey && typeof taskEntry === "object"
+      ? (taskEntry as Record<string, unknown>)[subKey] ??
+        (taskEntry as Record<string, unknown>)._default
+      : taskEntry;
   if (!candidate) return null;
   const parsed = schema.safeParse(candidate);
   return parsed.success ? parsed.data : null;
@@ -82,13 +124,42 @@ function lookupDemoCache<T>(
 
 /**
  * Calls Gemini in JSON mode with Zod validation, 1 validation-error retry,
- * 429 exponential backoff, queue throttling, and demo-cache / template fallback.
+ * 429 exponential backoff, queue throttling, and demo-cache / Demo Mode gating.
  */
 export async function callGeminiJSON<T>(
   options: CallGeminiOptions<T>
 ): Promise<CallGeminiResult<T>> {
   const model = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
   const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+  // Demo Mode: when GEMINI_API_KEY is missing, serve Examples 1-3 from demo-cache.json
+  // and block other inputs with the explicit Demo Mode notice.
+  if (!options.mockGenerate && !apiKey) {
+    const cached = lookupDemoCache(
+      options.taskKey,
+      options.schema,
+      options.exampleId,
+      options.demoCacheSubKey
+    );
+    if (cached) {
+      return {
+        data: cached,
+        source: "demo-cache",
+        usedFallback: true,
+        firstTryValid: false,
+        model,
+      };
+    }
+    return {
+      data: options.fallback(),
+      source: "fallback",
+      usedFallback: true,
+      demoBlocked: true,
+      firstTryValid: false,
+      model,
+      errorMessage: DEMO_MODE_BLOCKED_MESSAGE,
+    };
+  }
 
   const invokeModel = async (prompt: string, attempt: number): Promise<string> => {
     if (options.mockGenerate) {

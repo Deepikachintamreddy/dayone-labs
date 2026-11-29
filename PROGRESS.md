@@ -1,34 +1,39 @@
 # DayOne Build Progress
 
-Last updated: Phase 1 (Joining and the workspace)
+Last updated: Phase 2 (Code runners, Ticket Drawer & Demo Mode)
 
 ## Deployment Status
-- Deployed URL: **Pending** (user message contained placeholder `https://YOUR-URL.vercel.app`; no `origin` git remote or `.env.local` is configured yet in `D:\dayone`).
-- Local production server (`http://127.0.0.1:3005`) and `public/wasm/sql-wasm.wasm` + `public/workers/pyodide.worker.js` are verified locally.
+- Deployed URL: **Pending** (waiting for GitHub remote push + Vercel deploy; hosted Demo Mode is ready to run without `GEMINI_API_KEY`).
 
 ## Completed Phases
-- **Phase 0 (Foundation)**: Engine, 45 skills, 12 roles across 9 engineering and product teams, 49 live-testable tickets (`referenceSolution` passes 49/49 AND `starterCode` fails 34/34 code tickets as expected), Gemini wrapper, AppShell, Landing Page.
-- **Phase 1 (Joining and the workspace)**:
-  - 4-step `/join` onboarding form (About you, What you know with searchable skills and 0-5 sliders, What excites you, Your time) with validation, step-by-step Zustand persistence, and instant Example 1/2/3 fill & submit.
-  - `POST /api/persona/welcome` returning personalized Meera, Riya, and Arjun messages (`WelcomeOutputSchema`), plus `HowAiDecided` payload audit panel and `localStorage` caching.
-  - `#welcome` channel (`/channels/welcome`) displaying sequential persona messages with `TypingIndicator` and error/retry support.
-  - Background Pyodide Web Worker preloader (`public/workers/pyodide.worker.js`, `lib/runner/pyodidePreload.ts`, `PyodidePreloader`) and runtime diagnostics in `/settings` (Pyodide status + `/wasm/sql-wasm.wasm` asset check).
+- **Phase 0 (Foundation)**: Engine, 45 skills, 12 roles across 9 teams, 49 live-testable tickets (`49/49` ref pass, `34/34` starter fail), Gemini wrapper, AppShell, Landing Page.
+- **Phase 1 (Joining and the workspace)**: 4-step `/join` form, `POST /api/persona/welcome`, `#welcome` sequential persona stream, background Pyodide worker preload, `/wasm/sql-wasm.wasm` check in `/settings`.
+- **Demo Mode (Pre-Phase 2)**:
+  - When `GEMINI_API_KEY` is missing on the server, all AI routes serve Examples 1, 2, and 3 from `data/demo-cache.json` (`meta.source: "demo-cache"`).
+  - Non-example inputs receive the explicit notice: `"Live AI is turned off on this public demo. Try Example 1, 2 or 3, or run locally with a free Gemini key."`
+  - Small `"Demo Mode"` badge rendered in `HeaderBar` when server key is absent.
+  - Added `npm run build:cache` (`scripts/build-cache.ts`) and `tests/e2e/demo-mode.spec.ts`.
+- **Phase 2 (Code runners and the ticket drawer)**:
+  - Browser code runners (`lib/runner/`): Pyodide Web Worker (`5s` execution timeout + worker reset), `sql.js` (`/wasm/sql-wasm.wasm`, order-insensitive unless `ordered`), isolated JS Web Worker (`4s` timeout, no DOM/network), sandboxed HTML/CSS iframe (`sandbox="allow-scripts"`, live preview, DOM + style checks via `postMessage`), and written/design depth checks.
+  - `TicketDrawer` (`components/ticket/TicketDrawer.tsx`): Monaco editor (plus Plain Text toggle), live HTML preview, Run Tests, Ask Arjun hint counter, Submit for Review with PR-style comments, confetti on pass, and evidence recording.
+  - API routes: `POST /api/ticket/brief` (with `extractRequiredIdentifiers` guard), `POST /api/mentor/hint` (Socratic), `POST /api/review/code` (deterministic `gradeTicket` score & pass/fail verdict).
+  - `/board` Practice Tickets workbench for filtering and opening all 49 tickets.
 
-## Test Results (Phase 1 Gate)
-- `npm test` (Vitest): 14/14 passing (`tests/engine.test.ts`, `tests/ai-client.test.ts`).
-- `npm run test:tickets`: 49/49 `referenceSolution` passing, 34/34 code tickets failing `starterCode` (0 weak tests).
+## Test Results (Phase 2 Gate)
+- `npm run build:cache`: Built `data/demo-cache.json` for `example_1`, `example_2`, `example_3`.
+- `npm test` (Vitest): 16/16 passing (`tests/engine.test.ts`, `tests/ai-client.test.ts`).
+- `npm run test:tickets`: 49/49 `referenceSolution` passing, 34/34 code tickets failing `starterCode` (0 weak).
 - `npm run typecheck`: 0 errors.
-- `npm run build`: Production build succeeded (19 routes).
-- `npx playwright test`: 3/3 passing (`phase0.spec.ts` + `phase1.spec.ts`), 390px mobile verified, 0 console errors.
+- `npm run build`: Production build succeeded (22 routes).
+- `npx playwright test`: 5/5 passing (`phase0`, `phase1` x2, `demo-mode`, `phase2` covering SQL, JS, HTML/CSS, Python + Arjun hint + PR review), 0 console errors.
 
-## Phase 1 Rubric Gate Scores (Strict Rule: <= 6 until verified on deployed URL)
-- Product Functionality & Implementation: 6/10 — `/join`, `#welcome`, `/settings` runtime checks, and 49/49 ticket tests pass locally, capped at 6 until verified live on the deployed Vercel URL.
-- AI Integration & Effectiveness: 6/10 — `POST /api/persona/welcome`, Zod validation, `HowAiDecided`, and fallback work locally; capped at 6 until tested on Vercel with live `GEMINI_API_KEY`.
-- Problem Understanding & Relevance: 6/10 — Onboarding captures branch, skill ratings, interests, and hours across all 9 teams; capped at 6 until live URL verification.
-- UI/UX & User Experience: 6/10 — Sequential typing indicators, progress bar, 390px responsiveness, and zero console errors verified locally; capped at 6 until live URL verification.
-- Innovation & Originality: 6/10 — Background Pyodide worker + local SQL WASM preloading during onboarding; capped at 6 until live URL verification.
-- Demo Readiness: 4/10 — Blocked on missing real Vercel URL (`https://YOUR-URL.vercel.app` placeholder), missing GitHub remote push, and missing `.env.local`.
+## Phase 2 Rubric Gate Scores (Strict Rule: <= 6 until verified on deployed URL)
+- Product Functionality & Implementation: 6/10 — All 4 browser code runners (Pyodide, sql.js, JS worker, HTML iframe), TicketDrawer, and Demo Mode pass locally; capped at 6 until verified on the deployed Vercel URL.
+- AI Integration & Effectiveness: 6/10 — Brief identifier guard, Socratic hints, PR reviews, Demo Mode cache, and `HowAiDecided` work cleanly locally; capped at 6 until verified on Vercel.
+- Problem Understanding & Relevance: 6/10 — Workplace-style tickets across 9 teams with real automated test grading; capped at 6 until verified on Vercel.
+- UI/UX & User Experience: 6/10 — Monaco + live HTML preview + emerald/red test rows + PR review card + Demo Mode badge verified on desktop and 390px mobile with 0 console errors; capped at 6 until verified on Vercel.
+- Innovation & Originality: 6/10 — 4 sandboxed in-browser runners paired with hybrid AI PR reviews and Socratic hints; capped at 6 until verified on Vercel.
+- Demo Readiness: 5/10 — Demo Mode works with zero API key locally; waiting on GitHub push + deployed Vercel URL for live verification.
 
 ## Known Issues & Next Phase
-- Need real GitHub remote push, Vercel deployment URL (replacing `https://YOUR-URL.vercel.app`), and `.env.local` (`GEMINI_API_KEY`, `GEMINI_MODEL`).
-- Next Phase: **Phase 2 — Code runners and the ticket drawer** (Pyodide, sql.js, JS Web Worker, HTML/CSS iframe runners, Monaco editor, Arjun brief/hint/PR review).
+- Next Phase: **Phase 3 — Career Explorer and Rotation Week** (`/explore` 12 role cards + fit rings, `/rotation` Quick Check & Full Rotation, `POST /api/career/match`, Career Snapshot card).

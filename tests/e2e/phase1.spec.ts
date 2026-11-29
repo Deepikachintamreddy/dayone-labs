@@ -37,10 +37,20 @@ test.describe("Phase 1 Onboarding & Welcome Workspace", () => {
     await page.getByRole("button", { name: "Enter DayOne Labs" }).click();
 
     await expect(page).toHaveURL(/\/channels\/welcome/);
-    await expect(page.getByText("Meera").first()).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText("Riya").first()).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText("Arjun").first()).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByText("How the AI decided")).toBeVisible({ timeout: 10_000 });
+    const healthRes = await page.request.get("/api/health");
+    const health = (await healthRes.json()) as { geminiConfigured: boolean };
+    if (health.geminiConfigured) {
+      await expect(page.getByText("Meera").first()).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText("Riya").first()).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText("Arjun").first()).toBeVisible({ timeout: 10_000 });
+      await expect(page.getByText("How the AI decided")).toBeVisible({ timeout: 10_000 });
+    } else {
+      await expect(
+        page.getByText(
+          "Live AI is turned off on this public demo. Try Example 1, 2 or 3, or run locally with a free Gemini key."
+        )
+      ).toBeVisible({ timeout: 10_000 });
+    }
 
     await page.screenshot({
       path: "docs/screenshots/phase1-welcome-desktop.png",

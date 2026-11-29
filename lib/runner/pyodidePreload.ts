@@ -31,6 +31,14 @@ export function getPyodideWorker(): Worker | null {
   return workerInstance;
 }
 
+export function resetPyodideWorker(): void {
+  if (workerInstance) {
+    workerInstance.terminate();
+    workerInstance = null;
+  }
+  notify("idle");
+}
+
 export function preloadPyodide(forceRetry = false): void {
   if (typeof window === "undefined") return;
   if (!forceRetry && (currentStatus === "loading" || currentStatus === "ready")) {

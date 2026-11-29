@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Flame, Menu, Sparkles } from "lucide-react";
 import { ROLE_MAP, SKILLS } from "@/lib/data";
 import {
@@ -22,6 +23,20 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
   const promotionInterviewPassed = useDayOneStore(
     (s) => s.promotionInterviewPassed
   );
+  const [isDemoMode, setIsDemoMode] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/health")
+      .then((res) => res.json())
+      .then((data: { geminiConfigured?: boolean }) => {
+        if (active) setIsDemoMode(data.geminiConfigured === false);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const xp = totalXP(xpEvents);
   const todayIso = new Date().toISOString().slice(0, 10);
@@ -103,7 +118,12 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
         )}
       </div>
 
-      <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        {isDemoMode && (
+          <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900">
+            Demo Mode
+          </Badge>
+        )}
         <div className="flex items-center gap-2 rounded-xl bg-zinc-100 px-2.5 py-1">
           <Sparkles className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />
           <span className="text-xs font-semibold text-zinc-800">{xp} XP</span>

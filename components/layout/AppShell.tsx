@@ -6,6 +6,7 @@ import { Sidebar } from "./Sidebar";
 import { HeaderBar } from "./HeaderBar";
 import { JourneyStepper } from "./JourneyStepper";
 import { PyodidePreloader } from "@/components/providers/PyodidePreloader";
+import { TicketDrawer } from "@/components/ticket/TicketDrawer";
 import { useDayOneStore } from "@/lib/store";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -38,26 +39,10 @@ export function AppShell({ children }: { children: ReactNode }) {
           </main>
 
           {openTicketId && (
-            <aside
-              aria-label="Ticket workspace drawer"
-              className="fixed inset-y-0 right-0 z-40 w-full max-w-xl border-l border-zinc-200 bg-white shadow-xl lg:static lg:z-auto lg:shadow-none"
-            >
-              <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-                <span className="text-sm font-semibold text-zinc-900">
-                  Ticket {openTicketId}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setOpenTicketId(null)}
-                  className="rounded-lg px-2.5 py-1 text-xs font-medium text-zinc-600 hover:bg-zinc-100 cursor-pointer"
-                >
-                  Close
-                </button>
-              </div>
-              <div className="p-4 text-sm text-zinc-600">
-                Interactive code editor and live test runner are wired in Phase 2.
-              </div>
-            </aside>
+            <TicketDrawer
+              ticketId={openTicketId}
+              onClose={() => setOpenTicketId(null)}
+            />
           )}
         </div>
       </div>

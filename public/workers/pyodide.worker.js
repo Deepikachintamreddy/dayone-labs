@@ -38,6 +38,7 @@ self.onmessage = async (event) => {
   if (type === "run") {
     try {
       const py = await ensurePyodide();
+      self.postMessage({ id, type: "running" });
       await py.runPythonAsync(`
 import sys, io
 _dayone_stdout = io.StringIO()

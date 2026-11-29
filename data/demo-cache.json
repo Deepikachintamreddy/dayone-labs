@@ -1,1 +1,391 @@
-{}
+{
+  "example_1": {
+    "welcome": {
+      "messages": [
+        {
+          "persona": "meera",
+          "text": "Welcome to DayOne Labs, Ananya Verma! Excited to have a Computer Science (2nd Year) student joining with 8h/week across 12 weeks."
+        },
+        {
+          "persona": "riya",
+          "text": "Hi Ananya Verma! Given your interest in AI, problem solving and current goal (Not sure yet), I'll help connect your ticket evidence to real career paths."
+        },
+        {
+          "persona": "arjun",
+          "text": "Welcome aboard, Ananya Verma! Pick up your first ticket whenever you're ready—run the live tests and ping me if you want a Socratic hint."
+        }
+      ]
+    },
+    "ticketBrief": {
+      "DL-101": {
+        "brief": "Our ML ingestion script receives raw temperature readings with None values and out-of-range spikes (> 120). Write clean_readings(values) that drops None values and numbers > 120 or < -50, and returns the rounded mean to 2 decimal places (return 0.0 if empty).",
+        "whyRelevant": "Builds level-1 skill in python, basic_mathematics for your Computer Science journey."
+      },
+      "DL-102": {
+        "brief": "The marketing team's customer list has duplicate rows with different timestamps. Write dedupe(rows) where each row is a dict with 'email', 'name', and 'updated_at' (int). Keep only the record with the highest updated_at per lowercased email, sorted alphabetically by email.",
+        "whyRelevant": "Builds level-2 skill in python, data_analysis for your Computer Science journey."
+      },
+      "DL-108": {
+        "brief": "Product needs a breakdown of active 'pro' plan users per city. Query the users table to return city and user_count for users where plan = 'pro' and is_active = 1, ordered by user_count DESC, city ASC.",
+        "whyRelevant": "Builds level-1 skill in sql for your Computer Science journey."
+      },
+      "DL-207": {
+        "brief": "Finance needs total completed spend per customer. Join customers and orders, include only orders with status = 'completed', and return customer_name and total_spend (SUM of amount) for customers with total_spend >= 1000, ordered by total_spend DESC.",
+        "whyRelevant": "Builds level-2 skill in sql, data_analysis for your Computer Science journey."
+      },
+      "_default": {
+        "brief": "",
+        "whyRelevant": "Hands-on workplace practice ticket tailored for your Computer Science growth."
+      }
+    },
+    "mentorHint": {
+      "DL-101": {
+        "hint": "Check the exact function/query contract in DL-101 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for python-lists?",
+        "conceptTag": "python-lists"
+      },
+      "DL-102": {
+        "hint": "Check the exact function/query contract in DL-102 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for dictionaries?",
+        "conceptTag": "dictionaries"
+      },
+      "DL-108": {
+        "hint": "Check the exact function/query contract in DL-108 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for sql-where?",
+        "conceptTag": "sql-where"
+      },
+      "DL-207": {
+        "hint": "Check the exact function/query contract in DL-207 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for sql-joins?",
+        "conceptTag": "sql-joins"
+      },
+      "_default": {
+        "hint": "Re-read the exact contract and test the smallest edge case (empty input, boundary values, or missing tags) first.",
+        "guidingQuestion": "What does your current code output for the first failing assertion?",
+        "conceptTag": "debugging"
+      }
+    },
+    "codeReview": {
+      "DL-101": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-101! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of python-lists and filtering."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-102": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-102! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of dictionaries and deduplication."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-108": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-108! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of sql-where and group-by."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-207": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-207! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of sql-joins and having."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "_default": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Clean work — your solution passes all automated checks!",
+        "goodThings": [
+          "All automated test checks pass cleanly."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      }
+    }
+  },
+  "example_2": {
+    "welcome": {
+      "messages": [
+        {
+          "persona": "meera",
+          "text": "Welcome to DayOne Labs, Rohan Kulkarni! Excited to have a Information Technology (3rd Year) student joining with 10h/week across 12 weeks."
+        },
+        {
+          "persona": "riya",
+          "text": "Hi Rohan Kulkarni! Given your interest in building products, design and current goal (Full Stack Developer), I'll help connect your ticket evidence to real career paths."
+        },
+        {
+          "persona": "arjun",
+          "text": "Welcome aboard, Rohan Kulkarni! Pick up your first ticket whenever you're ready—run the live tests and ping me if you want a Socratic hint."
+        }
+      ]
+    },
+    "ticketBrief": {
+      "DL-113": {
+        "brief": "Build a clean semantic profile card inside <main class=\"profile-card\"> containing an <h1> with text 'Aarav Sharma', a <p class=\"role\"> with 'Frontend Intern', and an <a class=\"portfolio-link\" href=\"https://dayone.dev\">View Portfolio</a>.",
+        "whyRelevant": "Builds level-1 skill in html for your Information Technology journey."
+      },
+      "DL-115": {
+        "brief": "Style <header class=\"sprint-bar\"> using CSS Flexbox so items align cleanly in a horizontal row with space-between. Add <span class=\"badge\">Active</span> and <button class=\"cta\">Start Ticket</button> inside it.",
+        "whyRelevant": "Builds level-2 skill in css, html for your Information Technology journey."
+      },
+      "DL-117": {
+        "brief": "Our board view needs ticket counts per status. Write countByStatus(tickets) that takes an array of objects { id, status } and returns an object mapping each status to its count, e.g. { todo: 2, done: 1 }.",
+        "whyRelevant": "Builds level-1 skill in javascript for your Information Technology journey."
+      },
+      "DL-118": {
+        "brief": "Build the helper behind our skill search input. Write filterSkills(skills, query) where skills is [{ id, name, hours }]. Match query case-insensitively on name, and return matching items sorted by hours ASC, then name ASC.",
+        "whyRelevant": "Builds level-2 skill in javascript, react for your Information Technology journey."
+      },
+      "DL-120": {
+        "brief": "Our frontend team needs a GET /api/tickets endpoint supporting team filtering and cursor or page pagination, plus clean HTTP status codes for invalid queries. Specify the query params, response JSON shape, status codes (200, 400, 404, 500), and validation rules.",
+        "whyRelevant": "Builds level-2 skill in rest_apis, backend_development for your Information Technology journey."
+      },
+      "_default": {
+        "brief": "",
+        "whyRelevant": "Hands-on workplace practice ticket tailored for your Information Technology growth."
+      }
+    },
+    "mentorHint": {
+      "DL-113": {
+        "hint": "Check the exact function/query contract in DL-113 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for semantic-html?",
+        "conceptTag": "semantic-html"
+      },
+      "DL-115": {
+        "hint": "Check the exact function/query contract in DL-115 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for css-flexbox?",
+        "conceptTag": "css-flexbox"
+      },
+      "DL-117": {
+        "hint": "Check the exact function/query contract in DL-117 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for arrays?",
+        "conceptTag": "arrays"
+      },
+      "DL-118": {
+        "hint": "Check the exact function/query contract in DL-118 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for array-filter?",
+        "conceptTag": "array-filter"
+      },
+      "DL-120": {
+        "hint": "Check the exact function/query contract in DL-120 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for rest-api-design?",
+        "conceptTag": "rest-api-design"
+      },
+      "_default": {
+        "hint": "Re-read the exact contract and test the smallest edge case (empty input, boundary values, or missing tags) first.",
+        "guidingQuestion": "What does your current code output for the first failing assertion?",
+        "conceptTag": "debugging"
+      }
+    },
+    "codeReview": {
+      "DL-113": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-113! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of semantic-html and links."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-115": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-115! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of css-flexbox and layout."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-117": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-117! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of arrays and objects."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-118": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-118! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of array-filter and sorting."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-120": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-120! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of rest-api-design and http-status-codes."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "_default": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Clean work — your solution passes all automated checks!",
+        "goodThings": [
+          "All automated test checks pass cleanly."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      }
+    }
+  },
+  "example_3": {
+    "welcome": {
+      "messages": [
+        {
+          "persona": "meera",
+          "text": "Welcome to DayOne Labs, Meera Nair! Excited to have a Computer Science & AI (3rd Year) student joining with 10h/week across 12 weeks."
+        },
+        {
+          "persona": "riya",
+          "text": "Hi Meera Nair! Given your interest in AI, math, problem solving and current goal (AI/ML Engineer), I'll help connect your ticket evidence to real career paths."
+        },
+        {
+          "persona": "arjun",
+          "text": "Welcome aboard, Meera Nair! Pick up your first ticket whenever you're ready—run the live tests and ping me if you want a Socratic hint."
+        }
+      ]
+    },
+    "ticketBrief": {
+      "DL-101": {
+        "brief": "Our ML ingestion script receives raw temperature readings with None values and out-of-range spikes (> 120). Write clean_readings(values) that drops None values and numbers > 120 or < -50, and returns the rounded mean to 2 decimal places (return 0.0 if empty).",
+        "whyRelevant": "Builds level-1 skill in python, basic_mathematics for your Computer Science & AI journey."
+      },
+      "DL-103": {
+        "brief": "Before wiring scikit-learn metrics into our evaluation job, write eval_metrics(y_true, y_pred) for binary labels (0 or 1). Return a tuple (accuracy, precision) rounded to 3 decimals. If predicted positives == 0, precision should be 0.0.",
+        "whyRelevant": "Builds level-2 skill in ml_fundamentals, python for your Computer Science & AI journey."
+      },
+      "DL-105": {
+        "brief": "Our semantic search prototype compares document vectors. Write cosine_similarity(a, b) returning the dot product divided by the product of L2 norms, rounded to 4 decimal places. Return 0.0 if either vector has zero norm.",
+        "whyRelevant": "Builds level-2 skill in linear_algebra, python for your Computer Science & AI journey."
+      },
+      "DL-109": {
+        "brief": "Write summarize_scores(nums) returning a dict {'mean': float, 'std': float} using population standard deviation, rounded to 2 decimal places. If empty, return {'mean': 0.0, 'std': 0.0}.",
+        "whyRelevant": "Builds level-2 skill in statistics, probability, python for your Computer Science & AI journey."
+      },
+      "_default": {
+        "brief": "",
+        "whyRelevant": "Hands-on workplace practice ticket tailored for your Computer Science & AI growth."
+      }
+    },
+    "mentorHint": {
+      "DL-101": {
+        "hint": "Check the exact function/query contract in DL-101 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for python-lists?",
+        "conceptTag": "python-lists"
+      },
+      "DL-103": {
+        "hint": "Check the exact function/query contract in DL-103 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for classification-metrics?",
+        "conceptTag": "classification-metrics"
+      },
+      "DL-105": {
+        "hint": "Check the exact function/query contract in DL-105 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for cosine-similarity?",
+        "conceptTag": "cosine-similarity"
+      },
+      "DL-109": {
+        "hint": "Check the exact function/query contract in DL-109 and test empty or boundary inputs first.",
+        "guidingQuestion": "What does your code output on the smallest valid input for mean?",
+        "conceptTag": "mean"
+      },
+      "_default": {
+        "hint": "Re-read the exact contract and test the smallest edge case (empty input, boundary values, or missing tags) first.",
+        "guidingQuestion": "What does your current code output for the first failing assertion?",
+        "conceptTag": "debugging"
+      }
+    },
+    "codeReview": {
+      "DL-101": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-101! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of python-lists and filtering."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-103": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-103! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of classification-metrics and confusion-matrix."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-105": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-105! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of cosine-similarity and vectors."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "DL-109": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Nice work on DL-109! Every automated test passed cleanly with clear logic.",
+        "goodThings": [
+          "All verification checks pass cleanly.",
+          "Good grasp of mean and standard-deviation."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      },
+      "_default": {
+        "verdict": "approved",
+        "score": 1,
+        "summary": "Clean work — your solution passes all automated checks!",
+        "goodThings": [
+          "All automated test checks pass cleanly."
+        ],
+        "improvements": [],
+        "conceptToRevise": null
+      }
+    }
+  }
+}

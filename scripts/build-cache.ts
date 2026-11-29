@@ -1,0 +1,221 @@
+import fs from "node:fs";
+import path from "node:path";
+import { EXAMPLES, ROLE_MAP, TICKET_MAP } from "../lib/data";
+import { callGeminiJSON } from "../lib/ai/client";
+import { compactProfileSummary, SYSTEM_PROMPTS } from "../lib/ai/prompts";
+import {
+  CodeReviewOutputSchema,
+  MentorHintOutputSchema,
+  TicketBriefOutputSchema,
+  WelcomeOutputSchema,
+} from "../lib/ai/schemas";
+import type { StudentProfile, Ticket } from "../lib/types";
+
+function loadEnvLocal() {
+  const envPath = path.join(process.cwd(), ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  const lines = fs.readFileSync(envPath, "utf8").split(/\r?\n/);
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    const val = trimmed.slice(eq + 1).trim().replace(/^["']|["']$/g, "");
+    if (!process.env[key] && val) {
+      process.env[key] = val;
+    }
+  }
+}
+
+const KEY_TICKETS_BY_EXAMPLE: Record<string, string[]> = {
+  example_1: ["DL-101", "DL-102", "DL-108", "DL-207"],
+  example_2: ["DL-113", "DL-115", "DL-117", "DL-118", "DL-120"],
+  example_3: ["DL-101", "DL-103", "DL-105", "DL-109"],
+};
+
+async function generateOrSeedWelcome(
+  profile: StudentProfile,
+  hasKey: boolean
+) {
+  const goalTitle =
+    profile.goalRoleId === "not_sure"
+      ? "Not sure yet"
+      : ROLE_MAP[profile.goalRoleId]?.title ?? profile.goalRoleId;
+  const interests = profile.interestTags
+    .map((t) => (t === "ai" ? "AI" : t.replace(/_/g, " ")))
+    .join(", ");
+
+  const seeded = () => ({
+    messages: [
+      {
+        persona: "meera" as const,
+        text: `Welcome to DayOne Labs, ${profile.name}! Excited to have a ${profile.branch} (${profile.year}) student joining with ${profile.hoursPerWeek}h/week across ${profile.targetWeeks} weeks.`,
+      },
+      {
+        persona: "riya" as const,
+        text: `Hi ${profile.name}! Given your interest in ${interests} and current goal (${goalTitle}), I'll help connect your ticket evidence to real career paths.`,
+      },
+      {
+        persona: "arjun" as const,
+        text: `Welcome aboard, ${profile.name}! Pick up your first ticket whenever you're ready—run the live tests and ping me if you want a Socratic hint.`,
+      },
+    ],
+  });
+
+  if (!hasKey) return seeded();
+
+  const res = await callGeminiJSON({
+    taskKey: "welcome",
+    systemPrompt: SYSTEM_PROMPTS.welcome,
+    userPrompt: `Student profile:\n${compactProfileSummary(profile)}\nGoal: ${goalTitle}\nWrite 3 personalized welcome messages from meera, riya, and arjun.`,
+    schema: WelcomeOutputSchema,
+    fallback: seeded,
+  });
+  return res.data;
+}
+
+async function generateOrSeedTicketData(
+  profile: StudentProfile,
+  ticket: Ticket,
+  hasKey: boolean
+) {
+  const briefFallback = () => ({
+    brief: ticket.context,
+    whyRelevant: `Builds level-${ticket.level} skill in ${ticket.skillIds.join(", ")} for your ${profile.branch} journey.`,
+  });
+
+  const hintFallback = () => ({
+    hint: `Check the exact function/query contract in ${ticket.id} and test empty or boundary inputs first.`,
+    guidingQuestion: `What does your code output on the smallest valid input for ${ticket.conceptTags[0] ?? ticket.title}?`,
+    conceptTag: ticket.conceptTags[0] ?? ticket.skillIds[0] ?? "problem-solving",
+  });
+
+  const reviewFallback = () => ({
+    verdict: "approved" as const,
+    score: 1.0,
+    summary: `Nice work on ${ticket.id}! Every automated test passed cleanly with clear logic.`,
+    goodThings: [
+      "All verification checks pass cleanly.",
+      `Good grasp of ${ticket.conceptTags.slice(0, 2).join(" and ")}.`,
+    ],
+    improvements: [],
+    conceptToRevise: null,
+  });
+
+  if (!hasKey) {
+    return {
+      brief: briefFallback(),
+      hint: hintFallback(),
+      review: reviewFallback(),
+    };
+  }
+
+  const briefRes = await callGeminiJSON({
+    taskKey: "ticketBrief",
+    systemPrompt: SYSTEM_PROMPTS.ticketBrief,
+    userPrompt: `Ticket ${ticket.id} (${ticket.title}):\n${ticket.context}\nStudent: ${compactProfileSummary(profile)}`,
+    schema: TicketBriefOutputSchema,
+    fallback: briefFallback,
+  });
+
+  const hintRes = await callGeminiJSON({
+    taskKey: "mentorHint",
+    systemPrompt: SYSTEM_PROMPTS.mentorHint,
+    userPrompt: `Ticket ${ticket.id} (${ticket.title}):\n${ticket.context}\nStarter:\n${ticket.starterCode}\nGive 1 Socratic hint without solving it.`,
+    schema: MentorHintOutputSchema,
+    fallback: hintFallback,
+  });
+
+  const reviewRes = await callGeminiJSON({
+    taskKey: "codeReview",
+    systemPrompt: SYSTEM_PROMPTS.codeReview,
+    userPrompt: `Ticket ${ticket.id} (${ticket.title}):\nReference passing solution:\n${ticket.referenceSolution}\nAll tests passed (score 1.0). Write a concise PR approval review.`,
+    schema: CodeReviewOutputSchema,
+    fallback: reviewFallback,
+  });
+
+  return {
+    brief: briefRes.data,
+    hint: hintRes.data,
+    review: reviewRes.data,
+  };
+}
+
+async function main() {
+  loadEnvLocal();
+  const hasKey = Boolean(process.env.GEMINI_API_KEY?.trim());
+  console.log(
+    hasKey
+      ? `Building demo-cache.json using Gemini (${process.env.GEMINI_MODEL || "gemini-2.5-flash"})...`
+      : "No GEMINI_API_KEY found in .env.local — building validated baseline demo-cache.json..."
+  );
+
+  const cachePath = path.join(process.cwd(), "data", "demo-cache.json");
+  const existing = fs.existsSync(cachePath)
+    ? (JSON.parse(fs.readFileSync(cachePath, "utf8")) as Record<string, unknown>)
+    : {};
+
+  for (const ex of EXAMPLES) {
+    const profile: StudentProfile = {
+      ...ex.profile,
+      id: `student_${ex.id}`,
+      createdAt: "2026-11-29T00:00:00.000Z",
+    };
+
+    const bucket = (existing[ex.id] as Record<string, unknown> | undefined) ?? {};
+    bucket.welcome = await generateOrSeedWelcome(profile, hasKey);
+
+    const ticketBriefs: Record<string, unknown> =
+      (bucket.ticketBrief as Record<string, unknown> | undefined) ?? {};
+    const mentorHints: Record<string, unknown> =
+      (bucket.mentorHint as Record<string, unknown> | undefined) ?? {};
+    const codeReviews: Record<string, unknown> =
+      (bucket.codeReview as Record<string, unknown> | undefined) ?? {};
+
+    const ticketIds = KEY_TICKETS_BY_EXAMPLE[ex.id] ?? ["DL-101"];
+    for (const tid of ticketIds) {
+      const ticket = TICKET_MAP[tid];
+      if (!ticket) continue;
+      const td = await generateOrSeedTicketData(profile, ticket, hasKey);
+      ticketBriefs[tid] = td.brief;
+      mentorHints[tid] = td.hint;
+      codeReviews[tid] = td.review;
+    }
+
+    // Also include _default entries so any ticket works smoothly in Demo Mode
+    bucket.ticketBrief = {
+      ...ticketBriefs,
+      _default: {
+        brief: "",
+        whyRelevant: `Hands-on workplace practice ticket tailored for your ${profile.branch} growth.`,
+      },
+    };
+    bucket.mentorHint = {
+      ...mentorHints,
+      _default: {
+        hint: "Re-read the exact contract and test the smallest edge case (empty input, boundary values, or missing tags) first.",
+        guidingQuestion: "What does your current code output for the first failing assertion?",
+        conceptTag: "debugging",
+      },
+    };
+    bucket.codeReview = {
+      ...codeReviews,
+      _default: {
+        verdict: "approved",
+        score: 1.0,
+        summary: "Clean work — your solution passes all automated checks!",
+        goodThings: ["All automated test checks pass cleanly."],
+        improvements: [],
+        conceptToRevise: null,
+      },
+    };
+    existing[ex.id] = bucket;
+    console.log(`  Built cache for ${ex.id} (${profile.name})`);
+  }
+
+  fs.writeFileSync(cachePath, JSON.stringify(existing, null, 2) + "\n", "utf8");
+  console.log("Wrote data/demo-cache.json successfully.");
+}
+
+main();

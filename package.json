@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:tickets": "tsx scripts/test-tickets.ts",
+    "build:cache": "tsx scripts/build-cache.ts",
     "test:e2e": "playwright test",
     "eval:ai": "tsx scripts/eval-ai.ts"
   },

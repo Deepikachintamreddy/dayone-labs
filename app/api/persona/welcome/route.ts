@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { callGeminiJSON } from "@/lib/ai/client";
+import { callGeminiJSON, detectExampleId } from "@/lib/ai/client";
 import { compactProfileSummary, SYSTEM_PROMPTS } from "@/lib/ai/prompts";
 import { WelcomeOutputSchema, type WelcomeOutput } from "@/lib/ai/schemas";
 import { ROLE_MAP } from "@/lib/data";
@@ -90,14 +90,23 @@ Write 3 welcoming Slack messages from Meera, Riya, and Arjun (in that exact orde
       ],
     });
 
+    const resolvedExampleId = detectExampleId(profile, parsed.data.exampleId);
+
     const result = await callGeminiJSON({
       taskKey: "welcome",
       systemPrompt: SYSTEM_PROMPTS.welcome,
       userPrompt,
       schema: WelcomeOutputSchema,
-      exampleId: parsed.data.exampleId,
+      exampleId: resolvedExampleId,
       fallback,
     });
+
+    if (result.demoBlocked) {
+      return NextResponse.json(
+        { error: result.errorMessage, demoMode: true },
+        { status: 200 }
+      );
+    }
 
     const meta: AuditPayload = {
       usedFallback: result.usedFallback,

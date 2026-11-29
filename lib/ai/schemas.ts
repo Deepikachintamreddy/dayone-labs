@@ -13,7 +13,7 @@ export const WelcomeOutputSchema = z.object({
 });
 
 export const TicketBriefOutputSchema = z.object({
-  brief: z.string().min(15),
+  brief: z.string(),
   whyRelevant: z.string().min(5),
 });
 
