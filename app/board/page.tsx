@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   Code2,
+  Download,
   ExternalLink,
   FolderKanban,
   Loader2,
@@ -15,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP, TICKETS, getTeamName } from "@/lib/data";
+import { downloadSprintIcs } from "@/lib/export/icsExport";
 import { gaps, groupPhases, skillLevels } from "@/lib/engine";
 import { useDayOneStore } from "@/lib/store";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -276,6 +278,18 @@ export default function BoardPage() {
               All 49 Practice Tickets
             </button>
           </div>
+
+          {profile && sprints.length > 0 && (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => downloadSprintIcs(sprints, role.title)}
+              className="gap-1.5"
+            >
+              <Download className="h-3.5 w-3.5" />
+              Export .ics
+            </Button>
+          )}
 
           {profile && (
             <Button

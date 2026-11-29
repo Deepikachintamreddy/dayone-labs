@@ -1220,6 +1220,286 @@
       "_default": {
         "message": "Well done, Ananya Verma! Another verified milestone shipped at DayOne Labs."
       }
+    },
+    "projectAssign": {
+      "ai_ml_engineer": {
+        "projects": [
+          {
+            "projectId": "proj_ai_1",
+            "slot": "confidence",
+            "title": "Student Placement & Attrition Predictor",
+            "whyForYou": "Confidence builder aligned with Computer Science.",
+            "skillsCovered": [
+              "python",
+              "data_analysis",
+              "statistics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "data_analysis"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Reproducible preprocessing script with zero data leakage between train and test splits",
+              "Baseline vs tuned model comparison table with at least 2 metrics",
+              "README explaining top feature drivers and failure cases"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_ai_2",
+            "slot": "gap_closer",
+            "title": "Support Ticket Triage Classifier & API",
+            "whyForYou": "Closes key gaps for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "gapsClosed": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "TF-IDF + classifier pipeline serialized with evaluation report",
+              "REST endpoint returning category and confidence score",
+              "Automated pytest suite covering edge cases"
+            ],
+            "estimatedHours": 14
+          },
+          {
+            "projectId": "proj_ai_3",
+            "slot": "stretch",
+            "title": "RAG Study Assistant with Grounded Citations",
+            "whyForYou": "Interview-ready stretch deliverable for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Chunking and embedding retrieval benchmarked on 20 test questions",
+              "Every response cites exact source chunk IDs",
+              "Latency and hallucination guardrails documented"
+            ],
+            "estimatedHours": 18
+          }
+        ]
+      },
+      "_default": {
+        "projects": [
+          {
+            "projectId": "proj_ai_1",
+            "slot": "confidence",
+            "title": "Student Placement & Attrition Predictor",
+            "whyForYou": "Confidence builder aligned with Computer Science.",
+            "skillsCovered": [
+              "python",
+              "data_analysis",
+              "statistics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "data_analysis"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Reproducible preprocessing script with zero data leakage between train and test splits",
+              "Baseline vs tuned model comparison table with at least 2 metrics",
+              "README explaining top feature drivers and failure cases"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_ai_2",
+            "slot": "gap_closer",
+            "title": "Support Ticket Triage Classifier & API",
+            "whyForYou": "Closes key gaps for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "gapsClosed": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "TF-IDF + classifier pipeline serialized with evaluation report",
+              "REST endpoint returning category and confidence score",
+              "Automated pytest suite covering edge cases"
+            ],
+            "estimatedHours": 14
+          },
+          {
+            "projectId": "proj_ai_3",
+            "slot": "stretch",
+            "title": "RAG Study Assistant with Grounded Citations",
+            "whyForYou": "Interview-ready stretch deliverable for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Chunking and embedding retrieval benchmarked on 20 test questions",
+              "Every response cites exact source chunk IDs",
+              "Latency and hallucination guardrails documented"
+            ],
+            "estimatedHours": 18
+          }
+        ]
+      }
+    },
+    "projectReview": {
+      "_default": {
+        "verdict": "approved",
+        "metCriteria": [
+          "Reproducible preprocessing script with zero data leakage between train and test splits",
+          "Baseline vs tuned model comparison table with at least 2 metrics",
+          "README explaining top feature drivers and failure cases"
+        ],
+        "missingCriteria": [],
+        "nextImprovement": "Add sample screenshots or test output logs to your README.",
+        "resumeBullets": [
+          "Built Student Placement & Attrition Predictor using Python, Data Analysis, Statistics, ML Fundamentals with automated validation tests.",
+          "Structured clean error handling and reproducible documentation meeting all acceptance criteria."
+        ]
+      }
+    },
+    "interviewEvaluate": {
+      "_default": {
+        "score": 8,
+        "strengths": [
+          "Clear explanation grounded in practical engineering trade-offs."
+        ],
+        "improvements": [
+          "Add a concrete edge case or metric from a shipped ticket."
+        ],
+        "modelAnswerOutline": "1) State the core concept. 2) Explain trade-offs. 3) Connect to a real ticket or project.",
+        "followUp": "How would you test edge cases for that design?"
+      }
+    },
+    "riyaChat": {
+      "internships": {
+        "reply": "Keep building verified proof in AI/ML Engineer tickets and ship 1 project—reaching Junior tier (30% readiness + 5 tickets) makes internship applications much stronger.",
+        "suggestedFollowUps": [
+          "I'm behind, what should I cut?",
+          "Which companies hire for my role in India?"
+        ]
+      },
+      "behind": {
+        "reply": "Protect your highest-priority gap tickets first and pause stretch reading. Head to #standup and update your weekly hours so Meera rebalances cleanly.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      },
+      "overfitting": {
+        "reply": "Overfitting happens when a model memorizes training noise instead of learning general patterns—fix it with a clean train/validation split, simpler model depth, or regularization.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "companies": {
+        "reply": "In India, AI/ML Engineer roles span product startups, SaaS companies, fintechs, and global capability centers. Focus on verifiable projects and strong fundamentals rather than chasing specific unverified openings.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "_default": {
+        "reply": "You're making steady progress toward AI/ML Engineer. Focus on verifying your top gap skills with live tickets and one clean GitHub project.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      }
+    },
+    "jdAnalyze": {
+      "roleTitle": "Full Stack Developer",
+      "matchedRoleId": "full_stack_developer",
+      "seniority": "Intern / Fresher",
+      "requiredSkillIds": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "nodejs",
+        "rest_apis",
+        "sql",
+        "git",
+        "typescript"
+      ],
+      "unmatchedTerms": [
+        "GraphQL"
+      ],
+      "responsibilities": [
+        "Build React frontend components",
+        "Develop Node.js REST APIs and SQL schemas",
+        "Collaborate with Git pull requests"
+      ]
     }
   },
   "example_2": {
@@ -2427,6 +2707,296 @@
       "_default": {
         "message": "Well done, Rohan Kulkarni! Another verified milestone shipped at DayOne Labs."
       }
+    },
+    "projectAssign": {
+      "full_stack_developer": {
+        "projects": [
+          {
+            "projectId": "proj_fs_1",
+            "slot": "confidence",
+            "title": "Campus Study Room Booking App",
+            "whyForYou": "Confidence builder aligned with Information Technology.",
+            "skillsCovered": [
+              "html",
+              "css",
+              "javascript",
+              "react",
+              "rest_apis"
+            ],
+            "gapsClosed": [
+              "html",
+              "css"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Accessible form with client and server validation",
+              "Prevents double-booking overlapping time slots",
+              "Responsive layout verified on 390px mobile"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_fs_2",
+            "slot": "gap_closer",
+            "title": "Issue Tracker with REST API & SQLite/Postgres",
+            "whyForYou": "Closes key gaps for Full Stack Developer.",
+            "skillsCovered": [
+              "react",
+              "backend_development",
+              "rest_apis",
+              "databases",
+              "git"
+            ],
+            "gapsClosed": [
+              "react",
+              "backend_development",
+              "rest_apis",
+              "databases",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "Normalized relational schema with foreign keys",
+              "REST endpoints with Zod validation and proper 4xx responses",
+              "Clean Git commit history and README setup guide"
+            ],
+            "estimatedHours": 16
+          },
+          {
+            "projectId": "proj_fs_3",
+            "slot": "stretch",
+            "title": "Full-Stack Mock Interview Scheduler",
+            "whyForYou": "Interview-ready stretch deliverable for Full Stack Developer.",
+            "skillsCovered": [
+              "typescript",
+              "nextjs",
+              "backend_development",
+              "databases",
+              "testing_qa"
+            ],
+            "gapsClosed": [
+              "typescript",
+              "nextjs",
+              "backend_development",
+              "databases",
+              "testing_qa"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Type-safe API and frontend contracts",
+              "Unit and integration tests for booking conflicts",
+              "Deployed live preview URL"
+            ],
+            "estimatedHours": 20
+          }
+        ]
+      },
+      "_default": {
+        "projects": [
+          {
+            "projectId": "proj_fs_1",
+            "slot": "confidence",
+            "title": "Campus Study Room Booking App",
+            "whyForYou": "Confidence builder aligned with Information Technology.",
+            "skillsCovered": [
+              "html",
+              "css",
+              "javascript",
+              "react",
+              "rest_apis"
+            ],
+            "gapsClosed": [
+              "html",
+              "css"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Accessible form with client and server validation",
+              "Prevents double-booking overlapping time slots",
+              "Responsive layout verified on 390px mobile"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_fs_2",
+            "slot": "gap_closer",
+            "title": "Issue Tracker with REST API & SQLite/Postgres",
+            "whyForYou": "Closes key gaps for Full Stack Developer.",
+            "skillsCovered": [
+              "react",
+              "backend_development",
+              "rest_apis",
+              "databases",
+              "git"
+            ],
+            "gapsClosed": [
+              "react",
+              "backend_development",
+              "rest_apis",
+              "databases",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "Normalized relational schema with foreign keys",
+              "REST endpoints with Zod validation and proper 4xx responses",
+              "Clean Git commit history and README setup guide"
+            ],
+            "estimatedHours": 16
+          },
+          {
+            "projectId": "proj_fs_3",
+            "slot": "stretch",
+            "title": "Full-Stack Mock Interview Scheduler",
+            "whyForYou": "Interview-ready stretch deliverable for Full Stack Developer.",
+            "skillsCovered": [
+              "typescript",
+              "nextjs",
+              "backend_development",
+              "databases",
+              "testing_qa"
+            ],
+            "gapsClosed": [
+              "typescript",
+              "nextjs",
+              "backend_development",
+              "databases",
+              "testing_qa"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Type-safe API and frontend contracts",
+              "Unit and integration tests for booking conflicts",
+              "Deployed live preview URL"
+            ],
+            "estimatedHours": 20
+          }
+        ]
+      }
+    },
+    "projectReview": {
+      "_default": {
+        "verdict": "approved",
+        "metCriteria": [
+          "Accessible form with client and server validation",
+          "Prevents double-booking overlapping time slots",
+          "Responsive layout verified on 390px mobile"
+        ],
+        "missingCriteria": [],
+        "nextImprovement": "Add sample screenshots or test output logs to your README.",
+        "resumeBullets": [
+          "Built Campus Study Room Booking App using HTML, CSS, JavaScript, React, REST APIs with automated validation tests.",
+          "Structured clean error handling and reproducible documentation meeting all acceptance criteria."
+        ]
+      }
+    },
+    "interviewEvaluate": {
+      "_default": {
+        "score": 8,
+        "strengths": [
+          "Clear explanation grounded in practical engineering trade-offs."
+        ],
+        "improvements": [
+          "Add a concrete edge case or metric from a shipped ticket."
+        ],
+        "modelAnswerOutline": "1) State the core concept. 2) Explain trade-offs. 3) Connect to a real ticket or project.",
+        "followUp": "How would you test edge cases for that design?"
+      }
+    },
+    "riyaChat": {
+      "internships": {
+        "reply": "Keep building verified proof in Full Stack Developer tickets and ship 1 project—reaching Junior tier (30% readiness + 5 tickets) makes internship applications much stronger.",
+        "suggestedFollowUps": [
+          "I'm behind, what should I cut?",
+          "Which companies hire for my role in India?"
+        ]
+      },
+      "behind": {
+        "reply": "Protect your highest-priority gap tickets first and pause stretch reading. Head to #standup and update your weekly hours so Meera rebalances cleanly.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      },
+      "overfitting": {
+        "reply": "Overfitting happens when a model memorizes training noise instead of learning general patterns—fix it with a clean train/validation split, simpler model depth, or regularization.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "companies": {
+        "reply": "In India, Full Stack Developer roles span product startups, SaaS companies, fintechs, and global capability centers. Focus on verifiable projects and strong fundamentals rather than chasing specific unverified openings.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "_default": {
+        "reply": "You're making steady progress toward Full Stack Developer. Focus on verifying your top gap skills with live tickets and one clean GitHub project.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      }
+    },
+    "jdAnalyze": {
+      "roleTitle": "Full Stack Developer",
+      "matchedRoleId": "full_stack_developer",
+      "seniority": "Intern / Fresher",
+      "requiredSkillIds": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "nodejs",
+        "rest_apis",
+        "sql",
+        "git",
+        "typescript"
+      ],
+      "unmatchedTerms": [
+        "GraphQL"
+      ],
+      "responsibilities": [
+        "Build React frontend components",
+        "Develop Node.js REST APIs and SQL schemas",
+        "Collaborate with Git pull requests"
+      ]
     }
   },
   "example_3": {
@@ -3596,6 +4166,286 @@
       "_default": {
         "message": "Well done, Meera Nair! Another verified milestone shipped at DayOne Labs."
       }
+    },
+    "projectAssign": {
+      "ai_ml_engineer": {
+        "projects": [
+          {
+            "projectId": "proj_ai_1",
+            "slot": "confidence",
+            "title": "Student Placement & Attrition Predictor",
+            "whyForYou": "Confidence builder aligned with Computer Science & AI.",
+            "skillsCovered": [
+              "python",
+              "data_analysis",
+              "statistics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "data_analysis"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Reproducible preprocessing script with zero data leakage between train and test splits",
+              "Baseline vs tuned model comparison table with at least 2 metrics",
+              "README explaining top feature drivers and failure cases"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_ai_2",
+            "slot": "gap_closer",
+            "title": "Support Ticket Triage Classifier & API",
+            "whyForYou": "Closes key gaps for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "gapsClosed": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "TF-IDF + classifier pipeline serialized with evaluation report",
+              "REST endpoint returning category and confidence score",
+              "Automated pytest suite covering edge cases"
+            ],
+            "estimatedHours": 14
+          },
+          {
+            "projectId": "proj_ai_3",
+            "slot": "stretch",
+            "title": "RAG Study Assistant with Grounded Citations",
+            "whyForYou": "Interview-ready stretch deliverable for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Chunking and embedding retrieval benchmarked on 20 test questions",
+              "Every response cites exact source chunk IDs",
+              "Latency and hallucination guardrails documented"
+            ],
+            "estimatedHours": 18
+          }
+        ]
+      },
+      "_default": {
+        "projects": [
+          {
+            "projectId": "proj_ai_1",
+            "slot": "confidence",
+            "title": "Student Placement & Attrition Predictor",
+            "whyForYou": "Confidence builder aligned with Computer Science & AI.",
+            "skillsCovered": [
+              "python",
+              "data_analysis",
+              "statistics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "data_analysis"
+            ],
+            "steps": [
+              "Initialize repository and README",
+              "Create clean sample dataset/inputs",
+              "Implement core logic cleanly",
+              "Add validation and unit tests",
+              "Verify acceptance criteria and push"
+            ],
+            "acceptanceCriteria": [
+              "Reproducible preprocessing script with zero data leakage between train and test splits",
+              "Baseline vs tuned model comparison table with at least 2 metrics",
+              "README explaining top feature drivers and failure cases"
+            ],
+            "estimatedHours": 10
+          },
+          {
+            "projectId": "proj_ai_2",
+            "slot": "gap_closer",
+            "title": "Support Ticket Triage Classifier & API",
+            "whyForYou": "Closes key gaps for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "gapsClosed": [
+              "python",
+              "ml_fundamentals",
+              "sql",
+              "git"
+            ],
+            "steps": [
+              "Design schema and module contracts",
+              "Implement end-to-end feature flow",
+              "Add edge-case automated tests",
+              "Document architecture in README",
+              "Verify acceptance criteria"
+            ],
+            "acceptanceCriteria": [
+              "TF-IDF + classifier pipeline serialized with evaluation report",
+              "REST endpoint returning category and confidence score",
+              "Automated pytest suite covering edge cases"
+            ],
+            "estimatedHours": 14
+          },
+          {
+            "projectId": "proj_ai_3",
+            "slot": "stretch",
+            "title": "RAG Study Assistant with Grounded Citations",
+            "whyForYou": "Interview-ready stretch deliverable for AI/ML Engineer.",
+            "skillsCovered": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "gapsClosed": [
+              "python",
+              "deep_learning_basics",
+              "nlp_llm_basics",
+              "ml_fundamentals"
+            ],
+            "steps": [
+              "Define scope and benchmark criteria",
+              "Implement core pipeline or service",
+              "Add error recovery and tests",
+              "Document latency or accuracy checks",
+              "Publish reproducible setup"
+            ],
+            "acceptanceCriteria": [
+              "Chunking and embedding retrieval benchmarked on 20 test questions",
+              "Every response cites exact source chunk IDs",
+              "Latency and hallucination guardrails documented"
+            ],
+            "estimatedHours": 18
+          }
+        ]
+      }
+    },
+    "projectReview": {
+      "_default": {
+        "verdict": "approved",
+        "metCriteria": [
+          "Reproducible preprocessing script with zero data leakage between train and test splits",
+          "Baseline vs tuned model comparison table with at least 2 metrics",
+          "README explaining top feature drivers and failure cases"
+        ],
+        "missingCriteria": [],
+        "nextImprovement": "Add sample screenshots or test output logs to your README.",
+        "resumeBullets": [
+          "Built Student Placement & Attrition Predictor using Python, Data Analysis, Statistics, ML Fundamentals with automated validation tests.",
+          "Structured clean error handling and reproducible documentation meeting all acceptance criteria."
+        ]
+      }
+    },
+    "interviewEvaluate": {
+      "_default": {
+        "score": 8,
+        "strengths": [
+          "Clear explanation grounded in practical engineering trade-offs."
+        ],
+        "improvements": [
+          "Add a concrete edge case or metric from a shipped ticket."
+        ],
+        "modelAnswerOutline": "1) State the core concept. 2) Explain trade-offs. 3) Connect to a real ticket or project.",
+        "followUp": "How would you test edge cases for that design?"
+      }
+    },
+    "riyaChat": {
+      "internships": {
+        "reply": "Keep building verified proof in AI/ML Engineer tickets and ship 1 project—reaching Junior tier (30% readiness + 5 tickets) makes internship applications much stronger.",
+        "suggestedFollowUps": [
+          "I'm behind, what should I cut?",
+          "Which companies hire for my role in India?"
+        ]
+      },
+      "behind": {
+        "reply": "Protect your highest-priority gap tickets first and pause stretch reading. Head to #standup and update your weekly hours so Meera rebalances cleanly.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      },
+      "overfitting": {
+        "reply": "Overfitting happens when a model memorizes training noise instead of learning general patterns—fix it with a clean train/validation split, simpler model depth, or regularization.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "companies": {
+        "reply": "In India, AI/ML Engineer roles span product startups, SaaS companies, fintechs, and global capability centers. Focus on verifiable projects and strong fundamentals rather than chasing specific unverified openings.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?"
+        ]
+      },
+      "_default": {
+        "reply": "You're making steady progress toward AI/ML Engineer. Focus on verifying your top gap skills with live tickets and one clean GitHub project.",
+        "suggestedFollowUps": [
+          "Am I ready for internships?",
+          "Explain overfitting simply"
+        ]
+      }
+    },
+    "jdAnalyze": {
+      "roleTitle": "Full Stack Developer",
+      "matchedRoleId": "full_stack_developer",
+      "seniority": "Intern / Fresher",
+      "requiredSkillIds": [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "nodejs",
+        "rest_apis",
+        "sql",
+        "git",
+        "typescript"
+      ],
+      "unmatchedTerms": [
+        "GraphQL"
+      ],
+      "responsibilities": [
+        "Build React frontend components",
+        "Develop Node.js REST APIs and SQL schemas",
+        "Collaborate with Git pull requests"
+      ]
     }
   }
 }

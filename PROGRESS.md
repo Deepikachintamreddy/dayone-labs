@@ -18,5 +18,9 @@ Last updated: Phase 5 (Sprint Plan & Board)
 - `npm run typecheck`: 0 errors; `npm run build`: succeeded.
 - `npx playwright test tests/e2e/phase5.spec.ts`: Passed in 5.0s (Example 3 produces 12 weeks, `<= 10h/week`, 4 ordered phases `Python and Mathematics -> Data Analysis -> Machine Learning -> Practical Application`, Proof Check passes, 390px clean, 0 console errors).
 
+- **Phase 6**: `/dashboard` (`JourneyMapSvg`, `ReadinessLineChart`), `#standup` (`POST /api/standup/respond`), dynamic replanning (`POST /api/sprint/replan` + Sprint Diff card), Exam Mode (`tests/e2e/phase6.spec.ts` passing).
+- **Phase 7**: Growth system (`/channels/kudos`, `/channels/my-team`, `/profile` badges/insight cards/Verified Skill Record, `PromotionModal`, optional Web Audio sound toggle, auto-kudos on ticket pass; `tests/e2e/phase7.spec.ts` passing).
+- **Phase 8 & 9**: Assigned Projects (`/projects`, `POST /api/projects/assign`, `POST /api/projects/review` with public GitHub README/tree fetch), Interview Practice Room & India Prep Guide (`/interview`, `POST /api/interview/evaluate`), Ask Riya (`/riya`, `POST /api/riya/chat`), JD Check (`/jd-check`, `POST /api/jd/analyze`), 1080x1350 Retrospective PNG download (`lib/export/retroPng.ts`), and Calendar `.ics` export (`lib/export/icsExport.ts`). Verified via `npm run build:cache`, `npm run typecheck`, `npm run build`, and `npx playwright test tests/e2e/phase8_9.spec.ts` (1 passed, 0 console errors).
+
 ## Next Phase
-- **Phase 6**: `/dashboard`, `#standup` (`POST /api/standup/respond`), dynamic replanning (`POST /api/sprint/replan` + Sprint Diff card), and Exam Mode.
+- **Phase 10**: Evaluator Tour, Settings Fast-Forward helper, full persona & resilience E2E tests, `npm run eval:ai` (`eval/report.md`), Lighthouse & test summary (`eval/lighthouse.md`, `eval/tests.md`), complete `README.md`, security audit, and final Rubric Gate.

@@ -6,6 +6,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Compass,
+  Download,
   Flame,
   MapPin,
   Sparkles,
@@ -13,6 +14,7 @@ import {
   Zap,
 } from "lucide-react";
 import { ROLE_MAP, ROLES, SKILL_MAP } from "@/lib/data";
+import { downloadSprintRetroPng } from "@/lib/export/retroPng";
 import {
   computeCareerLadder,
   computeStreak,
@@ -416,8 +418,28 @@ export default function DashboardPage() {
         </Card>
 
         <Card id="weekly-retro-card">
-          <CardHeader className="pb-2">
+          <CardHeader className="pb-2 flex flex-row items-center justify-between">
             <CardTitle className="text-base">Weekly Sprint Retro</CardTitle>
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() =>
+                downloadSprintRetroPng({
+                  studentName: profile.name,
+                  title: ladder.displayTitle,
+                  roleTitle: role.title,
+                  itemsShipped: doneSprintItems + passedTickets.length,
+                  hoursLogged: doneHours,
+                  readiness,
+                  xp,
+                  streakDays: streak.currentStreak,
+                })
+              }
+              className="gap-1.5"
+            >
+              <Download className="h-3.5 w-3.5" />
+              PNG (1080x1350)
+            </Button>
           </CardHeader>
           <CardContent className="space-y-2 text-xs text-zinc-700">
             <div className="grid grid-cols-2 gap-2">

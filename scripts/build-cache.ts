@@ -491,6 +491,153 @@ async function main() {
         message: `Well done, ${profile.name}! Another verified milestone shipped at DayOne Labs.`,
       },
     };
+
+    const roleIdForProjects =
+      profile.goalRoleId !== "not_sure" && ROLE_MAP[profile.goalRoleId]
+        ? profile.goalRoleId
+        : ex.id === "example_1"
+        ? "ai_ml_engineer"
+        : "full_stack_developer";
+    const projRole = ROLE_MAP[roleIdForProjects]!;
+    const p1 = projRole.projectIdeas[0]!;
+    const p2 = projRole.projectIdeas[1] ?? p1;
+    const p3 = projRole.projectIdeas[2] ?? p2;
+
+    const assignedProjectsPayload = {
+      projects: [
+        {
+          projectId: p1.id,
+          slot: "confidence" as const,
+          title: p1.title,
+          whyForYou: `Confidence builder aligned with ${profile.branch}.`,
+          skillsCovered: p1.skillIds,
+          gapsClosed: p1.skillIds.slice(0, 2),
+          steps: [
+            "Initialize repository and README",
+            "Create clean sample dataset/inputs",
+            "Implement core logic cleanly",
+            "Add validation and unit tests",
+            "Verify acceptance criteria and push",
+          ],
+          acceptanceCriteria: p1.acceptanceCriteria,
+          estimatedHours: p1.estimatedHours,
+        },
+        {
+          projectId: p2.id,
+          slot: "gap_closer" as const,
+          title: p2.title,
+          whyForYou: `Closes key gaps for ${projRole.title}.`,
+          skillsCovered: p2.skillIds,
+          gapsClosed: p2.skillIds,
+          steps: [
+            "Design schema and module contracts",
+            "Implement end-to-end feature flow",
+            "Add edge-case automated tests",
+            "Document architecture in README",
+            "Verify acceptance criteria",
+          ],
+          acceptanceCriteria: p2.acceptanceCriteria,
+          estimatedHours: p2.estimatedHours,
+        },
+        {
+          projectId: p3.id,
+          slot: "stretch" as const,
+          title: p3.title,
+          whyForYou: `Interview-ready stretch deliverable for ${projRole.title}.`,
+          skillsCovered: p3.skillIds,
+          gapsClosed: p3.skillIds,
+          steps: [
+            "Define scope and benchmark criteria",
+            "Implement core pipeline or service",
+            "Add error recovery and tests",
+            "Document latency or accuracy checks",
+            "Publish reproducible setup",
+          ],
+          acceptanceCriteria: p3.acceptanceCriteria,
+          estimatedHours: p3.estimatedHours,
+        },
+      ],
+    };
+
+    bucket.projectAssign = {
+      [projRole.id]: assignedProjectsPayload,
+      _default: assignedProjectsPayload,
+    };
+
+    bucket.projectReview = {
+      _default: {
+        verdict: "approved",
+        metCriteria: p1.acceptanceCriteria,
+        missingCriteria: [],
+        nextImprovement: "Add sample screenshots or test output logs to your README.",
+        resumeBullets: [
+          `Built ${p1.title} using ${p1.skillIds.map((s) => SKILL_MAP[s]?.name ?? s).join(", ")} with automated validation tests.`,
+          `Structured clean error handling and reproducible documentation meeting all acceptance criteria.`,
+        ],
+      },
+    };
+
+    bucket.interviewEvaluate = {
+      _default: {
+        score: 8,
+        strengths: ["Clear explanation grounded in practical engineering trade-offs."],
+        improvements: ["Add a concrete edge case or metric from a shipped ticket."],
+        modelAnswerOutline:
+          "1) State the core concept. 2) Explain trade-offs. 3) Connect to a real ticket or project.",
+        followUp: "How would you test edge cases for that design?",
+      },
+    };
+
+    bucket.riyaChat = {
+      internships: {
+        reply: `Keep building verified proof in ${projRole.title} tickets and ship 1 project—reaching Junior tier (30% readiness + 5 tickets) makes internship applications much stronger.`,
+        suggestedFollowUps: [
+          "I'm behind, what should I cut?",
+          "Which companies hire for my role in India?",
+        ],
+      },
+      behind: {
+        reply: `Protect your highest-priority gap tickets first and pause stretch reading. Head to #standup and update your weekly hours so Meera rebalances cleanly.`,
+        suggestedFollowUps: ["Am I ready for internships?", "Explain overfitting simply"],
+      },
+      overfitting: {
+        reply:
+          "Overfitting happens when a model memorizes training noise instead of learning general patterns—fix it with a clean train/validation split, simpler model depth, or regularization.",
+        suggestedFollowUps: ["Am I ready for internships?"],
+      },
+      companies: {
+        reply: `In India, ${projRole.title} roles span product startups, SaaS companies, fintechs, and global capability centers. Focus on verifiable projects and strong fundamentals rather than chasing specific unverified openings.`,
+        suggestedFollowUps: ["Am I ready for internships?"],
+      },
+      _default: {
+        reply: `You're making steady progress toward ${projRole.title}. Focus on verifying your top gap skills with live tickets and one clean GitHub project.`,
+        suggestedFollowUps: ["Am I ready for internships?", "Explain overfitting simply"],
+      },
+    };
+
+    bucket.jdAnalyze = {
+      roleTitle: "Full Stack Developer",
+      matchedRoleId: "full_stack_developer",
+      seniority: "Intern / Fresher",
+      requiredSkillIds: [
+        "html",
+        "css",
+        "javascript",
+        "react",
+        "nodejs",
+        "rest_apis",
+        "sql",
+        "git",
+        "typescript",
+      ],
+      unmatchedTerms: ["GraphQL"],
+      responsibilities: [
+        "Build React frontend components",
+        "Develop Node.js REST APIs and SQL schemas",
+        "Collaborate with Git pull requests",
+      ],
+    };
+
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

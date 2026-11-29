@@ -6,6 +6,7 @@ import {
   Award,
   Briefcase,
   Compass,
+  FileSearch,
   FolderKanban,
   Hash,
   LayoutDashboard,
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { label: "Projects", href: "/projects", icon: Briefcase },
   { label: "Interview", href: "/interview", icon: Mic },
   { label: "Ask Riya", href: "/riya", icon: MessageSquareHeart },
+  { label: "JD Check", href: "/jd-check", icon: FileSearch },
   { label: "Profile", href: "/profile", icon: Award },
   { label: "Settings", href: "/settings", icon: Settings },
 ] as const;
