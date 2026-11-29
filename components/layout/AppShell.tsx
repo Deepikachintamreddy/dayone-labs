@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { HeaderBar } from "./HeaderBar";
 import { JourneyStepper } from "./JourneyStepper";
+import { DemoModeBanner } from "./DemoModeBanner";
 import { PyodidePreloader } from "@/components/providers/PyodidePreloader";
 import { PromotionWatcher } from "@/components/growth/PromotionModal";
 import { TicketDrawer } from "@/components/ticket/TicketDrawer";
@@ -35,6 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <HeaderBar onOpenMobile={() => setMobileOpen(true)} />
         <JourneyStepper />
+        <DemoModeBanner />
 
         <div className="flex flex-1 min-w-0">
           <main className="flex-1 min-w-0 px-4 py-6 sm:px-6 lg:px-8">

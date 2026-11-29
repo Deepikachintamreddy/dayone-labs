@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Award, Flame, Menu } from "lucide-react";
 import { ROLE_MAP, SKILLS } from "@/lib/data";
 import {
@@ -120,9 +121,14 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
 
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {isDemoMode && (
-          <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900 px-1.5 text-[10px] sm:px-2.5 sm:text-xs">
-            Demo Mode
-          </Badge>
+          <Link
+            href="/settings#api-key"
+            title="Free-tier API limit protection: Examples 1-3 work from cache; add GEMINI_API_KEY in .env.local for live custom inputs"
+          >
+            <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900 px-1.5 text-[10px] sm:px-2.5 sm:text-xs hover:bg-amber-100">
+              Demo Mode
+            </Badge>
+          </Link>
         )}
         <div className="flex items-center gap-2 rounded-md border border-zinc-200 bg-zinc-50 px-2.5 py-1">
           <Award className="h-3.5 w-3.5 text-indigo-700" aria-hidden="true" />

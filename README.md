@@ -4,9 +4,13 @@
 
 > **Pitch:** *The AI plays the people. Code keeps the facts honest.*
 
-- **Live URL:** `https://YOUR-URL.vercel.app` (Demo Mode enabled when no server `GEMINI_API_KEY` is configured; all `Example 1`, `Example 2`, and `Example 3` personas run from verified `data/demo-cache.json`)
+- **Live URL:** `https://YOUR-URL.vercel.app`
 - **Demo Video:** [Watch the 4.5-minute Demo Video](DEMO_VIDEO_LINK)
 - **For Evaluators:** Click **"For Judges: 3 minute tour"** on `/` to launch the guided 8-step interactive walkthrough across all core screens.
+
+> **IMPORTANT - Free-Tier API Limit & Judge Demo Notice:**  
+> Because this project runs on Google Gemini's **free tier**, shared API keys quickly hit rate/quota limits (`API Limit Exceeded`) under concurrent traffic. To keep evaluation fast and reliable, live AI calls are turned off on the public demo, and all features for **For Judges: 3 minute tour** plus **Try Example 1, 2, and 3** (`Ananya Verma`, `Rohan Kulkarni`, `Meera Nair`) run smoothly from pre-verified `data/demo-cache.json`.  
+> **Please go through the Judge Demo (`For Judges: 3 minute tour` or Examples 1-3) first.** If you enter custom inputs beyond the three cached personas—or hit a free-tier quota limit—the workspace shows a clear notification prompting you to **use your own free Gemini API key** in `.env.local`.
 
 ---
 
@@ -256,7 +260,7 @@ npx playwright test      # Run full 13-test Chromium E2E suite
 
 ### Limitations
 - Persistence uses browser `localStorage` without user accounts (`Export JSON` / `Import JSON` in `/settings` backs up workspace progress).
-- Public hosted Demo Mode runs from pre-verified `data/demo-cache.json` for Examples 1, 2, and 3 when `GEMINI_API_KEY` is omitted on the server; arbitrary custom inputs use live Gemini when an API key is set locally.
+- **Free-Tier API Limits:** Because the Gemini API free tier has strict requests-per-minute/day quotas that can trigger "API limit exceeded" errors during public judging, the hosted site runs in Demo Mode via pre-verified `data/demo-cache.json` for **"For Judges: 3 minute tour"** and **Examples 1, 2, and 3**. When a visitor explores custom non-cached inputs (or hits a `429` rate limit), DayOne displays a notification instructing them to use their own free `GEMINI_API_KEY` locally in `.env.local`.
 - Live Vercel production deployment (`https://YOUR-URL.vercel.app`) is configured cleanly for Vercel builds, but this repo snapshot has not yet been pushed to a live remote deployment URL or audited with a live `GEMINI_API_KEY`.
 
 ### Fictional Company Notice

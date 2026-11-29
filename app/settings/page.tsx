@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Cpu, Download, FastForward, Loader2, RotateCcw, Upload, XCircle } from "lucide-react";
+import { CheckCircle2, Cpu, Download, FastForward, KeyRound, Loader2, RotateCcw, Upload, XCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +12,7 @@ export default function SettingsPage() {
   const store = useDayOneStore();
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [sqlAssetOk, setSqlAssetOk] = useState<"checking" | "ready" | "error">("checking");
+  const [geminiConfigured, setGeminiConfigured] = useState<boolean | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -21,6 +22,14 @@ export default function SettingsPage() {
       })
       .catch(() => {
         if (active) setSqlAssetOk("error");
+      });
+    fetch("/api/health")
+      .then((res) => res.json())
+      .then((data: { geminiConfigured?: boolean }) => {
+        if (active) setGeminiConfigured(Boolean(data.geminiConfigured));
+      })
+      .catch(() => {
+        if (active) setGeminiConfigured(false);
       });
     return () => {
       active = false;
@@ -114,6 +123,38 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
       )}
+
+      {/* Gemini API Key & Free-Tier Notice */}
+      <Card id="api-key">
+        <CardHeader>
+          <CardTitle className="text-base flex items-center gap-2">
+            <KeyRound className="h-4 w-4 text-amber-700" aria-hidden="true" />
+            Gemini API Key &amp; Free-Tier Notice
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-3 text-sm text-zinc-700">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>
+              {geminiConfigured
+                ? "Live Gemini API key is active on this server."
+                : "API calls on the public demo are paused to prevent Gemini free-tier limit errors. Try Examples 1-3 or For Judges: 3 minute tour cleanly from cache."}
+            </span>
+            <Badge variant={geminiConfigured ? "emerald" : "amber"}>
+              {geminiConfigured ? "Live Key Active" : "Use API Key for Custom AI"}
+            </Badge>
+          </div>
+          {!geminiConfigured && (
+            <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-3 font-mono text-xs text-zinc-800 space-y-1">
+              <div className="font-semibold text-zinc-900">
+                To explore custom profiles with live AI locally:
+              </div>
+              <div>1. Copy .env.example to .env.local</div>
+              <div>2. Set GEMINI_API_KEY=your_free_google_ai_studio_key</div>
+              <div>3. Restart npm run dev or npm run start</div>
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Browser Code Runtimes */}
       <Card>

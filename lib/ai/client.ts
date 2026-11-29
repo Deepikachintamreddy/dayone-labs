@@ -265,13 +265,21 @@ export async function callGeminiJSON<T>(
   }
 
   // Fallback 2: deterministic template fallback (never claims to be AI-written)
+  const friendlyError =
+    lastValidationError &&
+    (lastValidationError.includes("429") ||
+      lastValidationError.toLowerCase().includes("rate limit") ||
+      lastValidationError.toLowerCase().includes("quota"))
+      ? "Free-tier Gemini API limit exceeded. Please go through the Judge Demo (Examples 1, 2 or 3), or use your own Gemini API key in .env.local."
+      : lastValidationError;
+
   return {
     data: options.fallback(),
     source: "fallback",
     usedFallback: true,
     firstTryValid: false,
     model,
-    errorMessage: lastValidationError,
+    errorMessage: friendlyError,
   };
 }
 
