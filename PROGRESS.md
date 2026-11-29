@@ -1,35 +1,22 @@
 # DayOne Build Progress
 
-Last updated: Phase 4 (Performance Review & Skill Gap Analysis)
+Last updated: Phase 5 (Sprint Plan & Board)
 
 ## Deployment Status
 - Deployed URL: **Pending** (waiting for GitHub remote push + Vercel deploy; Demo Mode runs cleanly without `GEMINI_API_KEY`).
 
 ## Completed Phases
-- **Phase 0 (Foundation)**: Engine, 45 skills, 12 roles across 9 teams, 49 live-testable tickets (`49/49` ref pass, `34/34` starter fail), Gemini wrapper, AppShell, Landing Page.
-- **Phase 1 (Joining and the workspace)**: 4-step `/join` form, `POST /api/persona/welcome`, `#welcome` sequential persona stream, background Pyodide worker preload, `/wasm/sql-wasm.wasm` check in `/settings`.
-- **Demo Mode (Pre-Phase 2)**: Cache-backed Responses (`meta.source: "demo-cache"`) for Examples 1-3 when `GEMINI_API_KEY` is missing, explicit non-example notice, `"Demo Mode"` header badge, `npm run build:cache`.
-- **Phase 2 (Code runners and the ticket drawer)**: Pyodide Web Worker, `sql.js`, JS Web Worker, HTML/CSS sandboxed iframe with live preview, `TicketDrawer`, `/board` Practice Tickets workbench, Arjun brief/hint/PR review routes.
-- **Phase 3 (Career Explorer and Rotation Week)**: `/explore` (12 roles across 9 teams, fit rings, "Why you"), `/rotation` (Quick Check & Full Rotation, fast SQL/JS/HTML first, emoji ratings, `POST /api/career/match`, Career Snapshot).
-- **Phase 4 (Performance Review — skill gap analysis)**:
-  - `/review`: 3-series Recharts Radar Chart (`Verified Level`, `Self-Rated Level`, `Target Level`), "Self view vs evidence" callouts (`"Let's build this up"` when self >= verified+2, `"Hidden strength"` when verified > self), `Strengths` / `Growth Areas` / `Not Started` skill groups with per-skill & total hours, Verified Hire Readiness score, and "Build my Sprint Plan" button.
-  - `POST /api/review/write`: Meera writes Gap Snapshot (`Existing Skills`, `Skills to Develop`, `Identified Gap`, `Recommended Next Step`) with strict ID filtering and `HowAiDecided`.
+- **Phase 0–4**: Foundation, `/join` + `#welcome`, Demo Mode (`build:cache`), 4 Browser Code Runners + `TicketDrawer`, `/explore` + `/rotation` Career Snapshot, `/review` Radar + Gap Snapshot.
+- **Phase 5 (Sprint Plan — personalised roadmap)**:
+  - `POST /api/sprint/plan` + `lib/ai/sprintHelpers.ts`: Topological sort via `planSprints`, strict ID filtering, hard weekly hour cap (`<= hoursPerWeek`), real calendar dates, and capstone project placement in final 2 sprints.
+  - Honest feasibility check when total hours exceed budget (`"Extend to N weeks"` and `"Increase to M hours/week"` 1-click recalculations).
+  - `/board`: `Plan at a glance` table via `groupPhases()`, Sprint 1–N selector, Demo Day milestone (+40 XP), button-driven 4-column Kanban, and Proof Check modal (`POST /api/review/check`) raising verified levels (+15 XP) or adding revision (+5 XP).
 
-## Test Results (Phase 4 Gate)
-- `npm run build:cache`: Built `data/demo-cache.json` (`welcome`, `ticketBrief`, `mentorHint`, `codeReview`, `careerMatch`, `performanceReview`) for `example_1`, `example_2`, `example_3`.
-- `npm test` (Vitest): 17/17 passing (`tests/engine.test.ts`, `tests/ai-client.test.ts`).
-- `npm run test:tickets`: 49/49 `referenceSolution` passing, 34/34 code tickets failing `starterCode` (0 weak).
-- `npm run typecheck`: 0 errors.
-- `npm run build`: Production build succeeded (24 routes).
-- `npx playwright test`: 7/7 passing (`phase0`..`phase4`, `demo-mode`), verifying Example 2 shows `Frontend Fundamentals` under `Existing Skills` and `React`, `Backend Development`, `REST APIs`, `Databases`, `Git` under `Skills to Develop`, 0 console errors.
+## Test Results (Phase 5 Gate)
+- `npm run build:cache`: Updated `demo-cache.json` (`sprintPlan`, `proofCheckGenerate`, `proofCheckGrade`).
+- `npm test`: 17/17 passing; `npm run test:tickets`: 49/49 ref pass, 34/34 starter fail.
+- `npm run typecheck`: 0 errors; `npm run build`: succeeded.
+- `npx playwright test tests/e2e/phase5.spec.ts`: Passed in 5.0s (Example 3 produces 12 weeks, `<= 10h/week`, 4 ordered phases `Python and Mathematics -> Data Analysis -> Machine Learning -> Practical Application`, Proof Check passes, 390px clean, 0 console errors).
 
-## Phase 4 Rubric Gate Scores (Strict Rule: <= 6 until verified on deployed URL)
-- Product Functionality & Implementation: 6/10 — `/review` radar chart, gap groups, Hire Readiness, and `POST /api/review/write` work end-to-end locally; capped at 6 until verified on Vercel.
-- AI Integration & Effectiveness: 6/10 — `performanceReview` strict skill ID filtering, Demo Mode cache, and `HowAiDecided` verified locally; capped at 6 until verified on Vercel.
-- Problem Understanding & Relevance: 6/10 — Example 2 produces exact `Frontend Fundamentals` + `React`, `Backend Development`, `REST APIs`, `Databases`, `Git` Gap Snapshot; capped at 6 until verified on Vercel.
-- UI/UX & User Experience: 6/10 — 3-series radar chart, kind "Let's build this up" / emerald "Hidden strength" callouts, and 390px layout verified with 0 console errors; capped at 6 until verified on Vercel.
-- Innovation & Originality: 6/10 — Separating verified ticket proof from unverified self-ratings so students see what actually moves Hire Readiness; capped at 6 until verified on Vercel.
-- Demo Readiness: 5/10 — All 7 E2E specs pass locally in Demo Mode; awaiting GitHub push + deployed Vercel URL.
-
-## Known Issues & Next Phase
-- Next Phase: **Phase 5 — Sprint Plan (personalised roadmap)** (`planSprints`, feasibility check & 1-click fixes, `POST /api/sprint/plan`, `Plan at a glance` table, `/board` Kanban + proof checks, Example 3 gate check).
+## Next Phase
+- **Phase 6**: `/dashboard`, `#standup` (`POST /api/standup/respond`), dynamic replanning (`POST /api/sprint/replan` + Sprint Diff card), and Exam Mode.

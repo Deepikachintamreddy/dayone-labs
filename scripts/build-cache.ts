@@ -8,10 +8,17 @@ import {
   CodeReviewOutputSchema,
   MentorHintOutputSchema,
   PerformanceReviewOutputSchema,
+  ProofCheckGradeSchema,
+  ProofCheckQuestionsSchema,
+  SprintPlanOutputSchema,
   TicketBriefOutputSchema,
   WelcomeOutputSchema,
 } from "../lib/ai/schemas";
-import { computeRotationScores, gaps, hireReadiness, skillLevels } from "../lib/engine";
+import {
+  buildCandidateIdsForRole,
+  hydrateSprintsFromAi,
+} from "../lib/ai/sprintHelpers";
+import { computeRotationScores, gaps, hireReadiness, planSprints, skillLevels } from "../lib/engine";
 import type { StudentProfile, Ticket } from "../lib/types";
 
 function loadEnvLocal() {
@@ -249,6 +256,112 @@ async function generateOrSeedPerformanceReview(
   return { [role.id]: res.data, _default: res.data };
 }
 
+async function generateOrSeedSprintPlan(
+  profile: StudentProfile,
+  exampleId: string,
+  hasKey: boolean
+) {
+  const roleId =
+    profile.goalRoleId !== "not_sure" && ROLE_MAP[profile.goalRoleId]
+      ? profile.goalRoleId
+      : exampleId === "example_1"
+      ? "ai_ml_engineer"
+      : "full_stack_developer";
+  const role = ROLE_MAP[roleId]!;
+  const levels = skillLevels([], profile.selfRatings, Object.keys(SKILL_MAP), []);
+  const readiness = hireReadiness(levels, role);
+  const roleGaps = gaps(levels, role, SKILL_MAP);
+  const planResult = planSprints(
+    roleGaps,
+    profile.hoursPerWeek,
+    profile.targetWeeks,
+    SKILL_MAP
+  );
+  const { validTicketIds, validResourceIds, validProjectIds } =
+    buildCandidateIdsForRole(role.id);
+
+  const hydrated = hydrateSprintsFromAi({
+    aiSprints: [],
+    skeletons: planResult.sprints,
+    roleId: role.id,
+    hoursPerWeek: profile.hoursPerWeek,
+    startDateIso: "2026-12-01",
+    readiness,
+    validTicketIds,
+    validResourceIds,
+    validProjectIds,
+  });
+
+  const seeded = () => ({
+    sprints: hydrated.map((sp) => ({
+      sprint: sp.sprint,
+      goal: sp.goal,
+      items: sp.items.map((it) => ({
+        id: it.id,
+        kind: it.kind,
+        refId: it.refId,
+        skillId: it.skillId,
+        title: it.title,
+        hours: it.hours,
+        doneWhen: it.doneWhen,
+      })),
+      demoDay: sp.demoDay.title,
+    })),
+  });
+
+  const subKey = `${role.id}_${profile.hoursPerWeek}x${profile.targetWeeks}`;
+
+  if (!hasKey) {
+    return { [subKey]: seeded(), _default: seeded() };
+  }
+
+  const res = await callGeminiJSON({
+    taskKey: "sprintPlan",
+    systemPrompt: SYSTEM_PROMPTS.sprintPlan,
+    userPrompt: `Student: ${compactProfileSummary(profile)}\nRole: ${role.title}\nSkeletons:\n${JSON.stringify(planResult.sprints)}`,
+    schema: SprintPlanOutputSchema,
+    fallback: seeded,
+  });
+
+  return { [subKey]: res.data, _default: res.data };
+}
+
+function seedProofChecks() {
+  const gen = (skillName: string) => ({
+    questions: [
+      {
+        id: "q1",
+        kind: "conceptual" as const,
+        prompt: `What core problem does ${skillName} solve, and when would a simpler alternative fall short?`,
+      },
+      {
+        id: "q2",
+        kind: "applied" as const,
+        prompt: `Describe one common bug or edge case in ${skillName} and how you test against it.`,
+      },
+    ],
+  });
+  const grade = () => ({
+    results: [
+      { id: "q1", score: 8, feedback: "Clear conceptual explanation with accurate trade-offs." },
+      { id: "q2", score: 8, feedback: "Practical edge-case test strategy." },
+    ],
+    averageScore: 8,
+    passed: true,
+  });
+  return {
+    proofCheckGenerate: {
+      python: gen("Python"),
+      statistics: gen("Statistics"),
+      react: gen("React"),
+      _default: gen("this skill"),
+    },
+    proofCheckGrade: {
+      _default: grade(),
+    },
+  };
+}
+
 async function main() {
   loadEnvLocal();
   const hasKey = Boolean(process.env.GEMINI_API_KEY?.trim());
@@ -323,6 +436,10 @@ async function main() {
       ex.id,
       hasKey
     );
+    bucket.sprintPlan = await generateOrSeedSprintPlan(profile, ex.id, hasKey);
+    const pc = seedProofChecks();
+    bucket.proofCheckGenerate = pc.proofCheckGenerate;
+    bucket.proofCheckGrade = pc.proofCheckGrade;
     existing[ex.id] = bucket;
     console.log(`  Built cache for ${ex.id} (${profile.name})`);
   }

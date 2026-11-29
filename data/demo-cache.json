@@ -165,6 +165,836 @@
         "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
         "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
       }
+    },
+    "sprintPlan": {
+      "ai_ml_engineer_8x12": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in Python & Statistics",
+            "items": [
+              {
+                "id": "sp1_learn_python",
+                "kind": "learn",
+                "refId": "res_python_docs",
+                "skillId": "python",
+                "title": "Study Python: Official Python Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Python proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-101",
+                "kind": "ticket",
+                "refId": "DL-101",
+                "skillId": "python",
+                "title": "DL-101: Clean & Normalize Sensor Readings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-104",
+                "kind": "ticket",
+                "refId": "DL-104",
+                "skillId": "statistics",
+                "title": "DL-104: Deterministic Train/Test Split",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Python & Statistics deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in Statistics",
+            "items": [
+              {
+                "id": "sp2_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-109",
+                "kind": "ticket",
+                "refId": "DL-109",
+                "skillId": "statistics",
+                "title": "DL-109: Sample Mean, Variance & Z-Score Check",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in Statistics & Linear Algebra",
+            "items": [
+              {
+                "id": "sp3_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp3_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-105",
+                "kind": "ticket",
+                "refId": "DL-105",
+                "skillId": "linear_algebra",
+                "title": "DL-105: Vector Cosine Similarity for Embeddings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics & Linear Algebra deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in Linear Algebra & Probability",
+            "items": [
+              {
+                "id": "sp4_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp4_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp4_tk_DL-110",
+                "kind": "ticket",
+                "refId": "DL-110",
+                "skillId": "probability",
+                "title": "DL-110: Bayes Rule Spam Probability",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Linear Algebra & Probability deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in Probability",
+            "items": [
+              {
+                "id": "sp5_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Probability & Data Analysis",
+            "items": [
+              {
+                "id": "sp6_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp6_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-102",
+                "kind": "ticket",
+                "refId": "DL-102",
+                "skillId": "data_analysis",
+                "title": "DL-102: Deduplicate Customer Records by Email",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability & Data Analysis deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in Data Analysis",
+            "items": [
+              {
+                "id": "sp7_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-207",
+                "kind": "ticket",
+                "refId": "DL-207",
+                "skillId": "data_analysis",
+                "title": "DL-207: Top Customers by Completed Spend (SQL Joins)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in Data Analysis & SQL",
+            "items": [
+              {
+                "id": "sp8_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-111",
+                "kind": "ticket",
+                "refId": "DL-111",
+                "skillId": "data_analysis",
+                "title": "DL-111: Detect Users with Zero Orders (LEFT JOIN)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp8_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis & SQL deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in SQL & Git",
+            "items": [
+              {
+                "id": "sp9_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-121",
+                "kind": "ticket",
+                "refId": "DL-121",
+                "skillId": "sql",
+                "title": "DL-121: Design Schema for Course Enrollments & Certificates",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp9_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship SQL & Git deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in ML Fundamentals",
+            "items": [
+              {
+                "id": "sp10_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp10_tk_DL-103",
+                "kind": "ticket",
+                "refId": "DL-103",
+                "skillId": "ml_fundamentals",
+                "title": "DL-103: Compute Classification Accuracy & Precision",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp11_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp11_tk_DL-106",
+                "kind": "ticket",
+                "refId": "DL-106",
+                "skillId": "ml_fundamentals",
+                "title": "DL-106: Diagnose Overfitting in Campus Placement Model",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp11_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp12_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 2.5,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp12_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 2.5,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              },
+              {
+                "id": "sp12_tk_DL-107",
+                "kind": "ticket",
+                "refId": "DL-107",
+                "skillId": "deep_learning_basics",
+                "title": "DL-107: Implement Softmax Probabilities",
+                "hours": 0.5,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp12_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 1.5,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          }
+        ]
+      },
+      "_default": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in Python & Statistics",
+            "items": [
+              {
+                "id": "sp1_learn_python",
+                "kind": "learn",
+                "refId": "res_python_docs",
+                "skillId": "python",
+                "title": "Study Python: Official Python Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Python proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-101",
+                "kind": "ticket",
+                "refId": "DL-101",
+                "skillId": "python",
+                "title": "DL-101: Clean & Normalize Sensor Readings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-104",
+                "kind": "ticket",
+                "refId": "DL-104",
+                "skillId": "statistics",
+                "title": "DL-104: Deterministic Train/Test Split",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Python & Statistics deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in Statistics",
+            "items": [
+              {
+                "id": "sp2_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-109",
+                "kind": "ticket",
+                "refId": "DL-109",
+                "skillId": "statistics",
+                "title": "DL-109: Sample Mean, Variance & Z-Score Check",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in Statistics & Linear Algebra",
+            "items": [
+              {
+                "id": "sp3_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp3_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-105",
+                "kind": "ticket",
+                "refId": "DL-105",
+                "skillId": "linear_algebra",
+                "title": "DL-105: Vector Cosine Similarity for Embeddings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics & Linear Algebra deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in Linear Algebra & Probability",
+            "items": [
+              {
+                "id": "sp4_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp4_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp4_tk_DL-110",
+                "kind": "ticket",
+                "refId": "DL-110",
+                "skillId": "probability",
+                "title": "DL-110: Bayes Rule Spam Probability",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Linear Algebra & Probability deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in Probability",
+            "items": [
+              {
+                "id": "sp5_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Probability & Data Analysis",
+            "items": [
+              {
+                "id": "sp6_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp6_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-102",
+                "kind": "ticket",
+                "refId": "DL-102",
+                "skillId": "data_analysis",
+                "title": "DL-102: Deduplicate Customer Records by Email",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability & Data Analysis deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in Data Analysis",
+            "items": [
+              {
+                "id": "sp7_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-207",
+                "kind": "ticket",
+                "refId": "DL-207",
+                "skillId": "data_analysis",
+                "title": "DL-207: Top Customers by Completed Spend (SQL Joins)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in Data Analysis & SQL",
+            "items": [
+              {
+                "id": "sp8_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-111",
+                "kind": "ticket",
+                "refId": "DL-111",
+                "skillId": "data_analysis",
+                "title": "DL-111: Detect Users with Zero Orders (LEFT JOIN)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp8_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis & SQL deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in SQL & Git",
+            "items": [
+              {
+                "id": "sp9_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-121",
+                "kind": "ticket",
+                "refId": "DL-121",
+                "skillId": "sql",
+                "title": "DL-121: Design Schema for Course Enrollments & Certificates",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp9_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship SQL & Git deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in ML Fundamentals",
+            "items": [
+              {
+                "id": "sp10_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp10_tk_DL-103",
+                "kind": "ticket",
+                "refId": "DL-103",
+                "skillId": "ml_fundamentals",
+                "title": "DL-103: Compute Classification Accuracy & Precision",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp11_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp11_tk_DL-106",
+                "kind": "ticket",
+                "refId": "DL-106",
+                "skillId": "ml_fundamentals",
+                "title": "DL-106: Diagnose Overfitting in Campus Placement Model",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp11_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp12_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 2.5,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp12_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 2.5,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              },
+              {
+                "id": "sp12_tk_DL-107",
+                "kind": "ticket",
+                "refId": "DL-107",
+                "skillId": "deep_learning_basics",
+                "title": "DL-107: Implement Softmax Probabilities",
+                "hours": 0.5,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp12_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 1.5,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          }
+        ]
+      }
+    },
+    "proofCheckGenerate": {
+      "python": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Python solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Python and how you test against it."
+          }
+        ]
+      },
+      "statistics": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Statistics solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Statistics and how you test against it."
+          }
+        ]
+      },
+      "react": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does React solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in React and how you test against it."
+          }
+        ]
+      },
+      "_default": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does this skill solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in this skill and how you test against it."
+          }
+        ]
+      }
+    },
+    "proofCheckGrade": {
+      "_default": {
+        "results": [
+          {
+            "id": "q1",
+            "score": 8,
+            "feedback": "Clear conceptual explanation with accurate trade-offs."
+          },
+          {
+            "id": "q2",
+            "score": 8,
+            "feedback": "Practical edge-case test strategy."
+          }
+        ],
+        "averageScore": 8,
+        "passed": true
+      }
     }
   },
   "example_2": {
@@ -353,6 +1183,800 @@
         "recommendedNextStep": "Verify your HTML/CSS/JS fundamentals with quick tickets, then build a structured React + Node/REST + SQL sprint plan.",
         "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
       }
+    },
+    "sprintPlan": {
+      "full_stack_developer_10x12": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in HTML & JavaScript",
+            "items": [
+              {
+                "id": "sp1_learn_html",
+                "kind": "learn",
+                "refId": "res_html_mdn",
+                "skillId": "html",
+                "title": "Study HTML: MDN Learn HTML",
+                "hours": 3,
+                "doneWhen": "Pass the HTML proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-113",
+                "kind": "ticket",
+                "refId": "DL-113",
+                "skillId": "html",
+                "title": "DL-113: Accessible Candidate Profile Card",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-117",
+                "kind": "ticket",
+                "refId": "DL-117",
+                "skillId": "javascript",
+                "title": "DL-117: Group Tickets by Status",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship HTML & JavaScript deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in TypeScript",
+            "items": [
+              {
+                "id": "sp2_learn_typescript",
+                "kind": "learn",
+                "refId": "res_ts_docs",
+                "skillId": "typescript",
+                "title": "Study TypeScript: Official TypeScript Handbook",
+                "hours": 3,
+                "doneWhen": "Pass the TypeScript proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-122",
+                "kind": "ticket",
+                "refId": "DL-122",
+                "skillId": "typescript",
+                "title": "DL-122: Fix Stale State & Missing Keys in React List",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship TypeScript deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in CSS & React",
+            "items": [
+              {
+                "id": "sp3_learn_css",
+                "kind": "learn",
+                "refId": "res_css_mdn",
+                "skillId": "css",
+                "title": "Study CSS: MDN CSS Layout & Styling",
+                "hours": 3,
+                "doneWhen": "Pass the CSS proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-115",
+                "kind": "ticket",
+                "refId": "DL-115",
+                "skillId": "css",
+                "title": "DL-115: Flexbox Sprint Status Header",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp3_tk_DL-118",
+                "kind": "ticket",
+                "refId": "DL-118",
+                "skillId": "react",
+                "title": "DL-118: Filter & Sort Search Results",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship CSS & React deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in React",
+            "items": [
+              {
+                "id": "sp4_learn_react",
+                "kind": "learn",
+                "refId": "res_react_docs",
+                "skillId": "react",
+                "title": "Study React: Official React Learn Docs",
+                "hours": 3,
+                "doneWhen": "Pass the React proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship React deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in React & Git",
+            "items": [
+              {
+                "id": "sp5_learn_react",
+                "kind": "learn",
+                "refId": "res_react_docs",
+                "skillId": "react",
+                "title": "Study React: Official React Learn Docs",
+                "hours": 3,
+                "doneWhen": "Pass the React proof check (6+/10)"
+              },
+              {
+                "id": "sp5_learn_git",
+                "kind": "learn",
+                "refId": "res_git_book",
+                "skillId": "git",
+                "title": "Study Git: Official Pro Git Book",
+                "hours": 3,
+                "doneWhen": "Pass the Git proof check (6+/10)"
+              },
+              {
+                "id": "sp5_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship React & Git deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Git & SQL",
+            "items": [
+              {
+                "id": "sp6_learn_git",
+                "kind": "learn",
+                "refId": "res_git_book",
+                "skillId": "git",
+                "title": "Study Git: Official Pro Git Book",
+                "hours": 3,
+                "doneWhen": "Pass the Git proof check (6+/10)"
+              },
+              {
+                "id": "sp6_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Git & SQL deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in Databases",
+            "items": [
+              {
+                "id": "sp7_learn_databases",
+                "kind": "learn",
+                "refId": "res_db_pg",
+                "skillId": "databases",
+                "title": "Study Databases: PostgreSQL Official Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Databases proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-121",
+                "kind": "ticket",
+                "refId": "DL-121",
+                "skillId": "databases",
+                "title": "DL-121: Design Schema for Course Enrollments & Certificates",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Databases deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in Databases & Node.js",
+            "items": [
+              {
+                "id": "sp8_learn_databases",
+                "kind": "learn",
+                "refId": "res_db_pg",
+                "skillId": "databases",
+                "title": "Study Databases: PostgreSQL Official Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Databases proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-147",
+                "kind": "ticket",
+                "refId": "DL-147",
+                "skillId": "databases",
+                "title": "DL-147: Design a Rate Limiter & Cache for /api/explore",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp8_tk_DL-123",
+                "kind": "ticket",
+                "refId": "DL-123",
+                "skillId": "nodejs",
+                "title": "DL-123: Validate Request Payload Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Databases & Node.js deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in Node.js & Backend Development",
+            "items": [
+              {
+                "id": "sp9_learn_nodejs",
+                "kind": "learn",
+                "refId": "res_node_docs",
+                "skillId": "nodejs",
+                "title": "Study Node.js: Official Node.js Learn",
+                "hours": 3,
+                "doneWhen": "Pass the Node.js proof check (6+/10)"
+              },
+              {
+                "id": "sp9_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-120",
+                "kind": "ticket",
+                "refId": "DL-120",
+                "skillId": "backend_development",
+                "title": "DL-120: Design Pagination & Error Contract for /api/tickets",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Node.js & Backend Development deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in Backend Development",
+            "items": [
+              {
+                "id": "sp10_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Backend Development deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Campus Study Room Booking App",
+            "items": [
+              {
+                "id": "sp11_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              },
+              {
+                "id": "sp11_learn_rest_apis",
+                "kind": "learn",
+                "refId": "res_rest_mdn",
+                "skillId": "rest_apis",
+                "title": "Study REST APIs: MDN Web APIs Overview",
+                "hours": 3,
+                "doneWhen": "Pass the REST APIs proof check (6+/10)"
+              },
+              {
+                "id": "sp11_tk_DL-119",
+                "kind": "ticket",
+                "refId": "DL-119",
+                "skillId": "rest_apis",
+                "title": "DL-119: Async Retry Helper with Fallback",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp11_proj_proj_fs_1",
+                "kind": "project",
+                "refId": "proj_fs_1",
+                "skillId": "html",
+                "title": "Project: Campus Study Room Booking App",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Campus Study Room Booking App"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Campus Study Room Booking App",
+            "items": [
+              {
+                "id": "sp12_learn_rest_apis",
+                "kind": "learn",
+                "refId": "res_rest_mdn",
+                "skillId": "rest_apis",
+                "title": "Study REST APIs: MDN Web APIs Overview",
+                "hours": 3,
+                "doneWhen": "Pass the REST APIs proof check (6+/10)"
+              },
+              {
+                "id": "sp12_proj_proj_fs_1",
+                "kind": "project",
+                "refId": "proj_fs_1",
+                "skillId": "html",
+                "title": "Project: Campus Study Room Booking App",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Campus Study Room Booking App"
+          }
+        ]
+      },
+      "_default": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in HTML & JavaScript",
+            "items": [
+              {
+                "id": "sp1_learn_html",
+                "kind": "learn",
+                "refId": "res_html_mdn",
+                "skillId": "html",
+                "title": "Study HTML: MDN Learn HTML",
+                "hours": 3,
+                "doneWhen": "Pass the HTML proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-113",
+                "kind": "ticket",
+                "refId": "DL-113",
+                "skillId": "html",
+                "title": "DL-113: Accessible Candidate Profile Card",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-117",
+                "kind": "ticket",
+                "refId": "DL-117",
+                "skillId": "javascript",
+                "title": "DL-117: Group Tickets by Status",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship HTML & JavaScript deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in TypeScript",
+            "items": [
+              {
+                "id": "sp2_learn_typescript",
+                "kind": "learn",
+                "refId": "res_ts_docs",
+                "skillId": "typescript",
+                "title": "Study TypeScript: Official TypeScript Handbook",
+                "hours": 3,
+                "doneWhen": "Pass the TypeScript proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-122",
+                "kind": "ticket",
+                "refId": "DL-122",
+                "skillId": "typescript",
+                "title": "DL-122: Fix Stale State & Missing Keys in React List",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship TypeScript deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in CSS & React",
+            "items": [
+              {
+                "id": "sp3_learn_css",
+                "kind": "learn",
+                "refId": "res_css_mdn",
+                "skillId": "css",
+                "title": "Study CSS: MDN CSS Layout & Styling",
+                "hours": 3,
+                "doneWhen": "Pass the CSS proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-115",
+                "kind": "ticket",
+                "refId": "DL-115",
+                "skillId": "css",
+                "title": "DL-115: Flexbox Sprint Status Header",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp3_tk_DL-118",
+                "kind": "ticket",
+                "refId": "DL-118",
+                "skillId": "react",
+                "title": "DL-118: Filter & Sort Search Results",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship CSS & React deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in React",
+            "items": [
+              {
+                "id": "sp4_learn_react",
+                "kind": "learn",
+                "refId": "res_react_docs",
+                "skillId": "react",
+                "title": "Study React: Official React Learn Docs",
+                "hours": 3,
+                "doneWhen": "Pass the React proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship React deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in React & Git",
+            "items": [
+              {
+                "id": "sp5_learn_react",
+                "kind": "learn",
+                "refId": "res_react_docs",
+                "skillId": "react",
+                "title": "Study React: Official React Learn Docs",
+                "hours": 3,
+                "doneWhen": "Pass the React proof check (6+/10)"
+              },
+              {
+                "id": "sp5_learn_git",
+                "kind": "learn",
+                "refId": "res_git_book",
+                "skillId": "git",
+                "title": "Study Git: Official Pro Git Book",
+                "hours": 3,
+                "doneWhen": "Pass the Git proof check (6+/10)"
+              },
+              {
+                "id": "sp5_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship React & Git deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Git & SQL",
+            "items": [
+              {
+                "id": "sp6_learn_git",
+                "kind": "learn",
+                "refId": "res_git_book",
+                "skillId": "git",
+                "title": "Study Git: Official Pro Git Book",
+                "hours": 3,
+                "doneWhen": "Pass the Git proof check (6+/10)"
+              },
+              {
+                "id": "sp6_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Git & SQL deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in Databases",
+            "items": [
+              {
+                "id": "sp7_learn_databases",
+                "kind": "learn",
+                "refId": "res_db_pg",
+                "skillId": "databases",
+                "title": "Study Databases: PostgreSQL Official Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Databases proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-121",
+                "kind": "ticket",
+                "refId": "DL-121",
+                "skillId": "databases",
+                "title": "DL-121: Design Schema for Course Enrollments & Certificates",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Databases deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in Databases & Node.js",
+            "items": [
+              {
+                "id": "sp8_learn_databases",
+                "kind": "learn",
+                "refId": "res_db_pg",
+                "skillId": "databases",
+                "title": "Study Databases: PostgreSQL Official Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Databases proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-147",
+                "kind": "ticket",
+                "refId": "DL-147",
+                "skillId": "databases",
+                "title": "DL-147: Design a Rate Limiter & Cache for /api/explore",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp8_tk_DL-123",
+                "kind": "ticket",
+                "refId": "DL-123",
+                "skillId": "nodejs",
+                "title": "DL-123: Validate Request Payload Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Databases & Node.js deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in Node.js & Backend Development",
+            "items": [
+              {
+                "id": "sp9_learn_nodejs",
+                "kind": "learn",
+                "refId": "res_node_docs",
+                "skillId": "nodejs",
+                "title": "Study Node.js: Official Node.js Learn",
+                "hours": 3,
+                "doneWhen": "Pass the Node.js proof check (6+/10)"
+              },
+              {
+                "id": "sp9_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-120",
+                "kind": "ticket",
+                "refId": "DL-120",
+                "skillId": "backend_development",
+                "title": "DL-120: Design Pagination & Error Contract for /api/tickets",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Node.js & Backend Development deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in Backend Development",
+            "items": [
+              {
+                "id": "sp10_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Backend Development deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Campus Study Room Booking App",
+            "items": [
+              {
+                "id": "sp11_learn_backend_development",
+                "kind": "learn",
+                "refId": "res_be_roadmap",
+                "skillId": "backend_development",
+                "title": "Study Backend Development: roadmap.sh Backend Developer",
+                "hours": 3,
+                "doneWhen": "Pass the Backend Development proof check (6+/10)"
+              },
+              {
+                "id": "sp11_learn_rest_apis",
+                "kind": "learn",
+                "refId": "res_rest_mdn",
+                "skillId": "rest_apis",
+                "title": "Study REST APIs: MDN Web APIs Overview",
+                "hours": 3,
+                "doneWhen": "Pass the REST APIs proof check (6+/10)"
+              },
+              {
+                "id": "sp11_tk_DL-119",
+                "kind": "ticket",
+                "refId": "DL-119",
+                "skillId": "rest_apis",
+                "title": "DL-119: Async Retry Helper with Fallback",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp11_proj_proj_fs_1",
+                "kind": "project",
+                "refId": "proj_fs_1",
+                "skillId": "html",
+                "title": "Project: Campus Study Room Booking App",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Campus Study Room Booking App"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Campus Study Room Booking App",
+            "items": [
+              {
+                "id": "sp12_learn_rest_apis",
+                "kind": "learn",
+                "refId": "res_rest_mdn",
+                "skillId": "rest_apis",
+                "title": "Study REST APIs: MDN Web APIs Overview",
+                "hours": 3,
+                "doneWhen": "Pass the REST APIs proof check (6+/10)"
+              },
+              {
+                "id": "sp12_proj_proj_fs_1",
+                "kind": "project",
+                "refId": "proj_fs_1",
+                "skillId": "html",
+                "title": "Project: Campus Study Room Booking App",
+                "hours": 2,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Campus Study Room Booking App"
+          }
+        ]
+      }
+    },
+    "proofCheckGenerate": {
+      "python": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Python solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Python and how you test against it."
+          }
+        ]
+      },
+      "statistics": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Statistics solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Statistics and how you test against it."
+          }
+        ]
+      },
+      "react": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does React solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in React and how you test against it."
+          }
+        ]
+      },
+      "_default": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does this skill solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in this skill and how you test against it."
+          }
+        ]
+      }
+    },
+    "proofCheckGrade": {
+      "_default": {
+        "results": [
+          {
+            "id": "q1",
+            "score": 8,
+            "feedback": "Clear conceptual explanation with accurate trade-offs."
+          },
+          {
+            "id": "q2",
+            "score": 8,
+            "feedback": "Practical edge-case test strategy."
+          }
+        ],
+        "averageScore": 8,
+        "passed": true
+      }
     }
   },
   "example_3": {
@@ -520,6 +2144,782 @@
         "identifiedGap": "Missing verified proof in Statistics, ML Fundamentals, Data Analysis.",
         "recommendedNextStep": "Start your Sprint Plan focusing on Statistics, ML Fundamentals, Data Analysis.",
         "encouragement": "Every passed ticket turns unverified confidence into real Hire Readiness—let's build momentum one sprint at a time!"
+      }
+    },
+    "sprintPlan": {
+      "ai_ml_engineer_10x12": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in Python & Statistics",
+            "items": [
+              {
+                "id": "sp1_learn_python",
+                "kind": "learn",
+                "refId": "res_python_docs",
+                "skillId": "python",
+                "title": "Study Python: Official Python Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Python proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-101",
+                "kind": "ticket",
+                "refId": "DL-101",
+                "skillId": "python",
+                "title": "DL-101: Clean & Normalize Sensor Readings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-104",
+                "kind": "ticket",
+                "refId": "DL-104",
+                "skillId": "statistics",
+                "title": "DL-104: Deterministic Train/Test Split",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Python & Statistics deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in Statistics",
+            "items": [
+              {
+                "id": "sp2_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-109",
+                "kind": "ticket",
+                "refId": "DL-109",
+                "skillId": "statistics",
+                "title": "DL-109: Sample Mean, Variance & Z-Score Check",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in Statistics & Linear Algebra",
+            "items": [
+              {
+                "id": "sp3_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp3_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-105",
+                "kind": "ticket",
+                "refId": "DL-105",
+                "skillId": "linear_algebra",
+                "title": "DL-105: Vector Cosine Similarity for Embeddings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics & Linear Algebra deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in Linear Algebra & Probability",
+            "items": [
+              {
+                "id": "sp4_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp4_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp4_tk_DL-110",
+                "kind": "ticket",
+                "refId": "DL-110",
+                "skillId": "probability",
+                "title": "DL-110: Bayes Rule Spam Probability",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Linear Algebra & Probability deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in Probability & Data Analysis",
+            "items": [
+              {
+                "id": "sp5_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp5_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp5_tk_DL-102",
+                "kind": "ticket",
+                "refId": "DL-102",
+                "skillId": "data_analysis",
+                "title": "DL-102: Deduplicate Customer Records by Email",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability & Data Analysis deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Data Analysis & SQL",
+            "items": [
+              {
+                "id": "sp6_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-207",
+                "kind": "ticket",
+                "refId": "DL-207",
+                "skillId": "data_analysis",
+                "title": "DL-207: Top Customers by Completed Spend (SQL Joins)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp6_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis & SQL deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in SQL & Git",
+            "items": [
+              {
+                "id": "sp7_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-111",
+                "kind": "ticket",
+                "refId": "DL-111",
+                "skillId": "sql",
+                "title": "DL-111: Detect Users with Zero Orders (LEFT JOIN)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp7_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship SQL & Git deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in ML Fundamentals",
+            "items": [
+              {
+                "id": "sp8_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-103",
+                "kind": "ticket",
+                "refId": "DL-103",
+                "skillId": "ml_fundamentals",
+                "title": "DL-103: Compute Classification Accuracy & Precision",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in ML Fundamentals & Deep Learning Basics",
+            "items": [
+              {
+                "id": "sp9_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-106",
+                "kind": "ticket",
+                "refId": "DL-106",
+                "skillId": "ml_fundamentals",
+                "title": "DL-106: Diagnose Overfitting in Campus Placement Model",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp9_tk_DL-107",
+                "kind": "ticket",
+                "refId": "DL-107",
+                "skillId": "deep_learning_basics",
+                "title": "DL-107: Implement Softmax Probabilities",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals & Deep Learning Basics deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in Deep Learning Basics",
+            "items": [
+              {
+                "id": "sp10_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 3,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Deep Learning Basics deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp11_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 1,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              },
+              {
+                "id": "sp11_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 9,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp12_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 10,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          }
+        ]
+      },
+      "_default": {
+        "sprints": [
+          {
+            "sprint": 1,
+            "goal": "Build verified confidence in Python & Statistics",
+            "items": [
+              {
+                "id": "sp1_learn_python",
+                "kind": "learn",
+                "refId": "res_python_docs",
+                "skillId": "python",
+                "title": "Study Python: Official Python Tutorial",
+                "hours": 3,
+                "doneWhen": "Pass the Python proof check (6+/10)"
+              },
+              {
+                "id": "sp1_tk_DL-101",
+                "kind": "ticket",
+                "refId": "DL-101",
+                "skillId": "python",
+                "title": "DL-101: Clean & Normalize Sensor Readings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp1_tk_DL-104",
+                "kind": "ticket",
+                "refId": "DL-104",
+                "skillId": "statistics",
+                "title": "DL-104: Deterministic Train/Test Split",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Python & Statistics deliverables"
+          },
+          {
+            "sprint": 2,
+            "goal": "Build verified confidence in Statistics",
+            "items": [
+              {
+                "id": "sp2_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp2_tk_DL-109",
+                "kind": "ticket",
+                "refId": "DL-109",
+                "skillId": "statistics",
+                "title": "DL-109: Sample Mean, Variance & Z-Score Check",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics deliverables"
+          },
+          {
+            "sprint": 3,
+            "goal": "Build verified confidence in Statistics & Linear Algebra",
+            "items": [
+              {
+                "id": "sp3_learn_statistics",
+                "kind": "learn",
+                "refId": "res_stats_khan",
+                "skillId": "statistics",
+                "title": "Study Statistics: Khan Academy Statistics & Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Statistics proof check (6+/10)"
+              },
+              {
+                "id": "sp3_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp3_tk_DL-105",
+                "kind": "ticket",
+                "refId": "DL-105",
+                "skillId": "linear_algebra",
+                "title": "DL-105: Vector Cosine Similarity for Embeddings",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Statistics & Linear Algebra deliverables"
+          },
+          {
+            "sprint": 4,
+            "goal": "Build verified confidence in Linear Algebra & Probability",
+            "items": [
+              {
+                "id": "sp4_learn_linear_algebra",
+                "kind": "learn",
+                "refId": "res_la_khan",
+                "skillId": "linear_algebra",
+                "title": "Study Linear Algebra: Khan Academy Linear Algebra",
+                "hours": 3,
+                "doneWhen": "Pass the Linear Algebra proof check (6+/10)"
+              },
+              {
+                "id": "sp4_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp4_tk_DL-110",
+                "kind": "ticket",
+                "refId": "DL-110",
+                "skillId": "probability",
+                "title": "DL-110: Bayes Rule Spam Probability",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Linear Algebra & Probability deliverables"
+          },
+          {
+            "sprint": 5,
+            "goal": "Build verified confidence in Probability & Data Analysis",
+            "items": [
+              {
+                "id": "sp5_learn_probability",
+                "kind": "learn",
+                "refId": "res_prob_khan",
+                "skillId": "probability",
+                "title": "Study Probability: Khan Academy Probability",
+                "hours": 3,
+                "doneWhen": "Pass the Probability proof check (6+/10)"
+              },
+              {
+                "id": "sp5_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp5_tk_DL-102",
+                "kind": "ticket",
+                "refId": "DL-102",
+                "skillId": "data_analysis",
+                "title": "DL-102: Deduplicate Customer Records by Email",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Probability & Data Analysis deliverables"
+          },
+          {
+            "sprint": 6,
+            "goal": "Build verified confidence in Data Analysis & SQL",
+            "items": [
+              {
+                "id": "sp6_learn_data_analysis",
+                "kind": "learn",
+                "refId": "res_da_fcc",
+                "skillId": "data_analysis",
+                "title": "Study Data Analysis: freeCodeCamp Data Analysis with Python",
+                "hours": 3,
+                "doneWhen": "Pass the Data Analysis proof check (6+/10)"
+              },
+              {
+                "id": "sp6_tk_DL-207",
+                "kind": "ticket",
+                "refId": "DL-207",
+                "skillId": "data_analysis",
+                "title": "DL-207: Top Customers by Completed Spend (SQL Joins)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp6_tk_DL-108",
+                "kind": "ticket",
+                "refId": "DL-108",
+                "skillId": "sql",
+                "title": "DL-108: Active Pro Users by City",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Data Analysis & SQL deliverables"
+          },
+          {
+            "sprint": 7,
+            "goal": "Build verified confidence in SQL & Git",
+            "items": [
+              {
+                "id": "sp7_learn_sql",
+                "kind": "learn",
+                "refId": "res_sql_kaggle",
+                "skillId": "sql",
+                "title": "Study SQL: Kaggle Learn Intro to SQL",
+                "hours": 3,
+                "doneWhen": "Pass the SQL proof check (6+/10)"
+              },
+              {
+                "id": "sp7_tk_DL-111",
+                "kind": "ticket",
+                "refId": "DL-111",
+                "skillId": "sql",
+                "title": "DL-111: Detect Users with Zero Orders (LEFT JOIN)",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp7_tk_DL-128",
+                "kind": "ticket",
+                "refId": "DL-128",
+                "skillId": "git",
+                "title": "DL-128: Resolve a Git Merge Conflict Safely",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship SQL & Git deliverables"
+          },
+          {
+            "sprint": 8,
+            "goal": "Build verified confidence in ML Fundamentals",
+            "items": [
+              {
+                "id": "sp8_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp8_tk_DL-103",
+                "kind": "ticket",
+                "refId": "DL-103",
+                "skillId": "ml_fundamentals",
+                "title": "DL-103: Compute Classification Accuracy & Precision",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals deliverables"
+          },
+          {
+            "sprint": 9,
+            "goal": "Build verified confidence in ML Fundamentals & Deep Learning Basics",
+            "items": [
+              {
+                "id": "sp9_learn_ml_fundamentals",
+                "kind": "learn",
+                "refId": "res_ml_kaggle",
+                "skillId": "ml_fundamentals",
+                "title": "Study ML Fundamentals: Kaggle Learn Intro to Machine Learning",
+                "hours": 3,
+                "doneWhen": "Pass the ML Fundamentals proof check (6+/10)"
+              },
+              {
+                "id": "sp9_tk_DL-106",
+                "kind": "ticket",
+                "refId": "DL-106",
+                "skillId": "ml_fundamentals",
+                "title": "DL-106: Diagnose Overfitting in Campus Placement Model",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              },
+              {
+                "id": "sp9_tk_DL-107",
+                "kind": "ticket",
+                "refId": "DL-107",
+                "skillId": "deep_learning_basics",
+                "title": "DL-107: Implement Softmax Probabilities",
+                "hours": 1,
+                "doneWhen": "All hidden tests pass and PR approved"
+              }
+            ],
+            "demoDay": "Demo Day: Ship ML Fundamentals & Deep Learning Basics deliverables"
+          },
+          {
+            "sprint": 10,
+            "goal": "Build verified confidence in Deep Learning Basics",
+            "items": [
+              {
+                "id": "sp10_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 3,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              }
+            ],
+            "demoDay": "Demo Day: Ship Deep Learning Basics deliverables"
+          },
+          {
+            "sprint": 11,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp11_learn_deep_learning_basics",
+                "kind": "learn",
+                "refId": "res_dl_kaggle",
+                "skillId": "deep_learning_basics",
+                "title": "Study Deep Learning Basics: Kaggle Learn Intro to Deep Learning",
+                "hours": 1,
+                "doneWhen": "Pass the Deep Learning Basics proof check (6+/10)"
+              },
+              {
+                "id": "sp11_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 9,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          },
+          {
+            "sprint": 12,
+            "goal": "Practical Application: Student Placement & Attrition Predictor",
+            "items": [
+              {
+                "id": "sp12_proj_proj_ai_1",
+                "kind": "project",
+                "refId": "proj_ai_1",
+                "skillId": "python",
+                "title": "Project: Student Placement & Attrition Predictor",
+                "hours": 10,
+                "doneWhen": "Submit GitHub repo & pass Arjun acceptance review"
+              }
+            ],
+            "demoDay": "Demo Day: Present Student Placement & Attrition Predictor"
+          }
+        ]
+      }
+    },
+    "proofCheckGenerate": {
+      "python": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Python solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Python and how you test against it."
+          }
+        ]
+      },
+      "statistics": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does Statistics solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in Statistics and how you test against it."
+          }
+        ]
+      },
+      "react": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does React solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in React and how you test against it."
+          }
+        ]
+      },
+      "_default": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "conceptual",
+            "prompt": "What core problem does this skill solve, and when would a simpler alternative fall short?"
+          },
+          {
+            "id": "q2",
+            "kind": "applied",
+            "prompt": "Describe one common bug or edge case in this skill and how you test against it."
+          }
+        ]
+      }
+    },
+    "proofCheckGrade": {
+      "_default": {
+        "results": [
+          {
+            "id": "q1",
+            "score": 8,
+            "feedback": "Clear conceptual explanation with accurate trade-offs."
+          },
+          {
+            "id": "q2",
+            "score": 8,
+            "feedback": "Practical edge-case test strategy."
+          }
+        ],
+        "averageScore": 8,
+        "passed": true
       }
     }
   }

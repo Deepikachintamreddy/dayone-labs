@@ -90,6 +90,8 @@ export interface DayOneState {
   setProjects: (projects: ProjectProgress[]) => void;
   updateProject: (projectId: string, patch: Partial<ProjectProgress>) => void;
   setLastStandupDate: (isoDate: string) => void;
+  addRevisionItemToNextSprint: (skillId: string, skillName: string) => void;
+  appendProjectToSprint: (projectId: string, title: string, hours: number) => number;
   recordInterviewHighScore: () => void;
   setPromotionPassed: () => void;
   setOpenTicketId: (ticketId: string | null) => void;
@@ -461,6 +463,71 @@ export const useDayOneStore = create<DayOneState>()(
         }),
 
       setLastStandupDate: (lastStandupDate) => set({ lastStandupDate }),
+
+      addRevisionItemToNextSprint: (skillId, skillName) =>
+        set((state) => {
+          if (state.sprints.length === 0) return state;
+          const targetSprintNum = Math.min(
+            state.sprints.length,
+            state.currentSprintNumber + 1
+          );
+          const sprints = state.sprints.map((sp) => {
+            if (sp.sprint !== targetSprintNum) return sp;
+            if (sp.items.some((it) => it.id === `rev_${skillId}_${sp.sprint}`)) {
+              return sp;
+            }
+            return {
+              ...sp,
+              items: [
+                ...sp.items,
+                {
+                  id: `rev_${skillId}_${sp.sprint}`,
+                  kind: "learn" as const,
+                  refId: `res_${skillId}`,
+                  skillId,
+                  title: `Revise ${skillName} & retry proof check`,
+                  hours: 1.5,
+                  doneWhen: `Pass ${skillName} proof check (6+/10)`,
+                  status: "todo" as const,
+                },
+              ],
+            };
+          });
+          return { sprints };
+        }),
+
+      appendProjectToSprint: (projectId, title, hours) => {
+        const state = get();
+        if (state.sprints.length === 0) return 0;
+        const budget = state.profile?.hoursPerWeek ?? 10;
+        const target =
+          state.sprints.find((sp) => {
+            const used = sp.items.reduce((s, it) => s + it.hours, 0);
+            return sp.sprint >= state.currentSprintNumber && used + 2 <= budget;
+          }) ?? state.sprints[state.sprints.length - 1]!;
+
+        const sprints = state.sprints.map((sp) => {
+          if (sp.sprint !== target.sprint) return sp;
+          if (sp.items.some((it) => it.refId === projectId)) return sp;
+          return {
+            ...sp,
+            items: [
+              ...sp.items,
+              {
+                id: `proj_sprint_${projectId}`,
+                kind: "project" as const,
+                refId: projectId,
+                title: `Project: ${title}`,
+                hours: Math.min(hours, Math.max(2, budget)),
+                doneWhen: "Submit GitHub repo & pass Arjun review",
+                status: "todo" as const,
+              },
+            ],
+          };
+        });
+        set({ sprints });
+        return target.sprint;
+      },
 
       recordInterviewHighScore: () =>
         set((state) => ({
