@@ -17,7 +17,9 @@ test.describe("Phase 2 Code Runners & Ticket Drawer", () => {
     await expect(page).toHaveURL(/\/channels\/welcome/);
 
     await page.goto("/board");
-    await expect(page.getByText("Practice Tickets Board")).toBeVisible();
+    await expect(
+      page.getByText("Practice Tickets Workbench (All 49 Tickets)")
+    ).toBeVisible();
 
     // 1. SQL Ticket (DL-108)
     await page.getByLabel("Search tickets").fill("DL-108");

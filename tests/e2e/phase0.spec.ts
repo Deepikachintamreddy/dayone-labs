@@ -18,7 +18,7 @@ test.describe("Phase 0 Foundation Smoke Tests", () => {
     await expect(page.getByText("3. What do I do next?")).toBeVisible();
     await expect(
       page.getByRole("button", { name: "For Judges: 3 minute tour" })
-    ).toHaveCount(0);
+    ).toBeVisible();
 
     await page.screenshot({
       path: "docs/screenshots/phase0-landing-desktop.png",

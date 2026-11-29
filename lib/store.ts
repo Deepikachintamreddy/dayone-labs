@@ -2,13 +2,19 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { EXAMPLES, INSIGHTS, ROLE_MAP, SKILLS } from "./data";
+import { EXAMPLES, INSIGHTS, ROLE_MAP, SKILLS, SKILL_MAP } from "./data";
 import {
   appendXPEvent,
+  gaps,
   hireReadiness,
+  planSprints,
   skillLevels,
   XP_AMOUNTS,
 } from "./engine";
+import {
+  buildCandidateIdsForRole,
+  hydrateSprintsFromAi,
+} from "./ai/sprintHelpers";
 import type {
   ChannelMessage,
   ExampleScenario,
@@ -100,6 +106,11 @@ export interface DayOneState {
   setTourStep: (step: number | null) => void;
   setLastReviewSummary: (summary: DayOneState["lastReviewSummary"]) => void;
   maybeUnlockInsight: (seedId: string) => string | null;
+  fastForwardWeek: () => {
+    completedSprint: number;
+    passedSkill: string;
+    itemsCompleted: number;
+  };
 }
 
 const initialDataState = {
@@ -210,10 +221,87 @@ export const useDayOneStore = create<DayOneState>()(
           createdAt: nowIso,
         };
         const evidenceMap: Record<string, TicketEvidence> = {};
-        const xpEvents: XPEvent[] = [];
+        let xpEvents: XPEvent[] = [];
+        let rotationSummary: DayOneState["rotationSummary"] = null;
+        let lastReviewSummary: DayOneState["lastReviewSummary"] = null;
+        let seededSprints: Sprint[] = [];
+        let seededMessages: ChannelMessage[] = [];
+
         if (withTourSeed && example.tourSeed) {
           for (const ev of example.tourSeed.ticketEvidence) {
             evidenceMap[ev.ticketId] = ev;
+            xpEvents = appendXPEvent(xpEvents, {
+              key: `ticket_passed_${ev.ticketId}`,
+              type: "ticket_passed",
+              amount: XP_AMOUNTS.ticket_passed,
+              label: `Passed ticket ${ev.ticketId}`,
+            });
+            if (ev.firstTryApproved) {
+              xpEvents = appendXPEvent(xpEvents, {
+                key: `first_try_${ev.ticketId}`,
+                type: "first_try_bonus",
+                amount: XP_AMOUNTS.first_try_bonus,
+                label: `First-review approval on ${ev.ticketId}`,
+              });
+            }
+          }
+          const tourRole = ROLE_MAP["ai_ml_engineer"];
+          if (tourRole) {
+            const levels = skillLevels(
+              Object.values(evidenceMap),
+              profile.selfRatings,
+              SKILLS.map((s) => s.id),
+              example.tourSeed.proofChecks
+            );
+            const roleGaps = gaps(levels, tourRole, SKILL_MAP);
+            const skeleton = planSprints(
+              roleGaps,
+              profile.hoursPerWeek,
+              profile.targetWeeks,
+              SKILL_MAP
+            );
+            const candidates = buildCandidateIdsForRole(tourRole.id);
+            seededSprints = hydrateSprintsFromAi({
+              aiSprints: [],
+              skeletons: skeleton.sprints,
+              roleId: tourRole.id,
+              hoursPerWeek: profile.hoursPerWeek,
+              startDateIso: today,
+              readiness: hireReadiness(levels, tourRole),
+              ...candidates,
+            });
+            rotationSummary = {
+              recommendedRoleIds: ["ai_ml_engineer", "data_scientist"],
+              whyYou:
+                "Your strong Python and SQL rotation scores (100% test pass rate) plus 5/5 enjoyment on AI and Data workflows point directly toward AI/ML Engineer and Data Scientist.",
+              suggestedNextStep: "Choose AI/ML Engineer to unlock your gap review.",
+              recommendedSkillIds: ["python", "statistics", "linear_algebra", "ml_fundamentals"],
+              suggestedAction: "Begin Sprint 1 after your Performance Review.",
+              isEarlyEstimate: true,
+              completedAt: nowIso,
+            };
+            lastReviewSummary = {
+              existingSkillsLabel: "Python (L1), SQL (L1) • Basic Mathematics (unverified)",
+              skillsToDevelop: ["statistics", "linear_algebra", "ml_fundamentals", "data_analysis"],
+              identifiedGap:
+                "You have verified beginner Python and SQL basics; closing Statistics, Linear Algebra, and ML Fundamentals unlocks junior ML tickets.",
+              recommendedNextStep: "Start Sprint 1 in your personalised 12-week AI/ML roadmap.",
+              summary:
+                "Solid early coding foundation on DL-101 and DL-108 with room to build mathematical and ML depth.",
+              encouragement:
+                "Passing two rotation tickets on the first try puts you ahead of most first-week interns.",
+              createdAt: nowIso,
+            };
+            seededMessages = [
+              {
+                id: "tour_kudos_1",
+                channel: "kudos",
+                sender: "arjun",
+                senderName: "Arjun",
+                text: `Clean first-try pass on DL-101 and DL-108, ${profile.name}! Solid modular Python logic.`,
+                createdAt: nowIso,
+              },
+            ];
           }
         }
         set({
@@ -224,6 +312,11 @@ export const useDayOneStore = create<DayOneState>()(
           proofChecks: withTourSeed && example.tourSeed ? example.tourSeed.proofChecks : [],
           rotationEnjoyment:
             withTourSeed && example.tourSeed ? example.tourSeed.rotationEnjoyment : {},
+          rotationSummary,
+          lastReviewSummary,
+          sprints: seededSprints,
+          planVersion: seededSprints.length > 0 ? 1 : 0,
+          messages: seededMessages,
           xpEvents,
           activityDates: [today],
           readinessHistory: [{ date: today, readiness: 0, label: "Joined DayOne Labs" }],
@@ -566,6 +659,135 @@ export const useDayOneStore = create<DayOneState>()(
           return unlocked;
         }
         return null;
+      },
+
+      fastForwardWeek: () => {
+        const state = get();
+        if (!state.profile) {
+          return { completedSprint: 0, passedSkill: "", itemsCompleted: 0 };
+        }
+        const nowIso = new Date().toISOString();
+        const today = nowIso.slice(0, 10);
+        const roleId =
+          state.profile.goalRoleId && state.profile.goalRoleId !== "not_sure"
+            ? state.profile.goalRoleId
+            : "ai_ml_engineer";
+        const role = ROLE_MAP[roleId] ?? Object.values(ROLE_MAP)[0];
+
+        let sprints = state.sprints;
+        if (sprints.length === 0 && role) {
+          const levels = skillLevels(
+            Object.values(state.ticketEvidence),
+            state.profile.selfRatings,
+            SKILLS.map((s) => s.id),
+            state.proofChecks
+          );
+          const roleGaps = gaps(levels, role, SKILL_MAP);
+          const skeleton = planSprints(
+            roleGaps,
+            state.profile.hoursPerWeek,
+            state.profile.targetWeeks,
+            SKILL_MAP
+          );
+          const candidates = buildCandidateIdsForRole(role.id);
+          sprints = hydrateSprintsFromAi({
+            aiSprints: [],
+            skeletons: skeleton.sprints,
+            roleId: role.id,
+            hoursPerWeek: state.profile.hoursPerWeek,
+            startDateIso: today,
+            readiness: hireReadiness(levels, role),
+            ...candidates,
+          });
+        }
+
+        const targetNum = state.currentSprintNumber;
+        let itemsCompleted = 0;
+        let focusSkillId = role?.skills[0]?.skillId ?? "python";
+
+        const updatedSprints = sprints.map((sp) => {
+          if (sp.sprint !== targetNum) return sp;
+          if (sp.focusSkillIds[0]) focusSkillId = sp.focusSkillIds[0];
+          const nextItems = sp.items.map((it) => {
+            if (it.status !== "done") itemsCompleted += 1;
+            if (it.skillId) focusSkillId = it.skillId;
+            return { ...it, status: "done" as const };
+          });
+          return {
+            ...sp,
+            items: nextItems,
+            demoDay: {
+              ...sp.demoDay,
+              completed: true,
+              completedAt: nowIso,
+            },
+          };
+        });
+
+        const nextSprintNum = Math.min(updatedSprints.length || 1, targetNum + 1);
+        const passedProof: ProofCheckEvidence = {
+          skillId: focusSkillId,
+          levelAchieved: 2,
+          averageScore: 8,
+          passed: true,
+          checkedAt: nowIso,
+        };
+        const nextProofs = [
+          ...state.proofChecks.filter((p) => p.skillId !== focusSkillId),
+          passedProof,
+        ];
+
+        let xpEvents = appendXPEvent(state.xpEvents, {
+          key: `demo_day_${targetNum}`,
+          type: "demo_day",
+          amount: XP_AMOUNTS.demo_day,
+          label: `Fast-forwarded Sprint ${targetNum} Demo Day`,
+        });
+        xpEvents = appendXPEvent(xpEvents, {
+          key: `proof_${targetNum}_${focusSkillId}`,
+          type: "proof_check_passed",
+          amount: XP_AMOUNTS.proof_check_passed,
+          label: `Passed proof check for ${SKILL_MAP[focusSkillId]?.name ?? focusSkillId}`,
+        });
+
+        const readiness = computeCurrentReadiness(
+          state.profile,
+          state.ticketEvidence,
+          nextProofs
+        );
+
+        const prevDay = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+        const nextDates = Array.from(new Set([...state.activityDates, prevDay, today])).sort();
+
+        set({
+          sprints: updatedSprints,
+          planVersion: state.planVersion === 0 ? 1 : state.planVersion,
+          currentSprintNumber: nextSprintNum,
+          proofChecks: nextProofs,
+          xpEvents,
+          activityDates: nextDates,
+          readinessHistory: [
+            ...state.readinessHistory.slice(-29),
+            { date: today, readiness, label: `Completed Sprint ${targetNum}` },
+          ],
+          messages: [
+            ...state.messages,
+            {
+              id: `ff_kudos_${targetNum}_${Date.now()}`,
+              channel: "kudos",
+              sender: "meera",
+              senderName: "Meera",
+              text: `Sprint ${targetNum} Demo Day complete and ${SKILL_MAP[focusSkillId]?.name ?? focusSkillId} proof check passed (8/10)! Ready for Sprint ${nextSprintNum}.`,
+              createdAt: nowIso,
+            },
+          ],
+        });
+
+        return {
+          completedSprint: targetNum,
+          passedSkill: SKILL_MAP[focusSkillId]?.name ?? focusSkillId,
+          itemsCompleted,
+        };
       },
     }),
     {

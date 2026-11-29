@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Cpu, Download, Loader2, RotateCcw, Upload, XCircle } from "lucide-react";
+import { CheckCircle2, Cpu, Download, FastForward, Loader2, RotateCcw, Upload, XCircle } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -222,6 +222,21 @@ export default function SettingsPage() {
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               Reset Workspace
             </Button>
+
+            {store.profile && (
+              <Button
+                variant="amber"
+                onClick={() => {
+                  const res = store.fastForwardWeek();
+                  setStatusMsg(
+                    `Fast-forwarded Sprint ${res.completedSprint} (${res.itemsCompleted} items done, ${res.passedSkill} proof check passed). Check Dashboard, #kudos, or Standup!`
+                  );
+                }}
+              >
+                <FastForward className="h-4 w-4" aria-hidden="true" />
+                Fast forward a week (Demo Only)
+              </Button>
+            )}
           </div>
 
           {statusMsg && (

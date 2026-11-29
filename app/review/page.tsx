@@ -174,7 +174,7 @@ export default function ReviewPage() {
   const hiddenStrengths = roleGaps.filter((g) => g.verified > g.selfRated);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0 overflow-x-hidden">
       {/* Header + Target Role Selector */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -330,7 +330,7 @@ export default function ReviewPage() {
 
       {/* Radar Chart + Self vs Evidence Callouts */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-7">
+        <Card className="lg:col-span-7 min-w-0 overflow-hidden">
           <CardHeader className="pb-2">
             <CardTitle className="text-base">
               Verified vs Self-Rated vs Target Levels

@@ -21,9 +21,9 @@ export function SkillRadarChart({ roleGaps }: { roleGaps: SkillGap[] }) {
   }));
 
   return (
-    <div className="h-80 w-full">
+    <div className="h-80 w-full min-w-0 overflow-hidden">
       <ResponsiveContainer width="100%" height="100%">
-        <RadarChart cx="50%" cy="50%" outerRadius="72%" data={data}>
+        <RadarChart cx="50%" cy="50%" outerRadius="64%" data={data}>
           <PolarGrid stroke="#e4e4e7" />
           <PolarAngleAxis
             dataKey="skill"

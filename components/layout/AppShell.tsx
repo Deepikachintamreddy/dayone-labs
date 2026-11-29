@@ -8,6 +8,7 @@ import { JourneyStepper } from "./JourneyStepper";
 import { PyodidePreloader } from "@/components/providers/PyodidePreloader";
 import { PromotionWatcher } from "@/components/growth/PromotionModal";
 import { TicketDrawer } from "@/components/ticket/TicketDrawer";
+import { EvaluatorTour } from "@/components/tour/EvaluatorTour";
 import { useDayOneStore } from "@/lib/store";
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -48,6 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           )}
         </div>
       </div>
+      <EvaluatorTour />
     </div>
   );
 }

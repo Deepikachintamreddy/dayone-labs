@@ -120,7 +120,7 @@ export function HeaderBar({ onOpenMobile }: { onOpenMobile: () => void }) {
 
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {isDemoMode && (
-          <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900">
+          <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900 px-1.5 text-[10px] sm:px-2.5 sm:text-xs">
             Demo Mode
           </Badge>
         )}

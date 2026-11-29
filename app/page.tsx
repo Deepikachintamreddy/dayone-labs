@@ -19,15 +19,23 @@ import { Badge } from "@/components/ui/badge";
 import { PersonaAvatar } from "@/components/ai/PersonaAvatar";
 import type { ExampleScenario } from "@/lib/types";
 
-const TOUR_READY = false; // Enabled and wired in Phase 10
+const TOUR_READY = true;
 
 export default function LandingPage() {
   const router = useRouter();
   const loadExample = useDayOneStore((s) => s.loadExample);
+  const setTourStep = useDayOneStore((s) => s.setTourStep);
 
   const handleTryExample = (id: ExampleScenario["id"]) => {
+    setTourStep(null);
     loadExample(id, false);
     router.push("/channels/welcome");
+  };
+
+  const handleStartTour = () => {
+    loadExample("example_1", true);
+    setTourStep(0);
+    router.push("/join");
   };
 
   return (
@@ -92,7 +100,7 @@ export default function LandingPage() {
               </Link>
 
               {TOUR_READY && (
-                <Button variant="amber" size="lg">
+                <Button variant="amber" size="lg" onClick={handleStartTour}>
                   For Judges: 3 minute tour
                 </Button>
               )}
